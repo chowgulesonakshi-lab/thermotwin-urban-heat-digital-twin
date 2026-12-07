@@ -1,4 +1,4 @@
-# HeatMind AI 🌡️ — Urban Heat Digital Twin
+# ThermoTwin 🌡️ — Urban Heat Digital Twin
 
 > A living digital twin of a city's heat. It doesn't just route around heat: it sees, predicts and explains it, street by street, minute by minute, person by person.
 
@@ -10,7 +10,7 @@ Built from the [PRD](docs/HeatMind_AI_PRD.md). Pitch walkthrough: [docs/demo-scr
 
 ## Quick start
 
-Requirements: **Python 3.11+** and **Node 20+**.
+Requirements: **Python 3.11+** and **Node 20.9+**.
 
 ```bash
 # macOS / Linux, one command (checks versions, creates the venv, installs deps, starts both servers)

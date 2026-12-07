@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# HeatMind AI — one-command local start (macOS / Linux)
+# ThermoTwin — one-command local start (macOS / Linux)
 # Usage: ./start-dev.sh
 set -euo pipefail
 
@@ -46,7 +46,7 @@ fi
 # --- Launch ------------------------------------------------------------------
 cleanup() {
   echo ""
-  echo "Stopping HeatMind AI..."
+  echo "Stopping ThermoTwin..."
   kill "$BACKEND_PID" "$FRONTEND_PID" 2>/dev/null || true
 }
 trap cleanup EXIT INT TERM
@@ -61,7 +61,7 @@ BACKEND_URL="http://localhost:8000" npm --prefix "$FRONTEND" run dev -- --webpac
 FRONTEND_PID=$!
 
 echo ""
-echo "HeatMind AI starting..."
+echo "ThermoTwin starting..."
 echo "  App:      http://localhost:3000"
 echo "  API docs: http://localhost:8000/docs"
 echo ""
