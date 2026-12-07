@@ -230,7 +230,8 @@ def validate_readings(rows, tolerance=2.0, *, demo=False):
             "metric_label": METRICS[rows[0]["metric"]], "rows": paired, "tolerance_c": tolerance,
             "assessment": assessment,
             "evaluation": {"method": "paired_prediction_vs_observation",
-                           "prediction_source": "reconstructed_current_twin" if reconstructed else
+                           "prediction_source": "synthetic_demo" if demo else
+                                                "reconstructed_current_twin" if reconstructed else
                                                 "supplied_saved_predictions",
                            "minimum_recommended_pairs": 10,
                            "count": count},
