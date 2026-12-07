@@ -25,10 +25,13 @@ def twin(scenario: str = "live", time: str | None = None, offset_min: int = Quer
 
 
 @router.get("/predict")
-def heat_predict(horizon: str = "30m", scenario: str = "live", time: str | None = None,
+def heat_predict(horizon: str = Query("30m", max_length=12), scenario: str = "live", time: str | None = None,
                  temp_delta: float = Query(0.0, ge=-10, le=15), include_grid: bool = True):
-    """Predicted heat surface at +30m / +1h / +2h (physics-informed nowcast)."""
-    mins = parse_horizon(horizon)
+    """Physics-informed nowcast for a validated horizon between now and +3 hours."""
+    try:
+        mins = parse_horizon(horizon)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     base = resolve_time(scenario, time)
     out = predict(base, mins, scenario, temp_delta)
     if include_grid:
