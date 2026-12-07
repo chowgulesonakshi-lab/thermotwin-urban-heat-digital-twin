@@ -211,6 +211,7 @@ def validate_readings(rows, tolerance=2.0, *, demo=False):
             "status": "reconstructed_comparison",
             "label": "Reconstruction, not forecast verification",
             "independent_accuracy_claim_allowed": False,
+            "preliminary_evaluation_allowed": False,
             "reason": "At least one prediction was reconstructed from the current twin; it is not an archived forecast made before the observation.",
         }
     elif count < 10:
@@ -218,6 +219,7 @@ def validate_readings(rows, tolerance=2.0, *, demo=False):
             "status": "insufficient_samples",
             "label": "Insufficient sample size",
             "independent_accuracy_claim_allowed": False,
+            "preliminary_evaluation_allowed": False,
             "reason": "At least 10 matched prediction-observation pairs are recommended for a preliminary assessment.",
         }
     else:
@@ -225,6 +227,7 @@ def validate_readings(rows, tolerance=2.0, *, demo=False):
             "status": "preliminary",
             "label": "Preliminary paired evaluation",
             "independent_accuracy_claim_allowed": False,
+            "preliminary_evaluation_allowed": False,
             "preliminary_evaluation_allowed": True,
             "reason": "This comparison uses supplied saved predictions and observations. It is preliminary, the observation provenance is not independently verified, and it does not establish broad geographic or seasonal performance.",
         }
