@@ -11,6 +11,8 @@ export interface Weather {
   cloud_pct: number;
   wind_ms: number;
   source: "demo_scenario" | "open_meteo" | "climatology_fallback";
+  stale?: boolean;
+  age_seconds?: number;
 }
 
 export interface Spot {
