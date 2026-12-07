@@ -70,11 +70,11 @@ class RouteRiskValidationTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaisesRegex(ValueError, "between 0 and 1"):
                 score_route(**inputs)
 
-    def test_rejects_negative_surface_excess(self):
+    def test_accepts_negative_surface_delta_for_cool_surfaces(self):
         inputs = valid_inputs()
-        inputs["surface_excess"] = np.array([2.0, -1.0])
-        with self.assertRaisesRegex(ValueError, "non-negative"):
-            score_route(**inputs)
+        inputs["surface_excess"] = np.array([-2.0, 1.0])
+        result = score_route(**inputs)
+        self.assertTrue(np.isfinite(result["score"]))
 
     def test_rejects_invalid_scalar_inputs(self):
         for key, value in (("intensity", float("nan")), ("total_m", float("inf")),
