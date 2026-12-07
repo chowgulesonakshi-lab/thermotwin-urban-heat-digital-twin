@@ -227,7 +227,6 @@ def validate_readings(rows, tolerance=2.0, *, demo=False):
             "status": "preliminary",
             "label": "Preliminary paired evaluation",
             "independent_accuracy_claim_allowed": False,
-            "preliminary_evaluation_allowed": False,
             "preliminary_evaluation_allowed": True,
             "reason": "This comparison uses supplied saved predictions and observations. It is preliminary, the observation provenance is not independently verified, and it does not establish broad geographic or seasonal performance.",
         }
