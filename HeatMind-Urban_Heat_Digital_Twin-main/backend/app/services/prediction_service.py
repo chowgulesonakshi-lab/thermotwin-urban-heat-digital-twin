@@ -7,6 +7,7 @@ on historical LST + weather series.
 """
 from __future__ import annotations
 
+import math
 from datetime import datetime, timedelta
 
 import numpy as np
@@ -14,18 +15,41 @@ import numpy as np
 from .heat_twin_service import get_twin
 
 HORIZONS = {"now": 0, "30m": 30, "1h": 60, "2h": 120, "3h": 180}
-TIMELINE_OFFSETS = list(range(0, 181, 15))  # Now → +3h, every 15 min
+MAX_HORIZON_MIN = 180
+TIMELINE_OFFSETS = list(range(0, MAX_HORIZON_MIN + 1, 15))  # Now → +3h, every 15 min
 
 
 def parse_horizon(h: str) -> int:
-    if h in HORIZONS:
-        return HORIZONS[h]
-    h = h.strip().lower().lstrip("+")
-    if h.endswith("m"):
-        return int(h[:-1])
-    if h.endswith("h"):
-        return int(float(h[:-1]) * 60)
-    return int(h)
+    """Parse a forecast horizon and constrain it to the supported 0–180 minute window."""
+    value = h.strip().lower()
+    if value in HORIZONS:
+        return HORIZONS[value]
+
+    value = value.lstrip("+")
+    try:
+        if value.endswith("m"):
+            amount = value[:-1]
+            if not amount.isdecimal():
+                raise ValueError
+            minutes = int(amount)
+        elif value.endswith("h"):
+            hours = float(value[:-1])
+            if not math.isfinite(hours):
+                raise ValueError
+            raw_minutes = hours * 60
+            if not raw_minutes.is_integer():
+                raise ValueError
+            minutes = int(raw_minutes)
+        else:
+            if not value.isdecimal():
+                raise ValueError
+            minutes = int(value)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("horizon must be a whole number of minutes between 0 and 180 (3 hours).") from exc
+
+    if not 0 <= minutes <= MAX_HORIZON_MIN:
+        raise ValueError("horizon must be between 0 and 180 minutes (3 hours).")
+    return minutes
 
 
 def predict(base: datetime, horizon_min: int, scenario: str, temp_delta: float = 0.0) -> dict:
