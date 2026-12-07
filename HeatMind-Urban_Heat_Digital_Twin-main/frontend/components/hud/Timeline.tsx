@@ -151,7 +151,7 @@ export default function Timeline({ compact = false }: { compact?: boolean }) {
           ) : (
             `+${Math.round(timeMin)} min`
           )}
-          {!compact && near ? <span>· {fmtTemp(near.weather.air_c, units)} air</span> : null}
+          {!compact && near ? <span>· {fmtTemp(near.weather.air_c, units)} air{near.weather.stale ? ` · cached ${Math.max(1, Math.round((near.weather.age_seconds ?? 0) / 60))}m` : ""}</span> : null}
         </div>
       </div>
 
