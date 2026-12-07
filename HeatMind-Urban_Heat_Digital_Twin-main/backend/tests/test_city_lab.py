@@ -68,6 +68,42 @@ class CityLabTests(unittest.TestCase):
         self.assertEqual(out["stats"]["within_tolerance_pct"], 50)
         self.assertEqual(out["source"], "uploaded_observations")
 
+    def test_small_sample_is_not_promoted_as_accuracy_evidence(self):
+        rows = [
+            {"lat": 18.44, "lon": 73.83, "time": "2026-09-26T13:30:00+05:30",
+             "metric": "surface_c", "observed_c": 30.0, "predicted_c": 31.0}
+        ]
+        out = validate_readings(rows)
+        self.assertEqual(out["assessment"]["status"], "insufficient_samples")
+        self.assertFalse(out["assessment"]["independent_accuracy_claim_allowed"])
+        self.assertEqual(out["evaluation"]["prediction_source"], "supplied_saved_predictions")
+        self.assertEqual(out["rows"][0]["absolute_error_c"], 1.0)
+
+    def test_ten_saved_prediction_pairs_allow_only_preliminary_assessment(self):
+        rows = [
+            {"lat": 18.44 + i * 0.0001, "lon": 73.83 + i * 0.0001,
+             "time": f"2026-09-26T13:{i:02d}:00+05:30", "metric": "surface_c",
+             "observed_c": 30.0, "predicted_c": 31.0}
+            for i in range(10)
+        ]
+        out = validate_readings(rows)
+        self.assertEqual(out["assessment"]["status"], "preliminary")
+        self.assertTrue(out["assessment"]["independent_accuracy_claim_allowed"])
+        self.assertEqual(out["evaluation"]["count"], 10)
+        self.assertEqual(out["stats"]["mae_c"], 1.0)
+
+    def test_current_twin_reconstruction_is_not_forecast_verification(self):
+        when = base_time().isoformat()
+        rows = [{"lat": 18.44, "lon": 73.83, "time": when, "metric": "surface_c",
+                 "observed_c": 30.0, "predicted_c": None}]
+        with patch("app.services.city_lab.get_twin") as twin:
+            twin.return_value.frame.return_value.weather.source = "open_meteo"
+            twin.return_value.sample.return_value = {"surface_c": 31.0}
+            out = validate_readings(rows)
+        self.assertEqual(out["assessment"]["status"], "reconstructed_comparison")
+        self.assertFalse(out["assessment"]["independent_accuracy_claim_allowed"])
+        self.assertEqual(out["evaluation"]["prediction_source"], "reconstructed_current_twin")
+
     def test_rejects_wrong_metric_outside_zone_nan_naive_time_duplicates(self):
         base = "18.44,73.83,2026-09-26T13:30:00+05:30,surface_c,30,32"
         for rows in ([base, base.replace("surface_c", "air_c").replace("18.44", "18.45")],
