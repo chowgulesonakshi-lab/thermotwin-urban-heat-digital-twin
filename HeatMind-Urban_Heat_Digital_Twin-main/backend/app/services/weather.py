@@ -45,6 +45,8 @@ class Weather:
     apparent_c: float | None = None
     wind_dir_deg: float | None = None
     precip_mm: float = 0.0
+    stale: bool = False
+    age_seconds: int | None = None
 
     def clearness(self, elev_deg: float) -> tuple[float, str]:
         """Fraction of clear-sky irradiance actually arriving, and where it came from.
@@ -62,7 +64,9 @@ class Weather:
 
     def as_dict(self) -> dict:
         d = {"air_c": round(self.air_c, 1), "rh": round(self.rh), "cloud_pct": round(self.cloud),
-             "wind_ms": round(self.wind_ms, 1), "source": self.source}
+             "wind_ms": round(self.wind_ms, 1), "source": self.source, "stale": self.stale}
+        if self.age_seconds is not None:
+            d["age_seconds"] = self.age_seconds
         if self.swr_wm2 is not None:
             d["shortwave_wm2"] = round(self.swr_wm2)
         if self.direct_wm2 is not None:
@@ -94,6 +98,7 @@ class WeatherService:
     def __init__(self) -> None:
         self._cache: dict | None = None
         self._fetched = 0.0
+        self._cache_fetched = 0.0
         self._lock = threading.Lock()
         self.last_error: str | None = None
 
@@ -125,6 +130,7 @@ class WeatherService:
                     "precip": h.get("precipitation"),
                 }
                 self._fetched = time.time()
+                self._cache_fetched = self._fetched
                 self.last_error = None
             except Exception as exc:  # network down during demo -> climatology fallback
                 self.last_error = str(exc)[:200]
@@ -157,7 +163,9 @@ class WeatherService:
                         w = Weather(lerp("temp"), lerp("rh"), lerp("cloud"), lerp("wind"), "open_meteo",
                                     swr_wm2=opt("swr"), direct_wm2=opt("direct"),
                                     apparent_c=opt("apparent"), wind_dir_deg=opt("wind_dir"),
-                                    precip_mm=opt("precip") or 0.0)
+                                    precip_mm=opt("precip") or 0.0,
+                                    stale=self.last_error is not None,
+                                    age_seconds=max(0, int(time.time() - self._cache_fetched)))
                         break
             if w is None:
                 tmax, tmin, rh = PUNE_CLIMATE[when.month]
