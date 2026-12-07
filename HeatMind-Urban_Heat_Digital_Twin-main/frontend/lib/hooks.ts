@@ -29,6 +29,7 @@ function useAsync<T>(fn: () => Promise<T>, deps: unknown[] = []) {
     error: null,
     loading: true,
   });
+  const [retryNonce, setRetryNonce] = useState(0);
   useEffect(() => {
     let alive = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -47,8 +48,12 @@ function useAsync<T>(fn: () => Promise<T>, deps: unknown[] = []) {
       clearTimeout(timer);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps);
-  return state;
+  }, [...deps, retryNonce]);
+  const retry = () => {
+    setState((current) => ({ ...current, error: null, loading: true }));
+    setRetryNonce((n) => n + 1);
+  };
+  return { ...state, retry };
 }
 
 export const useMeta = () => useAsync<Meta>(metaOnce);
