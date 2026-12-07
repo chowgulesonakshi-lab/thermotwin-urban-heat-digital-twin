@@ -18,7 +18,6 @@ export default function PlannerPage() {
 
   useEffect(() => {
     let dead = false;
-    setLoading(true);
     api
       .plannerReport({ scenario: SCENARIO, top_n: 15 })
       .then((r) => !dead && setReport(r))
