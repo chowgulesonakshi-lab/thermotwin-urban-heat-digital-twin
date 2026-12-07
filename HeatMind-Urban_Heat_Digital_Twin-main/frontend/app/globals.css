@@ -1,0 +1,476 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   HeatMind — premium climate-tech design system
+   dark glass · large type · the map is the hero
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --color-ink-950: #060606;
+  --color-ink-900: #0e0d0c;
+  --color-ink-850: #131312;
+  --color-ink-800: #1b1a18;
+  --color-ink-700: #272523;
+  --color-ink-600: #383633;
+  --color-ink-500: #4e4b46;
+  --color-ink-400: #858179;
+  --color-ink-300: #adaaa5;
+  --color-ink-200: #d4d2cf;
+  --color-ink-100: #f3f3f2;
+
+  --color-cool-400: #f5f5f4;
+  --color-cool-300: #d4d2cf;
+  --color-cool-500: #e0dfdd;
+  --color-sky-glow: #d4d2cf;
+  --color-violet-glow: #d4d2cf;
+
+  /* Mirrors HEAT_STOPS in lib/heatColorScale.ts — the two must not drift, or a
+     legend swatch stops matching the ground it describes. */
+  --color-heat-0: #4c5250;
+  --color-heat-1: #748268;
+  --color-heat-2: #b0aa68;
+  --color-heat-3: #e2a44e;
+  --color-heat-4: #e2743c;
+  --color-heat-5: #d04438;
+  --color-heat-6: #a82832;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --heat-gradient: linear-gradient(90deg, #4c5250 0%, #748268 19.4%, #b0aa68 33.3%, #e2a44e 52.8%, #e2743c 69.4%, #d04438 88.9%, #a82832 100%);
+
+  /* The fill for the two primary actions — play the forecast, and start a trip.
+     Both referenced this variable while nothing defined it, so both rendered with
+     no background at all: near-black `text-ink-950` on the dark panel behind them,
+     with only the green glow of their box-shadow to suggest a button was there.
+     Green rather than a "cool" grey because the shadows already assume it
+     (rgba(111,191,94,…)) and because #6fbf5e is the route accent these actions
+     belong to. */
+  --cool-gradient: linear-gradient(135deg, #8ad97a 0%, #6fbf5e 52%, #4da349 100%);
+
+  /* Vulnerability relief runs cool-to-warm on its own ramp rather than the heat
+     LUT: blue where the index is low, yellow where it is high. */
+  --vuln-gradient: linear-gradient(90deg,
+    #e9edf0 0%, #c9d4dc 20%,
+    #9dbfd8 20%, #4d7ea8 40%,
+    #d9c26a 40%, #dfa04a 60%,
+    #cc7a2e 60%, #a85d1c 80%,
+    #9e3b2a 80%, #6f2019 100%);
+}
+
+html,
+body {
+  background: var(--color-ink-950);
+  color: var(--color-ink-100);
+  /* Swiping down on the map is a pan, never a request to reload. Without this,
+     mobile Chrome and an installed PWA both treat a downward drag that starts at
+     scroll-top as pull-to-refresh and throw the session away mid-gesture — the
+     same bug the Android shell had, arriving by a different route. `none` also
+     stops scroll chaining, so a flick inside the route sheet cannot bounce the
+     page behind it. */
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.005em;
+}
+
+html.senior {
+  font-size: 118%;
+}
+
+::selection {
+  background: rgba(111, 191, 94, 0.3);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── panel: flat hairline-bordered surface, no blur/glow ─── */
+.glass {
+  background: var(--color-ink-900);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+}
+
+.glass-strong {
+  background: var(--color-ink-900);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.6);
+}
+
+.hairline {
+  border-color: rgba(255, 255, 255, 0.07);
+}
+
+.heat-gradient {
+  background: var(--heat-gradient);
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #383633 transparent;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── pressable ─── */
+.press {
+  transition:
+    transform 0.25s var(--ease-spring),
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.25s;
+}
+.press:active {
+  transform: scale(0.96);
+}
+
+/* ─── MapLibre skin ─── */
+.maplibregl-map {
+  font-family: var(--font-sans);
+}
+.maplibregl-ctrl-attrib {
+  background: rgba(6, 6, 6, 0.55) !important;
+  color: #858179 !important;
+  font-size: 10px !important;
+  border-radius: 8px 0 0 0;
+}
+.maplibregl-ctrl-attrib a {
+  color: #adaaa5 !important;
+}
+.maplibregl-ctrl-attrib-button {
+  filter: invert(1) opacity(0.5);
+}
+.maplibregl-popup-content {
+  background: linear-gradient(180deg, rgba(32, 31, 29, 0.92), rgba(16, 15, 14, 0.94)) !important;
+  backdrop-filter: blur(24px);
+  color: #f3f3f2;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px !important;
+  padding: 14px 16px !important;
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7) !important;
+}
+.maplibregl-popup-tip {
+  display: none;
+}
+.maplibregl-popup-close-button {
+  color: #858179;
+  font-size: 18px;
+  right: 8px;
+  top: 6px;
+}
+
+/* ─── map markers ─── */
+.hm-pin {
+  cursor: grab;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
+  transition: transform 0.3s var(--ease-spring);
+}
+.hm-pin:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.hm-route-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(12px);
+}
+
+@keyframes hot-ping {
+  0% { transform: scale(0.5); opacity: 0.9; }
+  100% { transform: scale(3); opacity: 0; }
+}
+.hm-hotspot {
+  position: relative;
+  width: 14px;
+  height: 14px;
+}
+.hm-hotspot::before,
+.hm-hotspot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+}
+.hm-hotspot::before {
+  background: var(--c, #ef4444);
+  animation: hot-ping 2s var(--ease-out-expo) infinite;
+}
+.hm-hotspot::after {
+  background: var(--c, #ef4444);
+  border: 2px solid #060606;
+  box-shadow: 0 0 18px var(--c, #ef4444);
+}
+
+.hm-intervene-pin {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  line-height: 1;
+  background: rgba(14, 13, 12, 0.88);
+  border: 2px solid var(--c, #6fbf5e);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, #6fbf5e) 22%, transparent), 0 6px 14px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring);
+}
+.hm-intervene-pin:hover {
+  transform: scale(1.15);
+}
+
+.hm-community-pin {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--c, #9dc06a);
+  border: 2px solid #060606;
+  box-shadow: 0 0 10px var(--c, #9dc06a);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring);
+}
+.hm-community-pin:hover {
+  transform: scale(1.25);
+}
+/* ─── hydration / rest stops on a route ───
+   A filled drop is a stop with a real mapped source behind it; a hollow ring is a
+   stop the physiology called for where nothing is mapped within reach. The
+   difference matters more than the styling: one is somewhere to go, the other is a
+   warning to carry water. */
+.hm-break-pin {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px 999px 999px 2px;
+  transform: rotate(-45deg);
+  background: linear-gradient(140deg, #6fd0ff, #2f9bd6);
+  border: 2px solid #060606;
+  box-shadow: 0 2px 10px rgba(47, 155, 214, 0.55);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: #04121a;
+  font-size: 10px;
+  transition: transform 0.2s var(--ease-spring);
+}
+.hm-break-pin:hover {
+  transform: rotate(-45deg) scale(1.18);
+}
+.hm-break-pin[data-kind="rest"] {
+  background: linear-gradient(140deg, #ffd08a, #f2a33c);
+  box-shadow: 0 2px 10px rgba(242, 163, 60, 0.55);
+}
+.hm-break-pin[data-kind="water+rest"] {
+  background: linear-gradient(140deg, #9ee7a8, #46b36a);
+  box-shadow: 0 2px 10px rgba(70, 179, 106, 0.5);
+}
+/* In the twin the beacon is the visible marker; this stays only to be tappable. */
+.hm-break-pin.in-twin {
+  opacity: 0;
+}
+.hm-break-pin.dry {
+  background: transparent;
+  border: 2px dashed #f2a33c;
+  box-shadow: none;
+}
+
+/* ─── the traveller's arrow on the selected route ───
+   Sits on the route from the moment one is picked, at the start, pointing the way
+   the first leg runs; once a trip begins it slides along the line and turns with
+   it. The arrow is what carries the heading — a dot would say where you are and
+   nothing about which way you are facing, which is the half that tells you whether
+   you have already missed the turn. */
+.hm-travel-arrow {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+  /* No transition on transform: position and heading are driven per animation
+     frame, and a CSS ease on top of that lags the camera it is supposed to sit
+     under, so the arrow visibly trails its own route. */
+  will-change: transform;
+}
+.hm-travel-arrow svg {
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.75));
+}
+
+/* ─── emergency ─── */
+.hm-sos {
+  background: linear-gradient(135deg, #ff6b57 0%, #e03b2f 100%);
+  color: #fff;
+  box-shadow: 0 6px 18px -6px rgba(224, 59, 47, 0.8);
+}
+.hm-sos:hover {
+  filter: brightness(1.08);
+}
+
+/* ─── range (timeline) ─── */
+input[type="range"].hm-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].hm-range::-webkit-slider-runnable-track {
+  height: 26px;
+}
+input[type="range"].hm-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 26px;
+  background: transparent;
+  cursor: grab;
+}
+input[type="range"].hm-range::-moz-range-thumb {
+  width: 22px;
+  height: 26px;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+}
+
+input[type="range"].hm-mini {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: #272523;
+  outline: none;
+}
+input[type="range"].hm-mini::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(251, 138, 31, 0.25), 0 4px 10px rgba(0, 0, 0, 0.5);
+  cursor: grab;
+}
+input[type="range"].hm-mini::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #fff;
+  border: 0;
+}
+
+/* ─── motion ─── */
+@keyframes rise-in {
+  from { transform: translateY(14px) scale(0.98); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.rise-in {
+  animation: rise-in 0.55s var(--ease-out-expo) both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in {
+  animation: fade-in 0.4s ease both;
+}
+
+@keyframes pop-in {
+  from { transform: scale(0.9) translateY(8px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.pop-in {
+  animation: pop-in 0.45s var(--ease-spring) both;
+  transform-origin: bottom right;
+}
+
+@keyframes shimmer {
+  0% { background-position: -300px 0; }
+  100% { background-position: 300px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.07) 120px, rgba(255,255,255,0.03) 240px);
+  background-size: 600px 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0); }
+}
+.glow-pulse {
+  animation: glow-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes aurora {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(4%, -3%, 0) rotate(8deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+.aurora {
+  animation: aurora 18s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+/* Reduced motion (OS setting or in-app toggle) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* Live position marker. A simulated walk is deliberately a different colour from a
+   real fix, so a demo can never be mistaken for a real position on screen. */
+.hm-me {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #6fbf5e;
+  border: 2.5px solid #f2f4ee;
+  box-shadow: 0 0 0 6px rgba(157, 192, 106, 0.22), 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+.hm-me[data-sim="1"] {
+  background: #a9b6a2;
+  box-shadow: 0 0 0 6px rgba(169, 182, 162, 0.22), 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+.hm-me::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(157, 192, 106, 0.5);
+  animation: hm-me-ping 2.4s ease-out infinite;
+}
+@keyframes hm-me-ping {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
