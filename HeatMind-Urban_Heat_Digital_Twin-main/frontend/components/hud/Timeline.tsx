@@ -1,6 +1,6 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
+import { Pause, Play, RefreshCw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useFrames, useNearestFrame } from "@/lib/hooks";
 import { fmtTemp, heatColor } from "@/lib/heatColorScale";
@@ -21,6 +21,8 @@ export default function Timeline({ compact = false }: { compact?: boolean }) {
   const now = useClock((s) => s.now);
   const base = useClock((s) => s.base);
   const frames = useFrames((s) => s.frames);
+  const failedCount = useFrames((s) => Object.keys(s.failed).length);
+  const retryFrames = useFrames((s) => s.retry);
   const near = useNearestFrame();
   const [playing, setPlaying] = useState(false);
   const raf = useRef(0);
@@ -121,6 +123,7 @@ export default function Timeline({ compact = false }: { compact?: boolean }) {
   );
 
   return (
+    <div className="w-full">
     <div className={`glass flex items-center w-full ${compact ? "rounded-[22px] pl-1.5 pr-4 py-1.5 gap-3" : "rounded-[28px] pl-2.5 pr-5 py-2.5 gap-4"}`}>
       <button
         onClick={toggle}
@@ -154,6 +157,15 @@ export default function Timeline({ compact = false }: { compact?: boolean }) {
 
       {track}
       {!compact && <span className="hidden lg:block text-[10px] font-medium uppercase tracking-[0.16em] text-ink-400 shrink-0 [writing-mode:vertical-rl] rotate-180">Forecast</span>}
+    </div>
+    {failedCount > 0 && (
+      <div className="mt-2 flex items-center justify-between gap-3 rounded-xl border border-heat-4/20 bg-heat-4/10 px-3 py-2 text-[11px] text-ink-200" role="status" aria-live="polite">
+        <span>{failedCount} forecast time step{failedCount === 1 ? "" : "s"} unavailable. The displayed forecast may be incomplete.</span>
+        <button onClick={retryFrames} className="press inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 font-semibold text-cool-300 hover:bg-white/10" aria-label="Retry missing forecast frames">
+          <RefreshCw size={12} /> Retry
+        </button>
+      </div>
+    )}
     </div>
   );
 }

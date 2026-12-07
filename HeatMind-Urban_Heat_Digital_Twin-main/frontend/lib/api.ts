@@ -653,11 +653,20 @@ export class ApiError extends Error {
 
 async function req<T>(path: string, init?: RequestInit & { json?: unknown }): Promise<T> {
   const { json, ...rest } = init ?? {};
-  const res = await fetch(path, {
-    ...rest,
-    headers: { ...(json !== undefined ? { "content-type": "application/json" } : {}), ...(rest.headers ?? {}) },
-    body: json !== undefined ? JSON.stringify(json) : rest.body,
-  });
+  let res: Response;
+  try {
+    res = await fetch(path, {
+      ...rest,
+      headers: { ...(json !== undefined ? { "content-type": "application/json" } : {}), ...(rest.headers ?? {}) },
+      body: json !== undefined ? JSON.stringify(json) : rest.body,
+    });
+  } catch (error) {
+    if (error instanceof Error && error.name === "AbortError") throw error;
+    if (error instanceof TypeError) {
+      throw new ApiError(0, "Cannot reach the ThermoTwin backend. Check your connection and try again.");
+    }
+    throw error;
+  }
   if (!res.ok) {
     let msg = res.statusText;
     try {

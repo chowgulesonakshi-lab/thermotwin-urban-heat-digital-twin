@@ -1063,10 +1063,26 @@ export default function TwinMap() {
       </div>}
       {!ready && (
         <div className="absolute inset-0 grid place-items-center">
-          <div className="flex flex-col items-center gap-3 text-ink-400 text-sm fade-in">
-            <div className="w-10 h-10 rounded-full border-2 border-white/10 border-t-cool-400" style={{ animation: "spin-slow 0.9s linear infinite" }} />
-            {meta.error ? "Waiting for the HeatMind engine on :8000…" : "Booting the digital twin…"}
+          <div className="flex flex-col items-center gap-3 px-6 text-center text-ink-400 text-sm fade-in">
+            {meta.error ? (
+              <>
+                <div className="text-ink-100 font-semibold">ThermoTwin engine unavailable</div>
+                <p className="max-w-xs">{meta.error}</p>
+                <button onClick={meta.retry} className="press rounded-full bg-white/10 px-4 py-2 font-semibold text-cool-300 hover:bg-white/15">Retry connection</button>
+              </>
+            ) : (
+              <>
+                <div className="w-10 h-10 rounded-full border-2 border-white/10 border-t-cool-400" style={{ animation: "spin-slow 0.9s linear infinite" }} />
+                Booting the digital twin…
+              </>
+            )}
           </div>
+        </div>
+      )}
+      {ready && zone.error && (
+        <div className="absolute top-4 left-1/2 z-30 flex max-w-[min(92vw,420px)] -translate-x-1/2 items-center gap-3 rounded-2xl border border-heat-4/20 bg-ink-950/95 px-4 py-3 text-[12px] text-ink-200 shadow-xl" role="alert">
+          <span className="flex-1">Neighbourhood layers are temporarily unavailable. The base map is still usable.</span>
+          <button onClick={zone.retry} className="press shrink-0 rounded-full bg-white/10 px-3 py-1.5 font-semibold text-cool-300 hover:bg-white/15">Retry</button>
         </div>
       )}
       {/* soft vignette so floating glass reads over the map */}
