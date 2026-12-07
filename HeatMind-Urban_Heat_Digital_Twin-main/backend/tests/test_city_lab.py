@@ -88,7 +88,8 @@ class CityLabTests(unittest.TestCase):
         ]
         out = validate_readings(rows)
         self.assertEqual(out["assessment"]["status"], "preliminary")
-        self.assertTrue(out["assessment"]["independent_accuracy_claim_allowed"])
+        self.assertFalse(out["assessment"]["independent_accuracy_claim_allowed"])
+        self.assertTrue(out["assessment"]["preliminary_evaluation_allowed"])
         self.assertEqual(out["evaluation"]["count"], 10)
         self.assertEqual(out["stats"]["mae_c"], 1.0)
 
