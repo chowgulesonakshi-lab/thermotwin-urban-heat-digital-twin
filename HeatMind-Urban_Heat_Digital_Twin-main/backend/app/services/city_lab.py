@@ -203,6 +203,7 @@ def validate_readings(rows, tolerance=2.0, *, demo=False):
             "status": "synthetic_demo",
             "label": "Demonstration only",
             "independent_accuracy_claim_allowed": False,
+            "preliminary_evaluation_allowed": False,
             "reason": "Synthetic readings are generated for workflow demonstration and are not independent observations.",
         }
     elif reconstructed:
@@ -223,8 +224,9 @@ def validate_readings(rows, tolerance=2.0, *, demo=False):
         assessment = {
             "status": "preliminary",
             "label": "Preliminary paired evaluation",
-            "independent_accuracy_claim_allowed": True,
-            "reason": "This comparison uses supplied saved predictions and observations. It is preliminary and does not establish broad geographic or seasonal performance.",
+            "independent_accuracy_claim_allowed": False,
+            "preliminary_evaluation_allowed": True,
+            "reason": "This comparison uses supplied saved predictions and observations. It is preliminary, the observation provenance is not independently verified, and it does not establish broad geographic or seasonal performance.",
         }
     return {"source": "synthetic_demo" if demo else "uploaded_observations", "metric": rows[0]["metric"],
             "metric_label": METRICS[rows[0]["metric"]], "rows": paired, "tolerance_c": tolerance,
