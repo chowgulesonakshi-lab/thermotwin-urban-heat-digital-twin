@@ -134,8 +134,6 @@ def score_route(*, persona: str, seconds: np.ndarray, lengths: np.ndarray, feels
         raise ValueError("lengths must contain only positive values")
     if np.any((exposure < 0) | (exposure > 1)):
         raise ValueError("exposure values must be between 0 and 1")
-    if np.any(surface_excess < 0):
-        raise ValueError("surface_excess values must be non-negative")
     if np.any((asphalt < 0) | (asphalt > 1)):
         raise ValueError("asphalt values must be between 0 and 1")
 
