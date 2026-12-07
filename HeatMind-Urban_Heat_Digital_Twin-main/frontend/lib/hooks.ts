@@ -75,21 +75,32 @@ export function useBaseTime(): string {
 interface FrameState {
   key: string;
   frames: (DecodedFrame | null)[];
+  failed: Record<number, string>;
+  retryNonce: number;
   put: (key: string, i: number, f: DecodedFrame) => void;
+  fail: (key: string, i: number, message: string) => void;
   reset: (key: string) => void;
+  retry: () => void;
 }
 
 export const useFrames = create<FrameState>()((set) => ({
   key: "",
   frames: TIMELINE.map(() => null),
+  failed: {},
+  retryNonce: 0,
   put: (key, i, f) =>
     set((s) => {
       if (s.key !== key) return s;
       const frames = s.frames.slice();
       frames[i] = f;
-      return { frames };
+      const failed = { ...s.failed };
+      delete failed[i];
+      return { frames, failed };
     }),
-  reset: (key) => set({ key, frames: TIMELINE.map(() => null) }),
+  fail: (key, i, message) =>
+    set((s) => s.key === key ? { failed: { ...s.failed, [i]: message } } : s),
+  reset: (key) => set({ key, frames: TIMELINE.map(() => null), failed: {} }),
+  retry: () => set((s) => ({ failed: {}, retryNonce: s.retryNonce + 1 })),
 }));
 
 /** Mount once: loads every keyframe (Now → +3h) for the current scenario / simulation. */
@@ -98,16 +109,18 @@ export function useFrameLoader() {
   const base = useBaseTime();
   const simOffset = useMap((s) => s.simOffsetMin);
   const tempDelta = useMap((s) => s.tempDelta);
+  const retryNonce = useFrames((s) => s.retryNonce);
   useEffect(() => {
     if (!base) return;
     const key = `${scenario}|${base}|${simOffset}|${tempDelta}`;
     const st = useFrames.getState();
-    // keep showing the previous frames until new ones arrive, but tag the new key
-    if (st.key !== key) useFrames.setState({ key });
+    if (st.key !== key) st.reset(key);
+    const current = useFrames.getState();
     // Prioritise the visible frame and bound CPU/memory pressure on the backend.
-    // Previously all thirteen physics jobs ran at once, delaying route requests.
+    // Retry only missing frames; successful keyframes remain cached in the store.
     const nearest = Math.min(TIMELINE.length - 1, Math.round(useMap.getState().timeMin / 15));
-    const queue = [...new Set([nearest, 0, ...TIMELINE.map((_, i) => i)])];
+    const missing = TIMELINE.map((_, i) => i).filter((i) => !current.frames[i]);
+    const queue = [...new Set([nearest, 0, ...missing])].filter((i) => !current.frames[i]);
     let cancelled = false;
     const load = async () => {
       while (!cancelled && queue.length) {
@@ -115,13 +128,18 @@ export function useFrameLoader() {
         try {
           const f = await getFrame(scenario, base, simOffset + TIMELINE[i], tempDelta);
           if (!cancelled) useFrames.getState().put(key, i, f);
-        } catch { /* Other keyframes can still load after a failed request. */ }
+        } catch (error) {
+          if (!cancelled) {
+            const message = error instanceof Error ? error.message : "Forecast frame failed to load.";
+            useFrames.getState().fail(key, i, message);
+          }
+        }
       }
     };
     void load();
     void load();
     return () => { cancelled = true; };
-  }, [scenario, base, simOffset, tempDelta]);
+  }, [scenario, base, simOffset, tempDelta, retryNonce]);
 }
 
 /** The loaded keyframe nearest to the timeline position (for stats and labels). */
