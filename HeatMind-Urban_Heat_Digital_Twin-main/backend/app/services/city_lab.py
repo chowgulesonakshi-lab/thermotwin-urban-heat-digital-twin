@@ -191,16 +191,60 @@ def validate_readings(rows, tolerance=2.0, *, demo=False):
                 raise ValueError("Matching weather is unavailable. Include predicted_c from a saved model snapshot; climatology cannot establish observation accuracy.")
             predicted = tw.sample(frame, row["lat"], row["lon"])[row["metric"]]
             source, weather_source = "twin_reconstruction", frame.weather.source
-        paired.append({**row, "predicted_c": round(predicted, 2), "error_c": round(predicted - row["observed_c"], 3),
+        error = round(predicted - row["observed_c"], 3)
+        paired.append({**row, "predicted_c": round(predicted, 2), "error_c": error,
+                       "absolute_error_c": round(abs(error), 3),
                        "reference_source": source, "weather_source": weather_source})
-    errors = np.array([r["error_c"] for r in paired])
+    errors = np.array([r["error_c"] for r in paired], dtype=float)
+    count = len(paired)
+    reconstructed = any(r["reference_source"] == "twin_reconstruction" for r in paired)
+    if demo:
+        assessment = {
+            "status": "synthetic_demo",
+            "label": "Demonstration only",
+            "independent_accuracy_claim_allowed": False,
+            "preliminary_evaluation_allowed": False,
+            "reason": "Synthetic readings are generated for workflow demonstration and are not independent observations.",
+        }
+    elif reconstructed:
+        assessment = {
+            "status": "reconstructed_comparison",
+            "label": "Reconstruction, not forecast verification",
+            "independent_accuracy_claim_allowed": False,
+            "preliminary_evaluation_allowed": False,
+            "reason": "At least one prediction was reconstructed from the current twin; it is not an archived forecast made before the observation.",
+        }
+    elif count < 10:
+        assessment = {
+            "status": "insufficient_samples",
+            "label": "Insufficient sample size",
+            "independent_accuracy_claim_allowed": False,
+            "preliminary_evaluation_allowed": False,
+            "reason": "At least 10 matched prediction-observation pairs are recommended for a preliminary assessment.",
+        }
+    else:
+        assessment = {
+            "status": "preliminary",
+            "label": "Preliminary paired evaluation",
+            "independent_accuracy_claim_allowed": False,
+            "preliminary_evaluation_allowed": True,
+            "reason": "This comparison uses supplied saved predictions and observations. It is preliminary, the observation provenance is not independently verified, and it does not establish broad geographic or seasonal performance.",
+        }
     return {"source": "synthetic_demo" if demo else "uploaded_observations", "metric": rows[0]["metric"],
             "metric_label": METRICS[rows[0]["metric"]], "rows": paired, "tolerance_c": tolerance,
-            "stats": {"count": len(rows), "mae_c": round(float(np.abs(errors).mean()), 3),
+            "assessment": assessment,
+            "evaluation": {"method": "paired_prediction_vs_observation",
+                           "prediction_source": "synthetic_demo" if demo else
+                                                "reconstructed_current_twin" if reconstructed else
+                                                "supplied_saved_predictions",
+                           "minimum_recommended_pairs": 10,
+                           "count": count},
+            "stats": {"count": count, "mae_c": round(float(np.abs(errors).mean()), 3),
                       "rmse_c": round(float(np.sqrt(np.square(errors).mean())), 3),
-                      "bias_c": round(float(errors.mean()), 3), "within_tolerance_pct": round(float((np.abs(errors) <= tolerance).mean() * 100), 1)},
+                      "bias_c": round(float(errors.mean()), 3),
+                      "within_tolerance_pct": round(float((np.abs(errors) <= tolerance).mean() * 100), 1)},
             "note": "Synthetic demo readings demonstrate the workflow, not model accuracy." if demo else
-                    "Uploaded observations and saved references are supplied by you, not independently verified. Missing references are reconstructed with the current twin and matching weather, not an archived forecast. Comparison never trains or recalibrates the model."}
+                    "Uploaded observations and saved predictions are supplied by you, not independently verified. A reconstructed current-twin value is not an archived forecast. Comparison never trains or recalibrates the model."}
 
 
 def demo_readings(area, metric, tolerance=2):
