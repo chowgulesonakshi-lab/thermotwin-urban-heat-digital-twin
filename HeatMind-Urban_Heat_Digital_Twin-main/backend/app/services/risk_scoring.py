@@ -95,6 +95,90 @@ def score_route(*, persona: str, seconds: np.ndarray, lengths: np.ndarray, feels
       * `mode_exertion` — metabolic load. A driver sitting still is not exerting, and
         the exertion factor is weighted "Very High" for a delivery rider.
     """
+    # Validate the scoring boundary before NumPy operations. These arrays are built
+    # from route geometry and model fields; a malformed or non-finite value must not
+    # silently become a plausible-looking public risk score.
+    if persona not in PERSONAS:
+        raise ValueError(f"unknown persona: {persona}")
+
+    vectors = {
+        "seconds": seconds, "lengths": lengths, "feels": feels,
+        "exposure": exposure, "surface_excess": surface_excess, "asphalt": asphalt,
+    }
+    checked: dict[str, np.ndarray] = {}
+    expected_size: int | None = None
+    for name, value in vectors.items():
+        try:
+            arr = np.asarray(value, dtype=float)
+        except (TypeError, ValueError, OverflowError) as exc:
+            raise ValueError(f"{name} must be a numeric one-dimensional array") from exc
+        if arr.ndim != 1 or arr.size == 0:
+            raise ValueError(f"{name} must be a non-empty one-dimensional array")
+        if expected_size is None:
+            expected_size = arr.size
+        elif arr.size != expected_size:
+            raise ValueError("route input arrays must have equal lengths")
+        if not np.isfinite(arr).all():
+            raise ValueError(f"{name} must contain only finite values")
+        checked[name] = arr
+
+    seconds = checked["seconds"]
+    lengths = checked["lengths"]
+    feels = checked["feels"]
+    exposure = checked["exposure"]
+    surface_excess = checked["surface_excess"]
+    asphalt = checked["asphalt"]
+    if np.any(seconds <= 0):
+        raise ValueError("seconds must contain only positive values")
+    if np.any(lengths <= 0):
+        raise ValueError("lengths must contain only positive values")
+    if np.any((exposure < 0) | (exposure > 1)):
+        raise ValueError("exposure values must be between 0 and 1")
+    if np.any((asphalt < 0) | (asphalt > 1)):
+        raise ValueError("asphalt values must be between 0 and 1")
+
+    scalar_values = {
+        "intensity": intensity, "total_m": total_m,
+        "mode_exposure": mode_exposure, "mode_exertion": mode_exertion,
+    }
+    for name, value in scalar_values.items():
+        try:
+            valid = math.isfinite(float(value))
+        except (TypeError, ValueError, OverflowError):
+            valid = False
+        if not valid:
+            raise ValueError(f"{name} must be a finite number")
+    intensity = float(intensity)
+    total_m = float(total_m)
+    mode_exposure = float(mode_exposure)
+    mode_exertion = float(mode_exertion)
+    if not 0 <= intensity <= 1:
+        raise ValueError("intensity must be between 0 and 1")
+    if total_m <= 0:
+        raise ValueError("total_m must be positive")
+    if mode_exposure < 0 or mode_exposure > 1:
+        raise ValueError("mode_exposure must be between 0 and 1")
+    if mode_exertion < 0:
+        raise ValueError("mode_exertion must be non-negative")
+    if not math.isclose(float(lengths.sum()), total_m, rel_tol=1e-3, abs_tol=0.1):
+        raise ValueError("total_m must match the sum of route segment lengths")
+
+    try:
+        speed = None if speed_ms is None else float(speed_ms)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("speed_ms must be a finite positive number") from exc
+    if speed is not None and (not math.isfinite(speed) or speed <= 0):
+        raise ValueError("speed_ms must be a finite positive number")
+
+    try:
+        poi_positions = np.asarray(poi_positions_m, dtype=float)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("poi_positions_m must contain finite route positions") from exc
+    if poi_positions.ndim != 1 or not np.isfinite(poi_positions).all():
+        raise ValueError("poi_positions_m must be a one-dimensional array of finite positions")
+    if np.any((poi_positions < 0) | (poi_positions > total_m)):
+        raise ValueError("poi_positions_m must lie within the route distance")
+
     P = PERSONAS[persona]
     mins = seconds / 60.0
     dur = float(mins.sum())
