@@ -1,106 +1,164 @@
-# ThermoTwin — Urban Heat Digital Twin
+# 🌡️ ThermoTwin — Urban Heat Digital Twin
 
-ThermoTwin is a street-scale urban heat digital twin for the Narhe–Dhayari area of Pune, Maharashtra. It combines an interactive 3D map, physics-informed heat modelling, short-horizon heat forecasts, heat-aware route comparison, personal heat-risk explanations, and a City Lab for exploring cooling interventions.
+**A Street-Level Urban Heat Monitoring, Prediction and Decision-Support Platform**
 
-> **Demo area:** approximately 4 km² around TSSM Bhivarabai Sawant College of Engineering & Research (BSCOER), Narhe / Dhayari, Pune.
+ThermoTwin is an urban heat digital twin designed for the Narhe–Dhayari region of Pune, Maharashtra, India. It combines interactive 3D visualization, physics-informed heat modelling, short-term heat forecasting, heat-aware route planning, personalized heat-risk assessment, and neighbourhood cooling simulations.
 
-## What it does
+The platform aims to help people understand urban heat conditions at street level, make more informed travel decisions, and explore practical strategies for reducing heat exposure.
 
-- **3D urban heat twin:** visualises buildings, streets, canopy, sun exposure, shadows, and modelled ground heat.
-- **Heat forecasting:** explores near-term heat conditions up to three hours ahead.
-- **Heat-aware routing:** compares routes using heat exposure, shade, travel mode, and mapped amenities.
-- **Personal heat risk:** explains route risk for different personas and travel modes.
-- **Heat Passport:** tracks exposure and route-related heat metrics using an anonymous session.
-- **City Lab:** explores neighbourhood cooling proposals and compares modelled intervention outcomes.
+> **Demo Area:** Approximately 4 km² around TSSM Bhivarabai Sawant College of Engineering & Research (BSCOER), Narhe–Dhayari, Pune, Maharashtra.
 
-## Repository layout
+---
 
-The application source currently lives in `HeatMind-Urban_Heat_Digital_Twin-main/`:
+## 📌 Project Overview
 
-```text
-HeatMind-Urban_Heat_Digital_Twin-main/
-├── backend/       FastAPI API, heat models, routing, data and tests
-├── frontend/      Next.js, React, MapLibre and Three.js application
-├── android/       Android project
-├── docs/          Product and demo documentation
-├── scripts/       Data and development scripts
-├── start-dev.ps1  Windows development launcher
-└── start-dev.sh   macOS / Linux development launcher
-```
+Urban heat is not distributed equally across a city. Building density, road surfaces, vegetation, sunlight, traffic and surrounding structures can create significant temperature differences between nearby streets.
 
-## Run locally
+ThermoTwin addresses this challenge through a digital representation of the neighbourhood that combines mapped urban infrastructure with physics-informed heat modelling.
 
-### Requirements
+The platform provides:
 
-- Python 3.11 or newer
-- Node.js 20.9 or newer
-- npm
+- Interactive visualization of urban heat conditions.
+- Short-term heat predictions for up to three hours.
+- Comparison of routes based on heat exposure and shade.
+- Personalized heat-risk explanations.
+- Heat exposure tracking through a Digital Heat Passport.
+- Simulation of neighbourhood cooling interventions.
 
-### Windows
+---
 
-From the repository root:
+## ✨ Key Features
 
-```powershell
-cd .\HeatMind-Urban_Heat_Digital_Twin-main
-powershell -ExecutionPolicy Bypass -File .\start-dev.ps1
-```
+### 1. Interactive 3D Urban Heat Digital Twin
+- Visualizes buildings, roads, vegetation and surrounding urban infrastructure.
+- Displays modelled ground heat and building shadows.
+- Uses sun position and urban geometry to represent changing shade conditions.
+- Provides an interactive map-based view of the neighbourhood.
 
-### macOS / Linux
+### 2. Physics-Informed Heat Modelling
+- Estimates pedestrian-level heat conditions using multiple environmental factors.
+- Considers solar exposure, building geometry, surface materials and vegetation.
+- Models the effects of urban-canyon geometry and sky-view factor.
+- Incorporates traffic-related and industrial anthropogenic heat estimates.
 
-```bash
-cd HeatMind-Urban_Heat_Digital_Twin-main
-chmod +x ./start-dev.sh
-./start-dev.sh
-```
+### 3. Future Heat Prediction
+- Explores heat conditions from the current time up to three hours ahead.
+- Uses future solar positions and available weather forecasts.
+- Provides forecast keyframes at 15-minute intervals.
+- Allows users to explore how heat conditions change over time.
 
-The app is served at [http://localhost:3000](http://localhost:3000). The FastAPI documentation is at [http://localhost:8000/docs](http://localhost:8000/docs).
+### 4. Heat-Aware Route Planning
+- Compares alternative routes based on heat exposure and travel conditions.
+- Considers shade, travel mode, route duration and mapped amenities.
+- Supports walking, cycling, two-wheelers, cars and buses.
+- Provides route comparisons and heat-related trade-offs.
 
-### Run checks manually
+### 5. Personalized Heat Risk Assessment
+- Evaluates heat exposure using factors such as peak heat, shade, exertion and rest opportunities.
+- Supports different personas, including students, outdoor workers, senior citizens and delivery riders.
+- Generates understandable explanations for route-related heat-risk scores.
 
-Backend:
+### 6. Digital Heat Passport
+- Tracks heat exposure and shaded travel distance.
+- Records rest-stop information and exposure-related metrics.
+- Provides progress indicators, streaks and badges.
+- Uses anonymous session-based storage.
 
-```bash
-cd HeatMind-Urban_Heat_Digital_Twin-main/backend
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-```
+### 7. City Lab — Cooling Intervention Simulator
+- Allows users to explore neighbourhood cooling proposals.
+- Simulates interventions such as tree canopy, shaded areas and pavement changes.
+- Compares estimated before-and-after heat conditions.
+- Supports budget-based proposal exploration.
 
-Frontend:
+### 8. Heat Simulation and Explainability
+- Allows users to simulate temperature changes and time progression.
+- Re-evaluates routes under changed conditions.
+- Provides explanations behind heat-risk scores and route recommendations.
 
-```bash
-cd HeatMind-Urban_Heat_Digital_Twin-main/frontend
-npm ci
-npm run lint
-npm run build
-```
+---
 
-## Data provenance and limitations
+## 🏗️ System Architecture
 
-ThermoTwin deliberately distinguishes measured, mapped, estimated, and modelled information.
+ThermoTwin follows a frontend-backend architecture.
 
-- Street geometry, building footprints, mapped amenities, and bus-stop records are sourced from OpenStreetMap.
-- Building heights are taken from OSM tags where available and estimated for untagged buildings.
-- Tree canopy is estimated; this area does not have a complete tree survey in the project data.
-- Heat surfaces and future heat conditions are modelled, not direct measurements from a dense local sensor network.
-- Bus headways and ride times are modelled where a published corridor timetable is unavailable.
-- Weather uses Open-Meteo when available, with a climatology fallback.
+| Component | Responsibility |
+|---|---|
+| Frontend | Interactive user interface, maps, 3D visualization and dashboards |
+| Backend | Heat modelling, forecasting, routing and risk calculations |
+| Database | Stores application data and anonymous session information |
+| Mapping and Geospatial Layer | Represents streets, buildings, amenities and neighbourhood geometry |
+| Modelling Layer | Calculates heat conditions, shadows and future scenarios |
 
-City Lab intervention outputs are scenario estimates, not guaranteed real-world temperature reductions or deployment quotations. The synthetic sensor-validation demo does not establish model accuracy. Consult the in-app provenance and assumptions before interpreting any result.
+### Application Workflow
 
-## Configuration and secrets
+1. Urban geographic data is used to represent the selected neighbourhood.
+2. The backend processes environmental and spatial information.
+3. Physics-informed models estimate heat conditions and future scenarios.
+4. The routing engine evaluates alternative travel paths.
+5. The risk engine generates personalized heat-risk explanations.
+6. The frontend displays the results through interactive maps, visualizations and dashboards.
 
-Optional provider credentials are configured on the backend. Copy `backend/.env.example` to `backend/.env` and add only the keys you intend to use. Never commit `.env` files or expose server credentials through frontend environment variables.
+---
 
-## Documentation
+## 🛠️ Technology Stack
 
-The detailed technical documentation, API route inventory, modelling notes, and demo walkthrough are in [the application README](HeatMind-Urban_Heat_Digital_Twin-main/README.md) and the [docs directory](HeatMind-Urban_Heat_Digital_Twin-main/docs/).
+| Layer | Technologies |
+|---|---|
+| Frontend | Next.js 16, React 19, TypeScript |
+| Styling | Tailwind CSS v4 |
+| Maps | MapLibre GL |
+| 3D Visualization | Three.js |
+| State Management | Zustand |
+| Backend | Python, FastAPI |
+| Numerical Computing | NumPy |
+| Database | SQLite |
+| HTTP Client | httpx |
+| Testing | Python unittest, ESLint, Next.js Build |
 
-## Technology
+---
 
-- **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS, MapLibre GL, Three.js, Zustand
-- **Backend:** FastAPI, Python, NumPy, httpx, SQLite
-- **Tests:** Python unittest, ESLint, Next.js production build
+Important: Modelled heat values are not direct measurements from a dense local sensor network. Estimated cooling outcomes are scenario results, not guaranteed real-world temperature reductions. Synthetic sensor-validation demonstrations do not establish model accuracy.
 
-## Development
+🔐 Configuration and Security
 
-Changes should preserve explicit data provenance, avoid presenting modelled values as live sensor readings, and keep API credentials server-side. The GitHub Actions workflow runs backend tests and frontend lint/build checks on pushes and pull requests.
+Optional provider credentials are configured through backend environment variables.
+
+Copy backend/.env.example to backend/.env when required.
+
+Keep API keys and server credentials out of frontend code.
+
+Never commit .env files or expose private credentials in the repository.
+
+🔮 Future Scope
+
+-Potential future enhancements include:
+
+-Integration of satellite-based land surface temperature datasets.
+
+-Expansion of heat modelling to larger urban regions.
+
+-Historical heat analysis and improved model validation using real sensor observations.
+
+-Integration of additional environmental and traffic datasets.
+
+-City-scale geospatial storage and analysis using PostGIS.
+
+-Integration with municipal heat-action planning initiatives.
+
+These are planned directions, not necessarily features currently implemented.
+
+📚 Documentation
+
+For detailed implementation information, modelling explanations, API routes, technical notes and demonstration instructions, refer to:
+
+-Detailed Application README
+
+-Project Documentation
+
+-API Documentation (available after starting the backend)
+
+🎯 Project Goal
+
+ThermoTwin aims to make urban heat information more understandable and actionable by combining geospatial visualization, physics-informed modelling, route intelligence and personalized risk assessment.
+
+Understand the heat. Predict the heat. Navigate the heat. Build cooler neighbourhoods.
