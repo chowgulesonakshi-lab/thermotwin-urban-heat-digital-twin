@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { create } from "zustand";
-import { api, type Meta, type ZoneData } from "./api";
+import { api, type ForecastSkill, type Meta, type ZoneData } from "./api";
 import { keyframes, SCENARIO, TIMELINE, useClock, useMap, usePrefs } from "./store";
 import { getFrame, type DecodedFrame } from "./twin";
 
@@ -19,6 +19,7 @@ function once<T>(fn: () => Promise<T>) {
 
 export const getMeta = once(api.meta);
 const metaOnce = getMeta;
+const skillOnce = once(api.forecastSkill);
 const zoneOnce = once(api.zone);
 const poisOnce = once(api.pois);
 const busStopsOnce = once(api.busStops);
@@ -57,6 +58,7 @@ function useAsync<T>(fn: () => Promise<T>, deps: unknown[] = []) {
 }
 
 export const useMeta = () => useAsync<Meta>(metaOnce);
+export const useForecastSkill = () => useAsync<ForecastSkill>(skillOnce);
 export const useZone = () => useAsync<ZoneData>(zoneOnce);
 export const usePois = () => useAsync(poisOnce);
 /** Real OSM bus stops. Fetched once and shared — the list does not change. */
@@ -80,6 +82,9 @@ export function useBaseTime(): string {
 interface FrameState {
   key: string;
   frames: (DecodedFrame | null)[];
+  /** Tracks which indices belong to the current `key` (stale frames stay visible until replaced). */
+  loadedMask: boolean[];
+  loadedCount: number;
   failed: Record<number, string>;
   retryNonce: number;
   put: (key: string, i: number, f: DecodedFrame) => void;
@@ -91,6 +96,8 @@ interface FrameState {
 export const useFrames = create<FrameState>()((set) => ({
   key: "",
   frames: TIMELINE.map(() => null),
+  loadedMask: TIMELINE.map(() => false),
+  loadedCount: 0,
   failed: {},
   retryNonce: 0,
   put: (key, i, f) =>
@@ -98,13 +105,16 @@ export const useFrames = create<FrameState>()((set) => ({
       if (s.key !== key) return s;
       const frames = s.frames.slice();
       frames[i] = f;
+      const loadedMask = s.loadedMask.slice();
+      loadedMask[i] = true;
       const failed = { ...s.failed };
       delete failed[i];
-      return { frames, failed };
+      return { frames, loadedMask, loadedCount: loadedMask.filter(Boolean).length, failed };
     }),
   fail: (key, i, message) =>
     set((s) => s.key === key ? { failed: { ...s.failed, [i]: message } } : s),
-  reset: (key) => set({ key, frames: TIMELINE.map(() => null), failed: {} }),
+  // Stale-while-revalidate: keep previous frames visible until new ones arrive.
+  reset: (key) => set({ key, loadedMask: TIMELINE.map(() => false), loadedCount: 0, failed: {} }),
   retry: () => set((s) => ({ failed: {}, retryNonce: s.retryNonce + 1 })),
 }));
 
@@ -124,8 +134,8 @@ export function useFrameLoader() {
     // Prioritise the visible frame and bound CPU/memory pressure on the backend.
     // Retry only missing frames; successful keyframes remain cached in the store.
     const nearest = Math.min(TIMELINE.length - 1, Math.round(useMap.getState().timeMin / 15));
-    const missing = TIMELINE.map((_, i) => i).filter((i) => !current.frames[i]);
-    const queue = [...new Set([nearest, 0, ...missing])].filter((i) => !current.frames[i]);
+    const missing = TIMELINE.map((_, i) => i).filter((i) => !current.loadedMask[i]);
+    const queue = [...new Set([nearest, 0, ...missing])].filter((i) => !current.loadedMask[i]);
     let cancelled = false;
     const load = async () => {
       while (!cancelled && queue.length) {

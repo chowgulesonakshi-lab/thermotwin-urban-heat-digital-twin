@@ -58,6 +58,44 @@ def health():
     return {"ok": True}
 
 
+@app.get("/api/forecast-skill", tags=["meta"])
+def forecast_skill():
+    """E5: Return real held-out forecast skill from eval/results/forecast_models.json if present."""
+    from pathlib import Path
+    import json
+
+    results_dir = Path(__file__).resolve().parent.parent / "eval" / "results"
+    models_file = results_dir / "forecast_models.json"
+    if not models_file.exists():
+        return {"available": False}
+    try:
+        data = json.loads(models_file.read_text(encoding="utf-8"))
+        winner = data.get("winner_heldout_air_c") or "icon_global"
+        heldout_air = data.get("heldout_30pct", {}).get("air_c", {})
+        horizons = {}
+        for h in ("+1h", "+2h", "+3h"):
+            m = heldout_air.get(h, {}).get(winner)
+            if m:
+                horizons[h] = {"mae": m.get("mae"), "n": m.get("n")}
+        bias_file = results_dir / "forecast_bias_correction.json"
+        bias_note = None
+        if bias_file.exists():
+            b = json.loads(bias_file.read_text(encoding="utf-8"))
+            ac = b.get("variables", {}).get("air_c", {})
+            if ac.get("improved"):
+                bias_note = f"bias-corrected MAE {ac.get('heldout_mae_after')}°C (was {ac.get('heldout_mae_before')}°C)"
+        return {
+            "available": True,
+            "model": winner,
+            "station": data.get("station", {}).get("name"),
+            "period_utc": data.get("period_utc"),
+            "horizons": horizons,
+            "bias_note": bias_note,
+        }
+    except Exception:
+        return {"available": False}
+
+
 @app.get("/api/meta", tags=["meta"])
 def meta():
     z = get_zone()
@@ -73,10 +111,10 @@ def meta():
         "transit": transit_describe(),
         "provenance": [
             {"layer": "Street network", "source": "OpenStreetMap (Overpass)", "status": "real"},
-            {"layer": "Building footprints", "source": "OpenStreetMap", "status": "real"},
-            {"layer": "Building heights", "source": "OSM levels where tagged; typology estimate otherwise", "status": "mixed"},
-            {"layer": "Land use / water", "source": "OpenStreetMap", "status": "real"},
-            {"layer": "Tree canopy", "source": "Estimated street & campus canopy (no OSM tree survey here)", "status": "estimated"},
+            {"layer": "Building footprints", "source": "Overture Maps + OpenStreetMap", "status": "real"},
+            {"layer": "Building heights", "source": "Google Open Buildings 2.5D (2023) + OSM levels where tagged", "status": "real"},
+            {"layer": "Land use / water", "source": "ESA WorldCover (2021) + OpenStreetMap", "status": "real"},
+            {"layer": "Tree canopy", "source": "Meta/WRI Global Canopy Height (2020) + OSM tree points", "status": "real"},
             {"layer": "Water / rest / shade points", "source": "OSM amenities + seeded points", "status": "mixed"},
             {"layer": "Sun position", "source": "NOAA solar ephemeris", "status": "real"},
             {"layer": "Ambient weather", "source": "Open-Meteo at the live current time (Pune climatology fallback offline)", "status": "mixed"},

@@ -151,7 +151,15 @@ export default function Timeline({ compact = false }: { compact?: boolean }) {
           ) : (
             `+${Math.round(timeMin)} min`
           )}
-          {!compact && near ? <span>· {fmtTemp(near.weather.air_c, units)} air{near.weather.stale ? ` · cached ${Math.max(1, Math.round((near.weather.age_seconds ?? 0) / 60))}m` : ""}</span> : null}
+          {!compact && near ? (
+            <span title={near.stats.uncertainty?.label}>
+              · {fmtTemp(near.weather.air_c, units)} air
+              {near.stats.uncertainty
+                ? ` (${Math.round(units === "F" ? (near.stats.uncertainty.p10_c * 9) / 5 + 32 : near.stats.uncertainty.p10_c)}–${Math.round(units === "F" ? (near.stats.uncertainty.p90_c * 9) / 5 + 32 : near.stats.uncertainty.p90_c)}°)`
+                : ""}
+              {near.weather.stale ? ` · cached ${Math.max(1, Math.round((near.weather.age_seconds ?? 0) / 60))}m` : ""}
+            </span>
+          ) : null}
         </div>
       </div>
 

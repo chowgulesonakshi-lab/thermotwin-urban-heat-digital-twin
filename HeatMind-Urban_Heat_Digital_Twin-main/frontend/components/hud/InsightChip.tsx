@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronRight, Flame, Snowflake } from "lucide-react";
-import { useFrames, useMeta, useNearestFrame } from "@/lib/hooks";
+import { useForecastSkill, useFrames, useMeta, useNearestFrame } from "@/lib/hooks";
 import { fmtClock, fmtTemp, heatColor } from "@/lib/heatColorScale";
 import { TIMELINE, TIMELINE_MAX, useMap, usePrefs } from "@/lib/store";
 import AnimatedNumber from "@/components/ui/AnimatedNumber";
@@ -31,8 +31,9 @@ export function InsightChip({ compact = false }: { compact?: boolean }) {
             <AnimatedNumber value={conv(f.stats.street_min_c)} />–<AnimatedNumber value={conv(f.stats.street_max_c)} />°
             <span className="text-ink-400 font-normal text-[12px] ml-1.5">streets</span>
           </span>
-          <span className="block text-[11px] text-ink-400 mt-1">
-            City says {fmtTemp(f.weather.air_c, units)} · Δ{Math.round(f.stats.street_spread_c)}°
+          <span className="block text-[11px] text-ink-400 mt-1" title={f.stats.uncertainty?.label}>
+            City says {fmtTemp(f.weather.air_c, units)}
+            {f.stats.uncertainty ? ` (${Math.round(conv(f.stats.uncertainty.p10_c))}–${Math.round(conv(f.stats.uncertainty.p90_c))}°)` : ""} · Δ{Math.round(f.stats.street_spread_c)}°
           </span>
         </span>
       ) : (
@@ -57,6 +58,7 @@ export function InsightPanel() {
   const set = useMap((s) => s.set);
   const units = usePrefs((s) => s.units);
   const meta = useMeta();
+  const skill = useForecastSkill();
   if (!f) return <div className="skeleton h-64 rounded-3xl" />;
   const s = f.stats;
   const lo = Math.min(s.street_min_c, s.city_level_c) - 1;
@@ -80,7 +82,11 @@ export function InsightPanel() {
           <div className="rounded-[22px] bg-white/[0.035] p-4">
             <div className="text-[12px] text-ink-400">Weather apps say</div>
             <div className="text-[40px] font-semibold tracking-[-0.04em] leading-none mt-2 tabular">{fmtTemp(s.city_level_c, units)}</div>
-            <div className="text-[11px] text-ink-500 mt-2">one number for the whole city</div>
+            <div className="text-[11px] text-ink-500 mt-2">
+              {s.uncertainty
+                ? `range ${Math.round(units === "F" ? (s.uncertainty.p10_c * 9) / 5 + 32 : s.uncertainty.p10_c)}–${Math.round(units === "F" ? (s.uncertainty.p90_c * 9) / 5 + 32 : s.uncertainty.p90_c)}° · ${s.uncertainty.label}`
+                : "one number for the whole city"}
+            </div>
           </div>
           <div className="rounded-[22px] p-4" style={{ background: `linear-gradient(135deg, ${heatColor(s.street_min_c)}22, ${heatColor(s.street_max_c)}33)` }}>
             <div className="text-[12px] text-ink-300">Streets actually feel</div>
@@ -97,6 +103,18 @@ export function InsightPanel() {
           <div className="absolute h-2 rounded-full heat-gradient transition-all duration-500" style={{ left: pos(s.street_min_c), right: `calc(100% - ${pos(s.street_max_c)})` }} />
           <div className="absolute -top-1.5 w-1 h-5 rounded-full bg-white shadow-[0_0_10px_white] transition-all duration-500" style={{ left: pos(s.city_level_c) }} />
         </div>
+        {s.utci_c !== undefined && (
+          <div className="mt-4 rounded-[20px] bg-white/[0.035] px-4 py-3 flex items-center justify-between gap-3">
+            <div>
+              <div className="text-[11.5px] text-ink-400">Thermal stress (UTCI)</div>
+              <div className="text-[13px] font-medium text-ink-200 capitalize">{s.utci_stress ?? "computed"}</div>
+              <div className="text-[10.5px] text-ink-500 mt-0.5">{s.utci_note ?? "MRT is an estimate"}</div>
+            </div>
+            <div className="text-[26px] font-semibold tabular tracking-tight text-ink-100">
+              {fmtTemp(s.utci_c, units)}
+            </div>
+          </div>
+        )}
       </section>
 
       <section className="space-y-2">
@@ -189,6 +207,16 @@ export function InsightPanel() {
         {SOURCE[f.weather.source]} · {fmtClock(f.time)} · RH {f.weather.rh}% · sun {f.sun.elevation_deg > 0 ? `${Math.round(f.sun.elevation_deg)}° high` : "below horizon"}
         {meta.data ? ` · ${meta.data.zone.counts.buildings} buildings & ${meta.data.zone.counts.roads} streets from OpenStreetMap` : ""}
       </p>
+      {skill.data?.available && skill.data.horizons && (
+        <p className="text-[11px] text-ink-400 leading-relaxed">
+          Forecast reliability ({skill.data.model}, {skill.data.station ?? "WMO 43063"}
+          {skill.data.period_utc ? `, ${skill.data.period_utc[0]}..${skill.data.period_utc[1]}` : ""}):{" "}
+          {Object.entries(skill.data.horizons)
+            .map(([h, v]) => `${h} MAE ${v.mae}°C (n=${v.n})`)
+            .join(" · ")}
+          {skill.data.bias_note ? ` · ${skill.data.bias_note}` : ""}
+        </p>
+      )}
     </div>
   );
 }

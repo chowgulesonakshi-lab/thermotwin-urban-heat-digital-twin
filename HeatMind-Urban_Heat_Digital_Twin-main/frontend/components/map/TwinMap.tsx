@@ -159,7 +159,7 @@ export default function TwinMap() {
   const travelMode = usePrefs((s) => s.mode);
   const timeScrubbing = useMap((s) => s.timeScrubbing);
   const navActive = useNav((s) => s.active);
-  const navRouteId = useNav((s) => s.routeId);
+  const navRoute = useNav((s) => (s.active ? s.route : null));
   const busStops = useBusStops();
   const origin = useMap((s) => s.origin);
   const destination = useMap((s) => s.destination);
@@ -540,14 +540,28 @@ export default function TwinMap() {
     setFlatDetailsVisible(map, !twin);
     map.setPaintProperty("labels", "raster-opacity", twin ? 0.35 : 0.25);
     map.setPaintProperty("base", "raster-opacity", twin ? 1 : ["interpolate", ["linear"], ["zoom"], 14, 0.9, 16, 0.35, 18, 0.15]);
-    // While guidance is running the chase camera owns pitch, bearing and zoom.
-    // Entering the twin is part of starting navigation, so this easeTo would fire at
-    // exactly the wrong moment and yank the view back to the fixed -28 degrees.
-    if (!useNav.getState().active) {
-      map.easeTo({ pitch: twin ? 62 : 0, bearing: twin ? -28 : 0, zoom: twin ? Math.max(map.getZoom(), 16) : map.getZoom(), duration: reduceMotion ? 0 : 1400, easing: (x) => 1 - Math.pow(1 - x, 4) });
-    }
     layerRef.current?.setMode(twin);
-  }, [ready, mode, reduceMotion, layerEpoch]);
+  }, [ready, mode, layerEpoch]);
+
+  // Camera easing runs ONLY on an actual mode change (never on layerEpoch or reduceMotion).
+  const prevEasedModeRef = useRef<typeof mode | null>(null);
+  useEffect(() => {
+    const map = ready;
+    if (!map) return;
+    if (prevEasedModeRef.current === mode) return;
+    const isInitialMap = prevEasedModeRef.current === null && mode === "map";
+    prevEasedModeRef.current = mode;
+    if (isInitialMap || useNav.getState().active) return;
+    const twin = mode === "twin";
+    const rm = usePrefs.getState().reduceMotion;
+    map.easeTo({
+      pitch: twin ? 62 : 0,
+      bearing: twin ? -28 : 0,
+      zoom: twin ? Math.max(map.getZoom(), 16) : map.getZoom(),
+      duration: rm ? 0 : 1400,
+      easing: (x) => 1 - Math.pow(1 - x, 4),
+    });
+  }, [ready, mode]);
 
   // ───────── shadow march: coarse while scrubbing, exact at rest ─────────
   useEffect(() => {
@@ -562,7 +576,7 @@ export default function TwinMap() {
   useEffect(() => {
     const map = ready;
     if (!ready || !map || !navActive) return;
-    const route = compare?.routes.find((r) => r.id === navRouteId);
+    const route = navRoute;
     if (!route?.geometry?.length) return;
 
     const cum = cumulative(route.geometry);
@@ -600,7 +614,7 @@ export default function TwinMap() {
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [ready, navActive, navRouteId, compare, reduceMotion, mode]);
+  }, [ready, navActive, navRoute, reduceMotion, mode]);
 
   // Temperature is available through map inspection; keep place pins uncluttered.
   useEffect(() => {
@@ -741,7 +755,7 @@ export default function TwinMap() {
       arrowMarker.current = null;
     }
     if (!ready || !map) return;
-    const route = compare?.routes.find((r) => r.id === selected);
+    const route = (navActive && navRoute) ? navRoute : compare?.routes.find((r) => r.id === selected);
     const geometry = route?.geometry;
     if (!route || !geometry || geometry.length < 2) return;
 
@@ -787,7 +801,7 @@ export default function TwinMap() {
       marker.remove();
       if (arrowMarker.current === marker) arrowMarker.current = null;
     };
-  }, [ready, compare, selected, reduceMotion, navActive, navRouteId]);
+  }, [ready, compare, selected, reduceMotion, navActive, navRoute]);
 
   // ───────── bus stops ─────────
   // Only while the bus is in play. Ninety-eight dots over a walking route would be

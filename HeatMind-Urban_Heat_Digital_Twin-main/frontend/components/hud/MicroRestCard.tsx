@@ -1,35 +1,19 @@
 "use client";
 
 import { Timer, X } from "lucide-react";
-import { useEffect } from "react";
 import { recommendRestPoint, useMicroRest } from "@/lib/microRest";
+import { personaOf } from "@/lib/personas";
 import { usePrefs } from "@/lib/store";
 
 /**
- * One idle window, answered.
- *
- * Framed as scheduling, never as health advice: it leads with the wait the rider
- * already has and ends with "back in time", because the objection this has to clear
- * is not "I do not want to rest", it is "I cannot afford to miss the next trip".
- *
- * Shown only to the personas who work to a clock — a student between lectures has
- * no order queue to schedule around. When no rest point fits the window the card
- * says so rather than offering the nearest one anyway; a suggestion that overruns
- * the window costs a trip, which is the one thing this must never do.
+ * Config-driven micro-rest card (replaces the old 6s mock timer).
+ * Shown only when the active persona declares `"micro_rest"` in `modules`.
  */
 export default function MicroRestCard() {
   const persona = usePrefs((s) => s.persona);
   const active = useMicroRest((s) => s.active);
-  const fire = useMicroRest((s) => s.fire);
   const dismiss = useMicroRest((s) => s.dismiss);
-  const applies = persona === "gig_worker" || persona === "worker";
-
-  // No order feed exists to subscribe to, so the window arrives as a mock event.
-  useEffect(() => {
-    if (!applies) return;
-    const t = setTimeout(fire, 6000);
-    return () => clearTimeout(t);
-  }, [applies, fire]);
+  const applies = personaOf(persona).modules.includes("micro_rest");
 
   if (!applies || !active) return null;
 

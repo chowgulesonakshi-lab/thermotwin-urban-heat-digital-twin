@@ -34,6 +34,17 @@ export interface TwinStats {
   pct_shaded: number;
   hottest: Spot;
   coolest: Spot;
+  uncertainty?: {
+    p10_c: number;
+    p50_c: number;
+    p90_c: number;
+    source: string;
+    label: string;
+  };
+  utci_c?: number;
+  utci_stress?: string;
+  utci_mrt_c?: number;
+  utci_note?: string;
 }
 
 export interface Conditions {
@@ -685,8 +696,18 @@ async function req<T>(path: string, init?: RequestInit & { json?: unknown }): Pr
 const qs = (o: Record<string, string | number | boolean | undefined | null>) =>
   new URLSearchParams(Object.entries(o).filter(([, v]) => v !== undefined && v !== null).map(([k, v]) => [k, String(v)])).toString();
 
+export interface ForecastSkill {
+  available: boolean;
+  model?: string;
+  station?: string;
+  period_utc?: [string, string];
+  horizons?: Record<string, { mae: number | null; n: number }>;
+  bias_note?: string | null;
+}
+
 export const api = {
   meta: () => req<Meta>("/api/meta"),
+  forecastSkill: () => req<ForecastSkill>("/api/forecast-skill"),
   zone: () => req<ZoneData>("/api/zone"),
   zoneFields: () => req<ZoneFields>("/api/zone/fields"),
   anthropogenic: (p: { time?: string } = {}) => req<AnthropogenicReport>(`/api/anthropogenic?${qs(p)}`),

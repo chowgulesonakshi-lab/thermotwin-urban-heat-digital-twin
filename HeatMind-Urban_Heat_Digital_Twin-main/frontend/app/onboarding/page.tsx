@@ -8,6 +8,7 @@ import AuroraBackground from "@/components/ui/AuroraBackground";
 import PersonaSelector from "@/components/ui/PersonaSelector";
 import { startWatch, stopWatch, useGeo } from "@/lib/geolocation";
 import { ensureUser, useMeta } from "@/lib/hooks";
+import { personaOf } from "@/lib/personas";
 import { useMap, usePrefs } from "@/lib/store";
 
 /**
@@ -31,7 +32,12 @@ export default function Onboarding() {
   const persona = usePrefs((s) => s.persona);
   const units = usePrefs((s) => s.units);
   const seniorMode = usePrefs((s) => s.seniorMode);
+  const emergencyContact = usePrefs((s) => s.emergencyContact);
+  const classTimes = usePrefs((s) => s.classTimes);
+  const shiftStart = usePrefs((s) => s.shiftStart);
+  const shiftEnd = usePrefs((s) => s.shiftEnd);
   const set = usePrefs((s) => s.set);
+  const [classInput, setClassInput] = useState("13:05");
   const [sample, setSample] = useState(true);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -238,6 +244,66 @@ export default function Onboarding() {
                 )}
               </>
             )}
+          </div>
+
+          {/* D3 + C2: Optional persona-specific question + emergency contact (skippable) */}
+          <div className="mt-3 rounded-2xl bg-white/[0.03] border border-white/[0.07] p-3 space-y-2.5">
+            <div className="text-[12px] font-bold text-ink-300">Optional · {personaOf(persona).label} &amp; SOS contact</div>
+            {personaOf(persona).onboardingQuestions.map((q) => (
+              <div key={q.id} className="space-y-1.5">
+                <div className="text-[11.5px] text-ink-300">{q.label} <span className="text-ink-500">· {q.hint}</span></div>
+                {q.id === "classTimes" && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <input type="time" value={classInput} onChange={(e) => setClassInput(e.target.value)} className="h-8 rounded-lg bg-ink-950 px-2 text-[12px] text-ink-100" />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (classInput && !classTimes.includes(classInput) && classTimes.length < 3) {
+                          set({ classTimes: [...classTimes, classInput].sort() });
+                        }
+                      }}
+                      className="rounded-lg bg-white/[0.08] hover:bg-white/[0.14] px-2.5 h-8 text-[11.5px] font-semibold text-ink-100"
+                    >
+                      Add
+                    </button>
+                    {classTimes.map((t) => (
+                      <span key={t} className="rounded-full bg-white/[0.08] px-2 py-0.5 text-[11px] text-ink-200 tabular">{t}</span>
+                    ))}
+                  </div>
+                )}
+                {q.id === "shift" && (
+                  <div className="flex items-center gap-2">
+                    <input type="time" value={shiftStart} onChange={(e) => set({ shiftStart: e.target.value })} className="h-8 rounded-lg bg-ink-950 px-2 text-[12px] text-ink-100" aria-label="Shift start" />
+                    <span className="text-ink-500 text-xs">to</span>
+                    <input type="time" value={shiftEnd} onChange={(e) => set({ shiftEnd: e.target.value })} className="h-8 rounded-lg bg-ink-950 px-2 text-[12px] text-ink-100" aria-label="Shift end" />
+                  </div>
+                )}
+              </div>
+            ))}
+            <div className="grid grid-cols-2 gap-2">
+              <input
+                type="text"
+                placeholder={`${personaOf(persona).sosContacts.primaryLabel} name`}
+                value={emergencyContact?.name ?? ""}
+                onChange={(e) => {
+                  const name = e.target.value;
+                  const phone = emergencyContact?.phone ?? "";
+                  set({ emergencyContact: name || phone ? { name, phone } : null });
+                }}
+                className="h-9 rounded-xl bg-ink-950 px-3 text-[12.5px] text-ink-100 placeholder:text-ink-500"
+              />
+              <input
+                type="tel"
+                placeholder="Phone (skippable)"
+                value={emergencyContact?.phone ?? ""}
+                onChange={(e) => {
+                  const phone = e.target.value;
+                  const name = emergencyContact?.name ?? "";
+                  set({ emergencyContact: name || phone ? { name, phone } : null });
+                }}
+                className="h-9 rounded-xl bg-ink-950 px-3 text-[12.5px] text-ink-100 placeholder:text-ink-500"
+              />
+            </div>
           </div>
 
           {err && <p className="text-[12.5px] text-ink-300 mt-3">{err}</p>}

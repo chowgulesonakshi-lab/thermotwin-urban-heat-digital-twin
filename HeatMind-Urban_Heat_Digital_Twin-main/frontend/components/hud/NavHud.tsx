@@ -1,13 +1,15 @@
 "use client";
 
 import {
-  ArrowUp, Bus, CornerUpLeft, CornerUpRight, Footprints, Hourglass, MapPin,
-  Navigation, Pause, Play, RotateCcw, Sun, TriangleAlert, X,
+  ArrowUp, Bus, CornerUpLeft, CornerUpRight, Footprints, GitBranch, Hourglass, MapPin,
+  Navigation, Pause, Play, RefreshCw, RotateCcw, Sun, TreePine, TriangleAlert, X,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { rerouteFromHere } from "@/lib/actions";
 import type { Route, RouteStep } from "@/lib/api";
 import { fmtDist } from "@/lib/heatColorScale";
-import { advance, cumulative, startNavigation, stepAt, stopNavigation, toStepScale, useNav } from "@/lib/navigation";
+import { advance, cumulative, replaceNavRoute, shouldAutoReroute, startNavigation, stepAt, stopNavigation, toStepScale, useNav } from "@/lib/navigation";
+import { useMap } from "@/lib/store";
 import ModeToggle from "./ModeToggle";
 
 /** Maneuver → glyph. Slight and sharp turns reuse the corner arrows, rotated by CSS. */
@@ -52,6 +54,11 @@ export default function NavHud({ route }: { route: Route }) {
   const live = useNav((s) => s.live);
   const offRouteM = useNav((s) => s.offRouteM);
   const simSpeed = useNav((s) => s.simSpeed);
+  const rerouteToast = useNav((s) => s.rerouteToast);
+  const heatBanner = useNav((s) => s.heatBanner);
+  const compare = useMap((s) => s.compare);
+  const [altsOpen, setAltsOpen] = useState(false);
+  const [rerouting, setRerouting] = useState(false);
   const [now, setNow] = useState(() => Date.now());
   const raf = useRef(0);
   const last = useRef(0);
@@ -75,6 +82,17 @@ export default function NavHud({ route }: { route: Route }) {
       }
       last.current = t;
       advance(route, geometry, cum, dt);
+      const ns = useNav.getState();
+      if (shouldAutoReroute({
+        forceSimulation: ns.forceSimulation,
+        offRouteM: ns.offRouteM,
+        offRouteSinceMs: ns.offRouteSinceMs,
+        lastRerouteMs: ns.lastRerouteMs,
+        nowMs: Date.now(),
+      })) {
+        ns.set({ lastRerouteMs: Date.now(), offRouteSinceMs: null });
+        void rerouteFromHere("off-route");
+      }
       setNow((previous) => Date.now() - previous >= 1000 ? Date.now() : previous);
       raf.current = requestAnimationFrame(tick);
     };
@@ -135,11 +153,55 @@ export default function NavHud({ route }: { route: Route }) {
 
       {/* ── off-route / preview notice ── */}
       {offRouteM > 45 && (
-        <div className="flex items-center gap-2 px-4 py-2 border-t border-white/[0.06] text-[11.5px] text-amber-200">
-          <TriangleAlert size={12} className="shrink-0" aria-hidden />
-          {/* Said rather than silently corrected: snapping a 200 m fix onto the line
-              would teleport the camera and claim progress that did not happen. */}
-          <span>You are about {fmtDist(offRouteM)} off the planned route.</span>
+        <div className="flex items-center justify-between gap-2 px-4 py-2 border-t border-white/[0.06] text-[11.5px] text-amber-200">
+          <span className="flex items-center gap-2">
+            <TriangleAlert size={12} className="shrink-0" aria-hidden />
+            <span>You are about {fmtDist(offRouteM)} off the planned route.</span>
+          </span>
+          <button
+            type="button"
+            disabled={rerouting}
+            onClick={async () => {
+              setRerouting(true);
+              await rerouteFromHere("manual");
+              setRerouting(false);
+            }}
+            className="press shrink-0 rounded-full bg-amber-300/20 hover:bg-amber-300/30 px-2.5 h-7 text-[11px] font-semibold text-amber-100"
+          >
+            {rerouting ? "Rerouting…" : "Reroute"}
+          </button>
+        </div>
+      )}
+
+      {/* ── heat-aware reroute banner (B3) ── */}
+      {heatBanner && (
+        <div className="flex items-center justify-between gap-2 px-4 py-2 border-t border-white/[0.06] bg-emerald-500/10 text-[11.5px] text-emerald-200">
+          <span className="min-w-0 truncate">
+            Shadier route: risk −{heatBanner.riskDrop}, {heatBanner.extraMin >= 0 ? `+${heatBanner.extraMin}` : heatBanner.extraMin} min
+          </span>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => replaceNavRoute(heatBanner.route, 0)}
+              className="press rounded-full bg-emerald-400/25 hover:bg-emerald-400/35 px-2.5 h-7 text-[11px] font-semibold text-emerald-100"
+            >
+              Switch
+            </button>
+            <button
+              type="button"
+              onClick={() => useNav.getState().set({ heatBanner: null, heatBannerDismissedUntilMs: Date.now() + 10 * 60_000 })}
+              className="press rounded-full bg-white/[0.08] hover:bg-white/[0.14] px-2.5 h-7 text-[11px] text-ink-300"
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ── reroute toast (B1) ── */}
+      {rerouteToast && (
+        <div className="px-4 py-1.5 border-t border-white/[0.06] bg-white/[0.04] text-[11.5px] text-cool-300">
+          {rerouteToast}
         </div>
       )}
 
@@ -190,11 +252,69 @@ export default function NavHud({ route }: { route: Route }) {
 
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 border-t border-white/[0.06]">
         <ModeToggle />
-        {!live && <button type="button" onClick={() => arrived ? startNavigation(route, { simulate: true }) : useNav.getState().set({ paused: !paused })} aria-label={arrived ? "Replay trip simulation" : paused ? "Resume trip simulation" : "Pause trip simulation"} className="press flex items-center gap-1.5 rounded-full bg-white/[0.08] px-3 h-9 text-xs text-ink-100">
-          {arrived ? <RotateCcw size={14} /> : paused ? <Play size={14} /> : <Pause size={14} />}
-          {arrived ? "Replay" : paused ? "Resume" : "Pause"}
-        </button>}
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            disabled={rerouting}
+            onClick={async () => {
+              setRerouting(true);
+              await rerouteFromHere("here");
+              setRerouting(false);
+            }}
+            className="press flex items-center gap-1 rounded-full bg-white/[0.08] hover:bg-white/[0.14] px-2.5 h-9 text-xs text-ink-200"
+            title="Recompute route from your current position"
+          >
+            <RefreshCw size={12} className={rerouting ? "animate-spin" : ""} />
+            Reroute
+          </button>
+          <button
+            type="button"
+            onClick={() => setAltsOpen((v) => !v)}
+            className="press flex items-center gap-1 rounded-full bg-white/[0.08] hover:bg-white/[0.14] px-2.5 h-9 text-xs text-ink-200"
+            aria-expanded={altsOpen}
+          >
+            <GitBranch size={12} />
+            Alternatives
+          </button>
+          {!live && <button type="button" onClick={() => arrived ? startNavigation(route, { simulate: true }) : useNav.getState().set({ paused: !paused })} aria-label={arrived ? "Replay trip simulation" : paused ? "Resume trip simulation" : "Pause trip simulation"} className="press flex items-center gap-1.5 rounded-full bg-white/[0.08] px-3 h-9 text-xs text-ink-100">
+            {arrived ? <RotateCcw size={14} /> : paused ? <Play size={14} /> : <Pause size={14} />}
+            {arrived ? "Replay" : paused ? "Resume" : "Pause"}
+          </button>}
+        </div>
       </div>
+
+      {/* ── B4: manual alternatives list ── */}
+      {altsOpen && (
+        <div className="px-4 py-2.5 border-t border-white/[0.06] space-y-1.5 bg-white/[0.02]">
+          <div className="text-[10.5px] font-bold uppercase tracking-wider text-ink-400">Other routes</div>
+          {(compare?.routes ?? []).filter((r) => r.id !== route.id).length === 0 ? (
+            <div className="text-[12px] text-ink-400">No alternative routes loaded. Tap Reroute to refresh from here.</div>
+          ) : (
+            (compare?.routes ?? []).filter((r) => r.id !== route.id).map((alt) => (
+              <button
+                key={alt.id}
+                type="button"
+                onClick={() => {
+                  replaceNavRoute(alt, 0);
+                  useMap.getState().set({ selectedRouteId: alt.id });
+                  setAltsOpen(false);
+                }}
+                className="press w-full flex items-center justify-between gap-2 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] px-3 py-2 text-left text-[12px]"
+              >
+                <span className="font-semibold text-ink-100 truncate">{alt.label} · {alt.title}</span>
+                <span className="flex items-center gap-2.5 shrink-0 text-ink-300 tabular">
+                  <span>{Math.round(alt.duration_min)} min</span>
+                  <span>risk {Math.round(alt.heat_risk_score)}</span>
+                  <span className="inline-flex items-center gap-0.5 text-cool-300">
+                    <TreePine size={11} />
+                    {Math.round(alt.metrics.pct_shaded)}%
+                  </span>
+                </span>
+              </button>
+            ))
+          )}
+        </div>
+      )}
 
       {/* ── progress ── */}
       <div className="h-1 bg-white/[0.06]">

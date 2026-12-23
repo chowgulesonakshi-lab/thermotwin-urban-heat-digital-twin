@@ -98,6 +98,11 @@ ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 LLM_MODEL = os.environ.get("HEATMIND_LLM_MODEL", "claude-haiku-4-5")
 LLM_TIMEOUT_S = float(os.environ.get("HEATMIND_LLM_TIMEOUT", "4"))
 
+# E2/E7: Open-Meteo model selection & station bias correction (verified against WMO 43063).
+# Empty OPEN_METEO_MODELS falls back to Open-Meteo's default best_match.
+OPEN_METEO_MODELS = os.environ.get("OPEN_METEO_MODELS", "icon_global").strip()
+FORECAST_BIAS_CORRECTION = os.environ.get("FORECAST_BIAS_CORRECTION", "1").lower() in ("1", "true", "yes", "on")
+
 ALLOWED_ORIGINS = os.environ.get(
     "HEATMIND_CORS", "http://localhost:3000,http://127.0.0.1:3000"
 ).split(",")

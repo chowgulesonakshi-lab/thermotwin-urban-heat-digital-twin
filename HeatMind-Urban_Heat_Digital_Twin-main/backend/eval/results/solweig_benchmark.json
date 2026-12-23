@@ -1,0 +1,10 @@
+{
+  "status": "skipped_setup_blocked",
+  "label": "comparison with an established model",
+  "patch_size_m": [
+    300,
+    300
+  ],
+  "reason": "Optional dependency `umep-solweig` is not installed (No module named 'umep_solweig'). Installing `umep-solweig==2026.0.1` on Windows Python 3.14 requires compiling `gdal>=3.10.1` from source (no cp314 wheel on PyPI and no system GDAL/OSGeo4W SDK installed). Time-boxed per sprint rules.",
+  "proposed_next_step": "Run in a conda/OSGeo4W environment with `conda install -c conda-forge gdal rasterio` and `pip install umep-solweig`."
+}

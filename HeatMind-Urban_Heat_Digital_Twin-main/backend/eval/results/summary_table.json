@@ -1,0 +1,76 @@
+{
+  "summary_table": [
+    {
+      "check": "Solar position (Task 2.1)",
+      "kind": "verification",
+      "reference": "pvlib SPA",
+      "n": 1000,
+      "result": "Mean elev err 0.1507\u00b0, daytime az err 0.4289\u00b0",
+      "supports": "Code matches reference solar geometry"
+    },
+    {
+      "check": "Shadow geometry (Task 2.2)",
+      "kind": "verification",
+      "reference": "Analytic h/tan(elev)",
+      "n": 8,
+      "result": "Mean raster err 3.23 m (cell=10.0 m); poly err <= 0.04 m",
+      "supports": "Ray-marching & shadow polygons match analytic geometry"
+    },
+    {
+      "check": "Sensitivity sanity (Task 2.3)",
+      "kind": "verification",
+      "reference": "Physical sign expectation",
+      "n": 24,
+      "result": "24/24 perturbations valid (any_physically_wrong=False)",
+      "supports": "No sign inversions in T, RH, wind, cloud, canopy"
+    },
+    {
+      "check": "Air-temp forecast skill (Task 3.1)",
+      "kind": "forecast_input_skill",
+      "reference": "Open-Meteo analysis (not station obs)",
+      "n": 666,
+      "result": "ecmwf_ifs025 day0 MAE 1.24/1.238/1.236\u00b0C vs persistence 1.036/2.032/2.983\u00b0C (+1/+2/+3h)",
+      "supports": "Input NWP beats persistence at +2/+3h and climatology at all horizons"
+    },
+    {
+      "check": "Weather-to-street propagation (Task 3.2)",
+      "kind": "end_to_end_propagation",
+      "reference": "Twin driven by Open-Meteo analysis",
+      "n": 112,
+      "result": "Street mean feels MAE 0.641\u00b0C (amp 0.965x city); p99 0.635\u00b0C",
+      "supports": "Quantifies street error inherited from weather forecast"
+    },
+    {
+      "check": "City-level feels & direction (Task 3.3)",
+      "kind": "forecast_input_skill",
+      "reference": "Heat index of Open-Meteo analysis",
+      "n": 666,
+      "result": "MAE 1.191\u00b0C (+1h), 1.187\u00b0C (+3h); dir acc 95.2%",
+      "supports": "City-level warming/cooling direction & magnitude skill"
+    },
+    {
+      "check": "Heat-alert exceedance (Task 3.4)",
+      "kind": "forecast_input_skill",
+      "reference": "Heat index of Open-Meteo analysis",
+      "n": 666,
+      "result": "32\u00b0C: 0/666 events; Senior 29.5\u00b0C (+3h): F1=0.887 vs pers 0.347",
+      "supports": "Alert exceedance skill for senior threshold in mild Dec"
+    },
+    {
+      "check": "Landsat 8/9 LST spatial pattern (Task 4)",
+      "kind": "real_world_validation",
+      "reference": "Landsat C2 L2 ST_B10 (100m, non-bldg)",
+      "n": 10281,
+      "result": "Spearman r=0.56, Pearson r=0.572, bias=2.865\u00b0C, bias-removed RMSE=2.777\u00b0C (n_scenes=3)",
+      "supports": "Real-world spatial surface-temp pattern check (not feels-like)"
+    },
+    {
+      "check": "Prospective logger (Task 0 / 5.1)",
+      "kind": "prospective_test",
+      "reference": "Open-Meteo analysis / Meteostat",
+      "n": 0,
+      "result": "Status: awaiting_maturation (logged=4 rows)",
+      "supports": "Forward-only live prediction audit"
+    }
+  ]
+}

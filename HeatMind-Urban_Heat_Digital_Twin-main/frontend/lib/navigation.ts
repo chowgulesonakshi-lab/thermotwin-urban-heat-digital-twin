@@ -21,6 +21,8 @@ import { stopSimulation, stopWatch, useGeo } from "./geolocation";
 export interface NavState {
   active: boolean;
   routeId: string | null;
+  /** Snapshot of the active route so re-plans do not yank guidance away. */
+  route: Route | null;
   /** Metres travelled along the route polyline. */
   progressM: number;
   /** True when a real position fix is driving progress. */
@@ -40,12 +42,18 @@ export interface NavState {
   simSpeed: number;
   paused: boolean;
   forceSimulation: boolean;
+  offRouteSinceMs: number | null;
+  lastRerouteMs: number;
+  rerouteToast: string | null;
+  heatBanner: { route: Route; riskDrop: number; extraMin: number } | null;
+  heatBannerDismissedUntilMs: number;
   set: (p: Partial<Omit<NavState, "set">>) => void;
 }
 
 export const useNav = create<NavState>()((set) => ({
   active: false,
   routeId: null,
+  route: null,
   progressM: 0,
   live: false,
   startedAt: 0,
@@ -53,6 +61,11 @@ export const useNav = create<NavState>()((set) => ({
   simSpeed: 1,
   paused: false,
   forceSimulation: false,
+  offRouteSinceMs: null,
+  lastRerouteMs: 0,
+  rerouteToast: null,
+  heatBanner: null,
+  heatBannerDismissedUntilMs: 0,
   set: (p) => set(p),
 }));
 
@@ -197,6 +210,7 @@ export function startNavigation(route: Route, opts: { simulate?: boolean } = {})
   useNav.getState().set({
     active: true,
     routeId: route.id,
+    route,
     progressM: 0,
     startedAt: Date.now(),
     offRouteM: 0,
@@ -212,12 +226,75 @@ export function startNavigation(route: Route, opts: { simulate?: boolean } = {})
 }
 
 export function stopNavigation() {
-  useNav.getState().set({ active: false, routeId: null, progressM: 0, live: false, offRouteM: 0, paused: false, forceSimulation: false });
+  useNav.getState().set({
+    active: false,
+    routeId: null,
+    route: null,
+    progressM: 0,
+    live: false,
+    offRouteM: 0,
+    paused: false,
+    forceSimulation: false,
+    offRouteSinceMs: null,
+    rerouteToast: null,
+    heatBanner: null,
+  });
   // Hand the position back. The simulation borrowed the geolocation store to move
   // the dot; leaving a fabricated fix behind it would have the rest of the app
   // believing the user is standing wherever the demo happened to stop.
   const g = useGeo.getState();
   if (g.status === "simulated") g.set({ status: "idle", lat: null, lon: null, headingDeg: null });
+}
+
+/** Pure check: should active guidance be ended because its route or endpoints are gone? */
+export function shouldReconcileStop(
+  nav: { active: boolean; route: Route | null },
+  endpoints: { origin: { lat: number; lon: number } | null; destination: { lat: number; lon: number } | null },
+): boolean {
+  return nav.active && (!nav.route || !endpoints.origin || !endpoints.destination);
+}
+
+/** End guidance if the route snapshot or trip endpoints were cleared. */
+export function reconcileNavigation(
+  endpoints: { origin: { lat: number; lon: number } | null; destination: { lat: number; lon: number } | null },
+): boolean {
+  const nav = useNav.getState();
+  if (shouldReconcileStop(nav, endpoints)) {
+    stopNavigation();
+    return false;
+  }
+  return nav.active;
+}
+
+/** Swap the active route snapshot mid-trip (e.g. reroute) without ending guidance. */
+export function replaceNavRoute(route: Route, progressM = 0) {
+  if (route.geometry.length < 2) return;
+  useNav.getState().set({
+    routeId: route.id,
+    route,
+    progressM,
+    offRouteM: 0,
+    offRouteSinceMs: null,
+    heatBanner: null,
+  });
+}
+
+export interface AutoRerouteCheck {
+  forceSimulation: boolean;
+  offRouteM: number;
+  offRouteSinceMs: number | null;
+  lastRerouteMs: number;
+  nowMs: number;
+}
+
+/** Pure trigger for B2: auto-reroute if a real fix stays >45m off-route for >10s (max once/min). */
+export function shouldAutoReroute(s: AutoRerouteCheck): boolean {
+  if (s.forceSimulation) return false;
+  if (s.offRouteM <= ON_ROUTE_M) return false;
+  if (s.offRouteSinceMs === null) return false;
+  if (s.nowMs - s.offRouteSinceMs < 10_000) return false;
+  if (s.nowMs - s.lastRerouteMs < 60_000) return false;
+  return true;
 }
 
 /**
@@ -239,12 +316,15 @@ export function advance(route: Route, geometry: [number, number][], cum: number[
   if (!nav.forceSimulation && geo.lat != null && geo.lon != null && geo.status === "inside") {
     const { alongM, offM } = projectOnto(geometry, cum, [geo.lat, geo.lon]);
     if (offM <= ON_ROUTE_M) {
-      nav.set({ live: true, offRouteM: offM, progressM: alongM });
+      nav.set({ live: true, offRouteM: offM, progressM: alongM, offRouteSinceMs: null });
       return alongM;
     }
     // Keep the distance so the HUD can say how far off the line they are.
-    if (nav.live) nav.set({ live: false, offRouteM: offM });
-    else if (nav.offRouteM !== offM) nav.set({ offRouteM: offM });
+    nav.set({
+      live: false,
+      offRouteM: offM,
+      offRouteSinceMs: nav.offRouteSinceMs ?? Date.now(),
+    });
   }
 
   // The mode's own speed, as the router costed it: 4.9 km/h on foot, 27 on a

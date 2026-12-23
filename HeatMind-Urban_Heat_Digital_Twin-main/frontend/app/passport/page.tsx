@@ -7,6 +7,7 @@ import { api, type Passport, type PassportDay } from "@/lib/api";
 import { ensureUser, useHydrated } from "@/lib/hooks";
 import { fmtDist, fmtTemp, riskColor } from "@/lib/heatColorScale";
 import { personaOf } from "@/lib/personas";
+import { readSosLog, type SosLogEntry } from "@/lib/sosLog";
 import { usePrefs } from "@/lib/store";
 
 const DANGER_C = 39; // matches risk_scoring.DANGER_C
@@ -315,6 +316,35 @@ export default function PassportPage() {
                   </li>
                 ))}
               </ul>
+            </div>
+
+            <div>
+              <Heading>SOS &amp; check-in log</Heading>
+              <div className="glass rounded-3xl divide-y divide-white/[0.05]">
+                {readSosLog().length === 0 ? (
+                  <div className="p-5 text-[13.5px] text-ink-400">No SOS opens or check-ins recorded on this device.</div>
+                ) : (
+                  readSosLog().slice(0, 15).map((entry: SosLogEntry, i: number) => (
+                    <div key={`${entry.at}-${i}`} className="flex items-center justify-between gap-3 px-4 py-3 text-[13px]">
+                      <div>
+                        <span className="font-medium text-ink-100">
+                          {entry.kind === "sos_open"
+                            ? "Opened SOS"
+                            : entry.kind === "checkin_ok"
+                              ? "Checked in (I'm okay)"
+                              : entry.kind === "checkin_escalated"
+                                ? "Check-in escalated to SOS"
+                                : "Requested help"}
+                        </span>
+                        {entry.note && <span className="block text-[11.5px] text-ink-400">{entry.note}</span>}
+                      </div>
+                      <span className="text-[11.5px] text-ink-400 tabular shrink-0">
+                        {new Date(entry.at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}
+                      </span>
+                    </div>
+                  ))
+                )}
+              </div>
             </div>
 
             <p className="text-[12px] text-ink-500 leading-relaxed">

@@ -34,14 +34,11 @@ export default function MyLocation({ compact = false }: { compact?: boolean }) {
   const selectedRouteId = useMap((s) => s.selectedRouteId);
   const set = useMap((s) => s.set);
   const navActive = useNav((s) => s.active);
-  const navRouteId = useNav((s) => s.routeId);
+  const navRoute = useNav((s) => (s.active ? s.route : null));
   const progressM = useNav((s) => Math.floor(s.progressM));
   const mode = useMap((s) => s.mode);
   const simSpeed = useNav((s) => s.simSpeed);
-
-  // The route the trip simulation would run: whichever is selected, else the first.
   const route = compare?.routes.find((r) => r.id === selectedRouteId) ?? compare?.routes[0] ?? null;
-  const navRoute = compare?.routes.find((r) => r.id === navRouteId) ?? null;
   const tripRunning = navActive && !!navRoute;
   /** Anything fabricating a position: the trip run, or the campus walker. */
   const simRunning = tripRunning || status === "simulated";

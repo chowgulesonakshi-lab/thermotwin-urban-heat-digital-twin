@@ -117,6 +117,19 @@ ThermoTwin follows a frontend-backend architecture.
 
 ---
 
+## 📊 Verification and Prediction Skill
+
+An evaluation suite in [`backend/eval/`](HeatMind-Urban_Heat_Digital_Twin-main/backend/eval/README.md) measures code/geometry verification, retrospective forecast-input skill, error propagation, and spatial surface-temperature agreement against Landsat 8/9. Full tables, plots, and confidence intervals are in [`RESULTS.md`](RESULTS.md).
+
+- **Verification (`n = 1,000` timestamps, `8` shadow cases, `24` sensitivity checks):** Solar position agrees with `pvlib` SPA to `0.15°` mean elevation error (`0.43°` daytime azimuth); ray-marched shadow lengths match analytic `h / tan(elev)` within `3.23 m` mean (`10 m` grid); `24/24` one-at-a-time input perturbations move in the physically expected direction.
+- **Forecast-input skill (`2026-11-23` to `2026-12-20`, `n = 666` hours vs Open-Meteo model analysis, not independent station obs):** `ecmwf_ifs025` day-0 air-temperature MAE is `1.24 / 1.24 / 1.24°C` at `+1/+2/+3 h` vs persistence `1.04 / 2.03 / 2.98°C` and climatology `3.81°C`; city-level feels-like directional accuracy is `93.2%–95.2%`.
+- **Error propagation (`n = 112` frames):** Street-mean feels-like error attributable to NWP forecast error is `0.64°C` (`0.965x` city-level error — the twin does not amplify weather forecast error).
+- **Real-world spatial check (`n_scenes = 3` cloud-free Landsat 8/9 C2 L2 scenes, `n = 10,281` `100 m` non-building pixels):** Modelled `t_surface` has Spearman `r = 0.56`, Pearson `r = 0.57`, mean bias `+2.87°C`, and **bias-removed RMSE `2.78°C`** against Landsat `ST_B10` (surface temperature only, not pedestrian feels-like).
+- **What has *not* been done:** Street-level in-situ sensor ground truth, ML residual calibration, and monsoon/summer seasonal evaluation.
+- **Prospective logger:** Started `2026-12-21T20:52+05:30` (`python -m eval.logger`) to collect live forward-only predictions.
+
+---
+
 Important: Modelled heat values are not direct measurements from a dense local sensor network. Estimated cooling outcomes are scenario results, not guaranteed real-world temperature reductions. Synthetic sensor-validation demonstrations do not establish model accuracy.
 
 🔐 Configuration and Security

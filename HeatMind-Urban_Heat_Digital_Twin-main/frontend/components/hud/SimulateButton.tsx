@@ -4,6 +4,7 @@ import { Loader2, RotateCcw, Zap } from "lucide-react";
 import { useState } from "react";
 import { resetSimulation, runSimulate } from "@/lib/actions";
 import { fmtDelta } from "@/lib/heatColorScale";
+import { useFrames } from "@/lib/hooks";
 import { useMap, usePrefs } from "@/lib/store";
 
 const PRESETS = [
@@ -25,10 +26,14 @@ export default function SimulateButton({ compact = false }: { compact?: boolean 
   const delta = useMap((s) => s.tempDelta);
   const loading = useMap((s) => s.loading);
   const hasTrip = useMap((s) => !!s.compare);
+  const loadedCount = useFrames((s) => s.loadedCount);
+  const frameKey = useFrames((s) => s.key);
   const units = usePrefs((s) => s.units);
   const [open, setOpen] = useState(false);
   const [d, setD] = useState(delta);
   const active = delta !== 0;
+  const syncing = frameKey !== "" && loadedCount === 0;
+  const busy = loading || syncing;
 
   const apply = async (v: number) => {
     setD(v);
@@ -76,11 +81,11 @@ export default function SimulateButton({ compact = false }: { compact?: boolean 
             <div className="flex gap-2 mt-3">
               <button
                 onClick={() => apply(d)}
-                disabled={loading}
+                disabled={busy}
                 className="press flex-1 h-11 rounded-full font-semibold text-[14px] text-ink-950 flex items-center justify-center gap-2 disabled:opacity-60"
                 style={{ background: "linear-gradient(135deg,#ffb347,#fb8a1f 50%,#ef4444)" }}
               >
-                {loading ? <Loader2 size={16} className="animate-spin" /> : <Zap size={16} fill="currentColor" />} Run simulation
+                {busy ? <Loader2 size={16} className="animate-spin" /> : <Zap size={16} fill="currentColor" />} Run simulation
               </button>
               <button
                 onClick={() => {
@@ -103,7 +108,7 @@ export default function SimulateButton({ compact = false }: { compact?: boolean 
         style={active ? { background: "linear-gradient(135deg, rgba(251,138,31,.95), rgba(239,68,68,.9))", color: "#fff" } : undefined}
         aria-expanded={open}
       >
-        <Zap size={16} className={active ? "" : "text-heat-4"} fill="currentColor" />
+        {syncing && active ? <Loader2 size={16} className="animate-spin" /> : <Zap size={16} className={active ? "" : "text-heat-4"} fill="currentColor" />}
         {compact ? null : active ? `${fmtDelta(delta, units, 0)} simulated` : "Simulate"}
       </button>
     </div>

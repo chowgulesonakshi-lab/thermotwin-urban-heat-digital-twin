@@ -1,0 +1,367 @@
+{
+  "check": "heat_alert_exceedance_skill",
+  "kind": "forecast_input_skill",
+  "model": "ecmwf_ifs025",
+  "date_range_ist": [
+    "2026-11-23",
+    "2026-12-20"
+  ],
+  "reference": "open_meteo_analysis (model analysis, not independent station observation)",
+  "heat_alerts_senior_check": "caution",
+  "thresholds": {
+    "HIGH_HEAT_C_32C": {
+      "threshold_c": 32.0,
+      "threshold_kind": "operational",
+      "horizons": {
+        "+30m": {
+          "nwp_day0": {
+            "n": 666,
+            "events_observed": 0,
+            "base_rate": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 666,
+            "hit_rate_recall": null,
+            "false_alarm_rate": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "persistence": {
+            "n": 666,
+            "events_observed": 0,
+            "base_rate": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 666,
+            "hit_rate_recall": null,
+            "false_alarm_rate": 0.0,
+            "precision": null,
+            "f1": null
+          }
+        },
+        "+60m": {
+          "nwp_day0": {
+            "n": 666,
+            "events_observed": 0,
+            "base_rate": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 666,
+            "hit_rate_recall": null,
+            "false_alarm_rate": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "persistence": {
+            "n": 666,
+            "events_observed": 0,
+            "base_rate": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 666,
+            "hit_rate_recall": null,
+            "false_alarm_rate": 0.0,
+            "precision": null,
+            "f1": null
+          }
+        },
+        "+120m": {
+          "nwp_day0": {
+            "n": 666,
+            "events_observed": 0,
+            "base_rate": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 666,
+            "hit_rate_recall": null,
+            "false_alarm_rate": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "persistence": {
+            "n": 666,
+            "events_observed": 0,
+            "base_rate": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 666,
+            "hit_rate_recall": null,
+            "false_alarm_rate": 0.0,
+            "precision": null,
+            "f1": null
+          }
+        },
+        "+180m": {
+          "nwp_day0": {
+            "n": 666,
+            "events_observed": 0,
+            "base_rate": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 666,
+            "hit_rate_recall": null,
+            "false_alarm_rate": 0.0,
+            "precision": null,
+            "f1": null
+          },
+          "persistence": {
+            "n": 666,
+            "events_observed": 0,
+            "base_rate": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 666,
+            "hit_rate_recall": null,
+            "false_alarm_rate": 0.0,
+            "precision": null,
+            "f1": null
+          }
+        }
+      }
+    },
+    "senior_caution_29.5C": {
+      "threshold_c": 29.5,
+      "threshold_kind": "operational_persona_senior",
+      "horizons": {
+        "+30m": {
+          "nwp_day0": {
+            "n": 666,
+            "events_observed": 72,
+            "base_rate": 0.1081,
+            "tp": 58,
+            "fp": 1,
+            "fn": 14,
+            "tn": 593,
+            "hit_rate_recall": 0.806,
+            "false_alarm_rate": 0.002,
+            "precision": 0.983,
+            "f1": 0.885
+          },
+          "persistence": {
+            "n": 666,
+            "events_observed": 72,
+            "base_rate": 0.1081,
+            "tp": 62,
+            "fp": 10,
+            "fn": 10,
+            "tn": 584,
+            "hit_rate_recall": 0.861,
+            "false_alarm_rate": 0.017,
+            "precision": 0.861,
+            "f1": 0.861
+          }
+        },
+        "+60m": {
+          "nwp_day0": {
+            "n": 666,
+            "events_observed": 72,
+            "base_rate": 0.1081,
+            "tp": 59,
+            "fp": 2,
+            "fn": 13,
+            "tn": 592,
+            "hit_rate_recall": 0.819,
+            "false_alarm_rate": 0.003,
+            "precision": 0.967,
+            "f1": 0.887
+          },
+          "persistence": {
+            "n": 666,
+            "events_observed": 72,
+            "base_rate": 0.1081,
+            "tp": 56,
+            "fp": 16,
+            "fn": 16,
+            "tn": 578,
+            "hit_rate_recall": 0.778,
+            "false_alarm_rate": 0.027,
+            "precision": 0.778,
+            "f1": 0.778
+          }
+        },
+        "+120m": {
+          "nwp_day0": {
+            "n": 666,
+            "events_observed": 72,
+            "base_rate": 0.1081,
+            "tp": 59,
+            "fp": 2,
+            "fn": 13,
+            "tn": 592,
+            "hit_rate_recall": 0.819,
+            "false_alarm_rate": 0.003,
+            "precision": 0.967,
+            "f1": 0.887
+          },
+          "persistence": {
+            "n": 666,
+            "events_observed": 72,
+            "base_rate": 0.1081,
+            "tp": 40,
+            "fp": 32,
+            "fn": 32,
+            "tn": 562,
+            "hit_rate_recall": 0.556,
+            "false_alarm_rate": 0.054,
+            "precision": 0.556,
+            "f1": 0.556
+          }
+        },
+        "+180m": {
+          "nwp_day0": {
+            "n": 666,
+            "events_observed": 72,
+            "base_rate": 0.1081,
+            "tp": 59,
+            "fp": 2,
+            "fn": 13,
+            "tn": 592,
+            "hit_rate_recall": 0.819,
+            "false_alarm_rate": 0.003,
+            "precision": 0.967,
+            "f1": 0.887
+          },
+          "persistence": {
+            "n": 666,
+            "events_observed": 72,
+            "base_rate": 0.1081,
+            "tp": 25,
+            "fp": 47,
+            "fn": 47,
+            "tn": 547,
+            "hit_rate_recall": 0.347,
+            "false_alarm_rate": 0.079,
+            "precision": 0.347,
+            "f1": 0.347
+          }
+        }
+      }
+    },
+    "DIAGNOSTIC_28C": {
+      "threshold_c": 28.0,
+      "threshold_kind": "diagnostic_mild_season_only",
+      "horizons": {
+        "+30m": {
+          "nwp_day0": {
+            "n": 666,
+            "events_observed": 159,
+            "base_rate": 0.2387,
+            "tp": 141,
+            "fp": 3,
+            "fn": 18,
+            "tn": 504,
+            "hit_rate_recall": 0.887,
+            "false_alarm_rate": 0.006,
+            "precision": 0.979,
+            "f1": 0.931
+          },
+          "persistence": {
+            "n": 666,
+            "events_observed": 159,
+            "base_rate": 0.2387,
+            "tp": 146,
+            "fp": 12,
+            "fn": 13,
+            "tn": 495,
+            "hit_rate_recall": 0.918,
+            "false_alarm_rate": 0.024,
+            "precision": 0.924,
+            "f1": 0.921
+          }
+        },
+        "+60m": {
+          "nwp_day0": {
+            "n": 666,
+            "events_observed": 158,
+            "base_rate": 0.2372,
+            "tp": 139,
+            "fp": 4,
+            "fn": 19,
+            "tn": 504,
+            "hit_rate_recall": 0.88,
+            "false_alarm_rate": 0.008,
+            "precision": 0.972,
+            "f1": 0.924
+          },
+          "persistence": {
+            "n": 666,
+            "events_observed": 158,
+            "base_rate": 0.2372,
+            "tp": 133,
+            "fp": 25,
+            "fn": 25,
+            "tn": 483,
+            "hit_rate_recall": 0.842,
+            "false_alarm_rate": 0.049,
+            "precision": 0.842,
+            "f1": 0.842
+          }
+        },
+        "+120m": {
+          "nwp_day0": {
+            "n": 666,
+            "events_observed": 158,
+            "base_rate": 0.2372,
+            "tp": 139,
+            "fp": 4,
+            "fn": 19,
+            "tn": 504,
+            "hit_rate_recall": 0.88,
+            "false_alarm_rate": 0.008,
+            "precision": 0.972,
+            "f1": 0.924
+          },
+          "persistence": {
+            "n": 666,
+            "events_observed": 158,
+            "base_rate": 0.2372,
+            "tp": 108,
+            "fp": 50,
+            "fn": 50,
+            "tn": 458,
+            "hit_rate_recall": 0.684,
+            "false_alarm_rate": 0.098,
+            "precision": 0.684,
+            "f1": 0.684
+          }
+        },
+        "+180m": {
+          "nwp_day0": {
+            "n": 666,
+            "events_observed": 158,
+            "base_rate": 0.2372,
+            "tp": 139,
+            "fp": 4,
+            "fn": 19,
+            "tn": 504,
+            "hit_rate_recall": 0.88,
+            "false_alarm_rate": 0.008,
+            "precision": 0.972,
+            "f1": 0.924
+          },
+          "persistence": {
+            "n": 666,
+            "events_observed": 158,
+            "base_rate": 0.2372,
+            "tp": 83,
+            "fp": 75,
+            "fn": 75,
+            "tn": 433,
+            "hit_rate_recall": 0.525,
+            "false_alarm_rate": 0.148,
+            "precision": 0.525,
+            "f1": 0.525
+          }
+        }
+      }
+    }
+  }
+}

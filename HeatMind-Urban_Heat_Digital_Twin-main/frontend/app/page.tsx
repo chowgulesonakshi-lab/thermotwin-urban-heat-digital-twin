@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import BreakSheet from "@/components/hud/BreakSheet";
 import EquityToggle from "@/components/hud/EquityToggle";
+import HeatAlertBanner from "@/components/hud/HeatAlertBanner";
 import { InsightChip, InsightPanel } from "@/components/hud/InsightChip";
 import InterventionPanel from "@/components/hud/InterventionPanel";
 import MicroRestCard from "@/components/hud/MicroRestCard";
@@ -13,9 +14,11 @@ import MyLocation from "@/components/hud/MyLocation";
 import ModeToggle from "@/components/hud/ModeToggle";
 import ModeSelector from "@/components/hud/ModeSelector";
 import NavHud from "@/components/hud/NavHud";
+import PersonaHomeCard from "@/components/hud/PersonaHomeCard";
 import { ProfileButton, ProfilePanel } from "@/components/hud/Profile";
 import RouteSheet from "@/components/hud/RouteSheet";
 import SearchPill from "@/components/hud/SearchPill";
+import SimStatusChip from "@/components/hud/SimStatusChip";
 import SimulateButton from "@/components/hud/SimulateButton";
 import SunChip from "@/components/hud/SunChip";
 import Timeline from "@/components/hud/Timeline";
@@ -24,7 +27,7 @@ import { runCompare } from "@/lib/actions";
 import { useFrameLoader, useHydrated } from "@/lib/hooks";
 import { INTERVENTION_STYLE } from "@/lib/interventionStyle";
 import { useClock, useMap, usePrefs, type PickMode } from "@/lib/store";
-import { stopNavigation, useNav } from "@/lib/navigation";
+import { reconcileNavigation, stopNavigation, useNav } from "@/lib/navigation";
 import { stopSimulation } from "@/lib/geolocation";
 import { useMedia } from "@/lib/useMedia";
 
@@ -53,10 +56,15 @@ export default function Home() {
   const pickMode = useMap((s) => s.pickMode);
   const set = useMap((s) => s.set);
   const base = useClock((s) => s.base);
+  const origin = useMap((s) => s.origin);
+  const destination = useMap((s) => s.destination);
   const navActive = useNav((s) => s.active);
-  const navRouteId = useNav((s) => s.routeId);
-  const navRoute = navActive ? compare?.routes.find((r) => r.id === navRouteId) ?? null : null;
+  const navRoute = useNav((s) => (s.active ? s.route : null));
   const close = () => set({ panel: null });
+
+  useEffect(() => {
+    if (navActive) reconcileNavigation({ origin, destination });
+  }, [navActive, origin, destination]);
 
   useEffect(() => {
     if (hydrated && !onboarded) router.replace("/onboarding");
@@ -75,7 +83,11 @@ export default function Home() {
     if (lastBase.current === base) return;
     lastBase.current = base;
     const m = useMap.getState();
-    if (!useNav.getState().active && m.origin && m.destination && !m.tempDelta && !m.simOffsetMin) void runCompare({ silent: true });
+    if (useNav.getState().active) {
+      import("@/lib/actions").then((a) => void a.checkHeatReroute());
+    } else if (m.origin && m.destination && !m.tempDelta && !m.simOffsetMin) {
+      void runCompare({ silent: true });
+    }
   }, [base]);
 
   // Guidance takes the screen. Route comparison, the forecast scrubber and the
@@ -97,8 +109,11 @@ export default function Home() {
 
       {/* ── guidance: the only thing on screen while it runs ── */}
       {navRoute && (
-        <div className="absolute top-0 inset-x-0 z-40 p-3 md:p-5 pt-[max(12px,env(safe-area-inset-top))] flex justify-center pointer-events-none">
+        <div className="absolute top-0 inset-x-0 z-40 p-3 md:p-5 pt-[max(12px,env(safe-area-inset-top))] flex flex-col items-center gap-2 pointer-events-none">
           <NavHud route={navRoute} />
+          <div className="pointer-events-auto">
+            <SimStatusChip />
+          </div>
         </div>
       )}
 
@@ -111,6 +126,10 @@ export default function Home() {
                 changes the answer, where Map/Heat Twin only changes the picture. */}
             <div className="hidden md:block">
               <ModeSelector />
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <SimStatusChip />
+              <HeatAlertBanner />
             </div>
             {/* The route sheet belongs in this column, in flow, rather than pinned
                 to its own absolute top. It used to sit at top-[84px] — a constant
@@ -177,7 +196,8 @@ export default function Home() {
            meant the only way out of a fake trip was the X on the instruction card,
            which reads as "close the directions" rather than "stop pretending I am
            here". This is that control and nothing else. */
-        <div className="absolute right-4 bottom-5 z-30 pointer-events-auto">
+        <div className="absolute right-4 bottom-5 z-30 pointer-events-auto flex items-center gap-2">
+          <SimulateButton compact />
           <MyLocation />
         </div>
       ) : wide ? (
@@ -185,6 +205,7 @@ export default function Home() {
           <div className="pointer-events-auto shrink-0 flex flex-col items-start gap-2">
             {/* The sun readout sits with the timeline: scrubbing moves both the sun in
                 the 3D sky and this number, which is what ties the two together. */}
+            <PersonaHomeCard />
             <SunChip />
             <MicroRestCard />
             <InsightChip />
@@ -204,6 +225,9 @@ export default function Home() {
               worker on a phone would otherwise never see it. */}
           <div className="pointer-events-auto self-center">
             <MicroRestCard />
+          </div>
+          <div className="pointer-events-auto">
+            <PersonaHomeCard compact />
           </div>
           <div className="pointer-events-auto self-center max-w-full overflow-x-auto no-scrollbar">
             <ModeSelector compact />

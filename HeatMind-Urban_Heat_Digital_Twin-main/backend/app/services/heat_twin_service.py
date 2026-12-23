@@ -229,10 +229,10 @@ class HeatTwin:
                   exposure.astype(np.float32), bshadow.astype(bool),
                   t_surf.astype(np.float32), feels.astype(np.float32), anthro.astype(np.float32),
                   clearness=clearness, clearness_source=clearness_source)
-        f.stats = self._stats(f)
+        f.stats = self._stats(f, solar_load=solar_load, ground_rad=ground_rad, canyon=canyon)
         return f
 
-    def _stats(self, f: Frame) -> dict:
+    def _stats(self, f: Frame, solar_load: np.ndarray | None = None, ground_rad: np.ndarray | None = None, canyon: np.ndarray | None = None) -> dict:
         v = f.feels[self.walkable]
         sm = np.where(self.walkable, f.feels, np.nan)
         # hottest / coolest street-level spots (on roads)
@@ -247,7 +247,7 @@ class HeatTwin:
                     "sun_exposure": round(float(f.exposure[r, c]), 2), "label": self.nearest_name(r, c)}
 
         shaded = float(((f.exposure < 0.35) & self.walkable).sum() / self.walkable.sum()) if f.intensity > 0 else 1.0
-        return {
+        stats = {
             "city_level_c": round(f.weather.air_c, 1),
             "city_level_feels_c": round(float(heat_index_c(f.weather.air_c, f.weather.rh)), 1),
             "street_min_c": round(float(np.percentile(v, 1)), 1),
@@ -259,6 +259,31 @@ class HeatTwin:
             "hottest": spot(hr, hc),
             "coolest": spot(cr, cc),
         }
+        unc = weather_service.uncertainty_at(f.when, f.scenario, f.temp_delta)
+        if unc is not None:
+            stats["uncertainty"] = unc
+        # E3: UTCI alongside existing feels-like (optional pythermalcomfort dependency).
+        try:
+            from pythermalcomfort.models import utci as _utci
+            wk = self.walkable
+            mean_sol = float(solar_load[wk].mean()) if solar_load is not None else 0.0
+            mean_grd = float(ground_rad[wk].mean()) if ground_rad is not None else 0.0
+            mean_can = float(canyon[wk].mean()) if canyon is not None else 0.0
+            mrt_est = f.weather.air_c + 2.8 * mean_sol + 2.5 * mean_grd + 1.0 * mean_can
+            res = _utci(
+                tdb=f.weather.air_c,
+                tr=mrt_est,
+                v=max(0.5, min(17.0, f.weather.wind_ms)),
+                rh=f.weather.rh,
+                limit_inputs=False,
+            )
+            stats["utci_c"] = round(float(res.utci), 1)
+            stats["utci_stress"] = str(res.stress_category)
+            stats["utci_mrt_c"] = round(float(mrt_est), 1)
+            stats["utci_note"] = "MRT is estimated from solar/ground radiation terms"
+        except Exception:
+            pass
+        return stats
 
     def describe(self, f: Frame) -> dict:
         return {

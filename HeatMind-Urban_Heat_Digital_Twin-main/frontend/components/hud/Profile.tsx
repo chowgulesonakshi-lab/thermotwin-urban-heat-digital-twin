@@ -113,6 +113,66 @@ export function ProfilePanel() {
       </section>
 
       <section>
+        <h3 className="text-[13px] font-medium uppercase tracking-[0.12em] text-ink-400 mb-2.5">Emergency contacts</h3>
+        <div className="rounded-[22px] bg-white/[0.035] p-3.5 space-y-3">
+          <div>
+            <div className="text-[11px] font-medium text-ink-400 mb-1.5">Primary contact (optional)</div>
+            <div className="grid grid-cols-2 gap-2">
+              <input
+                type="text"
+                placeholder="Name"
+                value={prefs.emergencyContact?.name ?? ""}
+                onChange={(e) => {
+                  const name = e.target.value;
+                  const phone = prefs.emergencyContact?.phone ?? "";
+                  prefs.set({ emergencyContact: name || phone ? { name, phone } : null });
+                }}
+                className="h-10 rounded-xl bg-white/[0.06] px-3 text-[13px] text-ink-100 placeholder:text-ink-500 outline-none focus:ring-1 focus:ring-white/20"
+              />
+              <input
+                type="tel"
+                placeholder="Phone"
+                value={prefs.emergencyContact?.phone ?? ""}
+                onChange={(e) => {
+                  const phone = e.target.value;
+                  const name = prefs.emergencyContact?.name ?? "";
+                  prefs.set({ emergencyContact: name || phone ? { name, phone } : null });
+                }}
+                className="h-10 rounded-xl bg-white/[0.06] px-3 text-[13px] text-ink-100 placeholder:text-ink-500 outline-none focus:ring-1 focus:ring-white/20"
+              />
+            </div>
+          </div>
+          <div>
+            <div className="text-[11px] font-medium text-ink-400 mb-1.5">Secondary contact (optional)</div>
+            <div className="grid grid-cols-2 gap-2">
+              <input
+                type="text"
+                placeholder="Name"
+                value={prefs.emergencyContact2?.name ?? ""}
+                onChange={(e) => {
+                  const name = e.target.value;
+                  const phone = prefs.emergencyContact2?.phone ?? "";
+                  prefs.set({ emergencyContact2: name || phone ? { name, phone } : null });
+                }}
+                className="h-10 rounded-xl bg-white/[0.06] px-3 text-[13px] text-ink-100 placeholder:text-ink-500 outline-none focus:ring-1 focus:ring-white/20"
+              />
+              <input
+                type="tel"
+                placeholder="Phone"
+                value={prefs.emergencyContact2?.phone ?? ""}
+                onChange={(e) => {
+                  const phone = e.target.value;
+                  const name = prefs.emergencyContact2?.name ?? "";
+                  prefs.set({ emergencyContact2: name || phone ? { name, phone } : null });
+                }}
+                className="h-10 rounded-xl bg-white/[0.06] px-3 text-[13px] text-ink-100 placeholder:text-ink-500 outline-none focus:ring-1 focus:ring-white/20"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
         <h3 className="text-[13px] font-medium uppercase tracking-[0.12em] text-ink-400 mb-2.5">Accessibility</h3>
         <div className="rounded-[22px] bg-white/[0.035] divide-y divide-white/[0.05]">
           <Toggle on={prefs.seniorMode} onChange={(v) => prefs.set({ seniorMode: v })} label="Senior mode" hint="Larger text · one recommended route" />

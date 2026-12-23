@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./globals.css";
 import EmergencySheet from "@/components/hud/EmergencySheet";
+import SeniorCheckInWatcher from "@/components/hud/SeniorCheckInWatcher";
+import SosFab from "@/components/hud/SosFab";
 import GlobalNav from "@/components/shell/GlobalNav";
 import PrefsEffect from "@/components/shell/PrefsEffect";
 
@@ -29,6 +31,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PrefsEffect />
         {children}
         <GlobalNav />
+        <SosFab />
+        <SeniorCheckInWatcher />
         {/* Mounted beside the nav rather than inside the map page: the Emergency
             button is on every screen, so the sheet it opens has to be too. */}
         <EmergencySheet />

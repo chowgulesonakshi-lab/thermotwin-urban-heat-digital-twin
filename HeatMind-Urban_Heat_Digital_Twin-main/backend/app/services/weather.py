@@ -9,11 +9,11 @@ import math
 import threading
 import time
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import httpx
 
-from ..config import CENTER, TZ
+from ..config import CENTER, FORECAST_BIAS_CORRECTION, OPEN_METEO_MODELS, TZ
 
 # Pune monthly climatology (IMD normals, approx): (Tmax, Tmin, RH afternoon %)
 PUNE_CLIMATE = {1: (30, 12, 35), 2: (32, 13, 28), 3: (36, 17, 22), 4: (38, 21, 25), 5: (37, 23, 35),
@@ -99,24 +99,87 @@ class WeatherService:
         self._cache: dict | None = None
         self._fetched = 0.0
         self._cache_fetched = 0.0
+        self._bias_c: float = 0.0
+        self._bias_fetched = 0.0
+        self._ens_cache: dict | None = None
+        self._ens_fetched = 0.0
         self._lock = threading.Lock()
         self.last_error: str | None = None
+
+    def _refresh_station_bias(self, data: dict) -> float:
+        """E7: Estimate recent air_c bias (forecast - obs) from latest WMO 43063 SYNOP.
+
+        Skips correction (returns 0.0) if disabled, unreachable, or latest obs > 6h old.
+        Only air_c is corrected because held-out eval improved air_c (-0.032 C) but not RH.
+        """
+        if not FORECAST_BIAS_CORRECTION:
+            return 0.0
+        if time.time() - self._bias_fetched < 3600:
+            return self._bias_c
+        try:
+            now_utc = datetime.now(TZ).astimezone(timezone.utc) if hasattr(TZ, "utcoffset") else datetime.utcnow()
+            begin = (now_utc - timedelta(hours=12)).strftime("%Y%m%d%H%M")
+            end = now_utc.strftime("%Y%m%d%H%M")
+            r = httpx.get(
+                "https://www.ogimet.com/cgi-bin/getsynop",
+                params={"block": "43063", "begin": begin, "end": end},
+                timeout=4.0,
+            )
+            r.raise_for_status()
+            latest_ts = None
+            latest_air = None
+            for line in r.text.splitlines():
+                if "NIL" in line or "AAXX" not in line:
+                    continue
+                parts = line.strip().split(",", 6)
+                if len(parts) < 7:
+                    continue
+                _, y, m, d, hh, mm, msg = parts
+                for tok in msg.replace("=", "").split():
+                    if len(tok) == 5 and tok.isdigit() and tok.startswith("1") and tok[1] in ("0", "1"):
+                        sign = -1.0 if tok[1] == "1" else 1.0
+                        ts = datetime(int(y), int(m), int(d), int(hh), int(mm), tzinfo=TZ)
+                        latest_ts = ts
+                        latest_air = sign * int(tok[2:5]) / 10.0
+                        break
+            if latest_ts is None or latest_air is None:
+                self._bias_c = 0.0
+            elif abs((datetime.now(TZ) - latest_ts).total_seconds()) > 6 * 3600:
+                self._bias_c = 0.0  # stale observation: skip
+            else:
+                # Compare against Open-Meteo at latest_ts
+                ts_list = data.get("t", [])
+                pred_air = None
+                for i in range(len(ts_list) - 1):
+                    if ts_list[i] <= latest_ts <= ts_list[i + 1]:
+                        f = (latest_ts - ts_list[i]).total_seconds() / 3600
+                        pred_air = data["temp"][i] + (data["temp"][i + 1] - data["temp"][i]) * f
+                        break
+                self._bias_c = max(-3.0, min(3.0, (pred_air - latest_air) * 0.5)) if pred_air is not None else 0.0
+        except Exception:
+            self._bias_c = 0.0
+        self._bias_fetched = time.time()
+        return self._bias_c
 
     def _fetch(self) -> dict | None:
         with self._lock:
             if self._cache and time.time() - self._fetched < 1800:
                 return self._cache
             try:
-                r = httpx.get(
-                    "https://api.open-meteo.com/v1/forecast",
-                    params={"latitude": CENTER[0], "longitude": CENTER[1],
-                            "hourly": ("temperature_2m,relative_humidity_2m,cloud_cover,"
-                                       "wind_speed_10m,wind_direction_10m,apparent_temperature,"
-                                       "shortwave_radiation,direct_radiation,precipitation"),
-                            "timezone": "Asia/Kolkata", "past_days": 1, "forecast_days": 2,
-                            "wind_speed_unit": "ms"},
-                    timeout=6.0,
-                )
+                params = {
+                    "latitude": CENTER[0], "longitude": CENTER[1],
+                    "hourly": ("temperature_2m,relative_humidity_2m,cloud_cover,"
+                               "wind_speed_10m,wind_direction_10m,apparent_temperature,"
+                               "shortwave_radiation,direct_radiation,precipitation"),
+                    "timezone": "Asia/Kolkata", "past_days": 1, "forecast_days": 2,
+                    "wind_speed_unit": "ms",
+                }
+                if OPEN_METEO_MODELS:
+                    params["models"] = OPEN_METEO_MODELS
+                r = httpx.get("https://api.open-meteo.com/v1/forecast", params=params, timeout=6.0)
+                if r.status_code != 200 and OPEN_METEO_MODELS:
+                    params.pop("models", None)
+                    r = httpx.get("https://api.open-meteo.com/v1/forecast", params=params, timeout=6.0)
                 r.raise_for_status()
                 h = r.json()["hourly"]
                 self._cache = {
@@ -160,7 +223,8 @@ class WeatherService:
                                 return None
                             return series[i] + (series[i + 1] - series[i]) * f
 
-                        w = Weather(lerp("temp"), lerp("rh"), lerp("cloud"), lerp("wind"), "open_meteo",
+                        bias_c = self._refresh_station_bias(data) if FORECAST_BIAS_CORRECTION else 0.0
+                        w = Weather(lerp("temp") - bias_c, lerp("rh"), lerp("cloud"), lerp("wind"), "open_meteo",
                                     swr_wm2=opt("swr"), direct_wm2=opt("direct"),
                                     apparent_c=opt("apparent"), wind_dir_deg=opt("wind_dir"),
                                     precip_mm=opt("precip") or 0.0,
@@ -173,6 +237,67 @@ class WeatherService:
                 w = Weather(tmin + (tmax - tmin) * s, rh + 30 * (1 - s), 30.0, 2.5, "climatology_fallback")
         w.air_c += temp_delta
         return w
+
+    def _fetch_ensemble(self) -> dict | None:
+        """E1: Fetch Open-Meteo ECMWF ensemble members for air temperature uncertainty."""
+        if self._ens_cache and time.time() - self._ens_fetched < 1800:
+            return self._ens_cache
+        try:
+            r = httpx.get(
+                "https://ensemble-api.open-meteo.com/v1/ensemble",
+                params={
+                    "latitude": CENTER[0],
+                    "longitude": CENTER[1],
+                    "hourly": "temperature_2m",
+                    "models": "ecmwf_ifs025",
+                    "timezone": "Asia/Kolkata",
+                    "forecast_days": 2,
+                },
+                timeout=5.0,
+            )
+            r.raise_for_status()
+            h = r.json().get("hourly", {})
+            ts = [datetime.fromisoformat(x).replace(tzinfo=TZ) for x in h.get("time", [])]
+            members = [v for k, v in h.items() if k.startswith("temperature_2m_member") and isinstance(v, list)]
+            if ts and members:
+                self._ens_cache = {"t": ts, "members": members}
+                self._ens_fetched = time.time()
+                return self._ens_cache
+        except Exception:
+            self._ens_fetched = time.time() - 1500
+        return self._ens_cache
+
+    def uncertainty_at(self, when: datetime, scenario: str, temp_delta: float = 0.0) -> dict | None:
+        """E1: Return p10/p50/p90 air temperature range from ensemble members, or None."""
+        if scenario == "demo":
+            return None
+        ens = self._fetch_ensemble()
+        if not ens:
+            return None
+        when = when.astimezone(TZ)
+        ts = ens["t"]
+        for i in range(len(ts) - 1):
+            if ts[i] <= when <= ts[i + 1]:
+                f = (when - ts[i]).total_seconds() / 3600
+                vals = []
+                for m in ens["members"]:
+                    if i + 1 < len(m) and m[i] is not None and m[i + 1] is not None:
+                        vals.append(float(m[i]) + (float(m[i + 1]) - float(m[i])) * f + temp_delta)
+                if len(vals) >= 3:
+                    vals.sort()
+                    n = len(vals)
+                    p10 = vals[max(0, int(0.1 * (n - 1)))]
+                    p50 = vals[int(0.5 * (n - 1))]
+                    p90 = vals[min(n - 1, int(0.9 * (n - 1)))]
+                    return {
+                        "p10_c": round(p10, 1),
+                        "p50_c": round(p50, 1),
+                        "p90_c": round(p90, 1),
+                        "source": "open_meteo_ensemble",
+                        "label": "forecast-input uncertainty",
+                    }
+                break
+        return None
 
     def hourly_outlook(self, start: datetime, scenario: str, hours: int = 3) -> list[dict]:
         return [{"time": (start + timedelta(minutes=30 * i)).isoformat(),

@@ -1,11 +1,15 @@
 "use client";
 
-import { Droplets, LifeBuoy, MessageCircle, Phone, ThumbsUp, TreePine, TriangleAlert, Umbrella, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import { Droplets, LifeBuoy, MessageCircle, Navigation, Phone, Share2, ThumbsUp, TreePine, TriangleAlert, Umbrella, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { rerouteFromHere } from "@/lib/actions";
 import type { Poi } from "@/lib/api";
 import { useNearestFrame, usePois } from "@/lib/hooks";
 import { useGeo } from "@/lib/geolocation";
 import { fmtTemp, heatColor } from "@/lib/heatColorScale";
+import { useNav } from "@/lib/navigation";
+import { personaOf } from "@/lib/personas";
+import { logSosEvent } from "@/lib/sosLog";
 import { useMap, usePrefs } from "@/lib/store";
 
 /** Local-only check-in log. No backend: a timestamp on this device, nothing more. */
@@ -94,12 +98,22 @@ export default function EmergencySheet() {
   const open = useMap((s) => s.emergencyOpen);
   const set = useMap((s) => s.set);
   const units = usePrefs((s) => s.units);
+  const persona = usePrefs((s) => s.persona);
+  const emergencyContact = usePrefs((s) => s.emergencyContact);
+  const emergencyContact2 = usePrefs((s) => s.emergencyContact2);
   const geo = useGeo();
+  const navActive = useNav((s) => s.active);
   const senior = usePrefs((s) => s.seniorMode);
+  const personaCfg = personaOf(persona);
   const [checkIn, setCheckIn] = useState<Date | null>(null);
   const [sent, setSent] = useState(false);
+  const [shareNote, setShareNote] = useState<string | null>(null);
   const pois = usePois();
   const frame = useNearestFrame();
+
+  useEffect(() => {
+    if (open) logSosEvent({ kind: "sos_open", persona });
+  }, [open, persona]);
 
   // Where to measure from: the live fix if there is one, otherwise the trip's start
   // point, otherwise nothing — in which case the panel says so instead of measuring
@@ -129,6 +143,11 @@ export default function EmergencySheet() {
       // ...and, for water, only somewhere a drink actually comes from.
       .filter((p) => p.type !== "water" || waterKind(p.detail) !== "none")
       .sort((a, b) => {
+        if (personaCfg.sosPreferIndoorFirst) {
+          const aInd = a.type === "cooling_center" || INDOOR.has((a.detail ?? "").toLowerCase()) ? 0 : 1;
+          const bInd = b.type === "cooling_center" || INDOOR.has((b.detail ?? "").toLowerCase()) ? 0 : 1;
+          if (aInd !== bInd && Math.abs(a.distM - b.distM) < 400) return aInd - bInd;
+        }
         // A free tap beats a hospital beats a shop, but only within reach: an extra
         // 400 m to save buying a bottle is not a trade worth making in this state,
         // so the preference only reorders things within the same 250 m band.
@@ -150,7 +169,7 @@ export default function EmergencySheet() {
       if (!picked.includes(p)) picked.push(p);
     }
     return picked;
-  }, [pois.data, from]);
+  }, [pois.data, from, personaCfg.sosPreferIndoorFirst]);
 
   if (!open) return null;
 
@@ -187,6 +206,11 @@ export default function EmergencySheet() {
           </button>
         </div>
 
+        {/* C3: Persona-specific headline */}
+        <div className="rounded-2xl px-3 py-2 mb-3 text-[12.5px] font-medium text-ink-100" style={{ background: `${personaCfg.accent}18`, borderLeft: `3px solid ${personaCfg.accent}` }}>
+          {personaCfg.sosHeadline}
+        </div>
+
         {/* Senior Mode splits the top of this panel in two. Most of the time someone
             opening it is hot and uncertain rather than collapsing, and "I'm okay" is
             the answer they want to give — it is also the one that leaves a trace, so
@@ -204,6 +228,7 @@ export default function EmergencySheet() {
                 } catch {
                   /* private mode or blocked storage — the on-screen confirmation still stands */
                 }
+                logSosEvent({ kind: "checkin_ok", persona });
               }}
               className="press flex flex-col items-center justify-center gap-1 h-[62px] rounded-2xl font-semibold text-[13.5px]"
               style={{ background: "rgba(111,191,94,.16)", color: "#a7e08e" }}
@@ -244,17 +269,94 @@ export default function EmergencySheet() {
 
         {/* Call first. A panel that buries this under a list of taps has its priorities
             wrong: confusion, collapse or hot dry skin is an ambulance, not a walk. */}
-        <a
-          href="tel:108"
-          className="press hm-sos flex items-center justify-center gap-2 w-full h-12 rounded-full font-semibold text-[15px] mb-3"
-        >
-          <Phone size={17} />
-          Call 108 — medical emergency
-        </a>
-        <p className="text-[11.5px] text-ink-400 leading-snug mb-3 -mt-1">
-          Call if someone is confused, has stopped sweating, is vomiting or will not wake
-          properly. Heat stroke is not something to walk off.
+        <div className="grid grid-cols-2 gap-2 mb-2">
+          <a
+            href="tel:108"
+            className="press hm-sos flex items-center justify-center gap-2 h-12 rounded-full font-semibold text-[14px]"
+          >
+            <Phone size={16} />
+            Call 108
+          </a>
+          <a
+            href="tel:112"
+            className="press flex items-center justify-center gap-2 h-12 rounded-full font-semibold text-[14px] bg-white/[0.1] hover:bg-white/[0.16] text-ink-100"
+          >
+            <Phone size={16} />
+            Call 112
+          </a>
+        </div>
+        <p className="text-[11.5px] text-ink-400 leading-snug mb-3">
+          108 (ambulance) · 112 (national emergency). Call if someone is confused, has stopped
+          sweating, is vomiting or will not wake properly.
         </p>
+
+        {/* Honest location sharing + saved emergency contacts */}
+        <div className="rounded-2xl bg-white/[0.04] p-3 mb-3 space-y-2">
+          {(emergencyContact?.phone || emergencyContact2?.phone) && (
+            <div className="flex flex-wrap gap-2">
+              {emergencyContact?.phone && (
+                <a
+                  href={`tel:${emergencyContact.phone}`}
+                  className="press flex-1 min-w-[140px] flex items-center justify-center gap-1.5 h-10 rounded-full bg-white/[0.08] hover:bg-white/[0.14] px-3 text-[12.5px] font-medium text-ink-100"
+                >
+                  <Phone size={13} />
+                  {emergencyContact.name || personaCfg.sosContacts.primaryLabel}
+                </a>
+              )}
+              {emergencyContact2?.phone && (
+                <a
+                  href={`tel:${emergencyContact2.phone}`}
+                  className="press flex-1 min-w-[140px] flex items-center justify-center gap-1.5 h-10 rounded-full bg-white/[0.08] hover:bg-white/[0.14] px-3 text-[12.5px] font-medium text-ink-100"
+                >
+                  <Phone size={13} />
+                  {emergencyContact2.name || personaCfg.sosContacts.secondaryLabel || "Secondary contact"}
+                </a>
+              )}
+            </div>
+          )}
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={async () => {
+                const pLabel = personaOf(persona).label;
+                const coords = from ? `${from.lat.toFixed(5)},${from.lon.toFixed(5)}` : null;
+                const mapLink = coords ? `https://maps.google.com/?q=${coords}` : "location unavailable";
+                const text = `HeatMind SOS (${pLabel}): I need help in the heat. My location: ${mapLink}`;
+                if (typeof navigator !== "undefined" && navigator.share) {
+                  try {
+                    await navigator.share({ title: "HeatMind SOS Location", text });
+                    setShareNote("Opened your device share sheet — your own app sends the message.");
+                    return;
+                  } catch {
+                    /* user cancelled or share failed; fall back to sms: */
+                  }
+                }
+                const target = emergencyContact?.phone ?? "";
+                window.location.href = `sms:${encodeURIComponent(target)}?body=${encodeURIComponent(text)}`;
+                setShareNote("Opened your messaging app with your location — tap Send in that app.");
+              }}
+              className="press flex-1 flex items-center justify-center gap-2 h-11 rounded-full bg-white/[0.1] hover:bg-white/[0.16] text-[13px] font-semibold text-ink-100"
+            >
+              <Share2 size={15} />
+              Share my location
+            </button>
+            <a
+              href={`https://wa.me/${(emergencyContact?.phone ?? "").replace(/\D/g, "")}?text=${encodeURIComponent(
+                `HeatMind SOS (${personaOf(persona).label}): I need help in the heat. ${
+                  from ? `https://maps.google.com/?q=${from.lat.toFixed(5)},${from.lon.toFixed(5)}` : ""
+                }`,
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="press flex items-center justify-center px-3.5 h-11 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 text-[12.5px] font-semibold text-emerald-200"
+            >
+              WhatsApp
+            </a>
+          </div>
+          <p className="text-[11px] text-ink-400 leading-snug">
+            {shareNote ?? "Your own messaging app sends this — HeatMind cannot send SMS or alerts by itself."}
+          </p>
+        </div>
 
         {feels !== null && (
           <div className="flex items-center gap-2 rounded-2xl px-3 py-2 mb-3 bg-white/[0.04]">
@@ -284,12 +386,12 @@ export default function EmergencySheet() {
             {nearest.map((p) => {
               const k = KIND[p.type] ?? KIND.rest;
               return (
-                <li key={p.id}>
+                <li key={p.id} className="flex items-center gap-1.5">
                   <button
                     onClick={() =>
                       set({ flyTo: { lat: p.lat, lon: p.lon, zoom: 18, nonce: Date.now() }, emergencyOpen: false })
                     }
-                    className="press w-full flex items-center gap-3 text-left rounded-2xl px-2.5 py-2.5 bg-white/[0.04] hover:bg-white/[0.08]"
+                    className="press flex-1 min-w-0 flex items-center gap-3 text-left rounded-2xl px-2.5 py-2.5 bg-white/[0.04] hover:bg-white/[0.08]"
                   >
                     <span
                       className="grid place-items-center w-9 h-9 rounded-full shrink-0"
@@ -312,6 +414,20 @@ export default function EmergencySheet() {
                       <span className="block text-[10.5px] text-ink-400 tabular">~{minutesFor(p.distM)} min</span>
                     </span>
                   </button>
+                  {navActive && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        void rerouteFromHere("sos-poi", { lat: p.lat, lon: p.lon, label: p.name });
+                        close();
+                      }}
+                      className="press grid place-items-center w-11 h-11 rounded-2xl bg-cool-400/20 hover:bg-cool-400/30 text-cool-300 shrink-0"
+                      title={`Route me to ${p.name}`}
+                      aria-label={`Route me to ${p.name}`}
+                    >
+                      <Navigation size={15} />
+                    </button>
+                  )}
                 </li>
               );
             })}

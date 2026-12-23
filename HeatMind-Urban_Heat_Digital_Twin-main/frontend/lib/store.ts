@@ -37,6 +37,11 @@ export function startClock() {
 }
 import type { Units } from "./heatColorScale";
 
+export interface EmergencyContact {
+  name: string;
+  phone: string;
+}
+
 // ---------- persisted user preferences ----------
 interface Prefs {
   onboarded: boolean;
@@ -48,6 +53,18 @@ interface Prefs {
   units: Units;
   seniorMode: boolean;
   reduceMotion: boolean;
+  emergencyContact: EmergencyContact | null;
+  emergencyContact2: EmergencyContact | null;
+  /** Student: up to 3 class times (HH:MM) for best-departure calculation. */
+  classTimes: string[];
+  /** Worker / Rider: optional shift hours (HH:MM). */
+  shiftStart: string;
+  shiftEnd: string;
+  /** Senior check-in interval in minutes. */
+  seniorCheckInMin: number;
+  /** Delivery Rider manual shift tracker state. */
+  riderOnline: boolean;
+  riderLastRestMs: number | null;
   set: (p: Partial<Omit<Prefs, "set">>) => void;
 }
 
@@ -74,6 +91,14 @@ export const usePrefs = create<Prefs>()(
       units: "C",
       seniorMode: false,
       reduceMotion: false,
+      emergencyContact: null,
+      emergencyContact2: null,
+      classTimes: [],
+      shiftStart: "09:00",
+      shiftEnd: "18:00",
+      seniorCheckInMin: 30,
+      riderOnline: false,
+      riderLastRestMs: null,
       set: (p) => set(p),
     }),
     {
@@ -104,6 +129,14 @@ export const usePrefs = create<Prefs>()(
         units: state.units,
         seniorMode: state.seniorMode,
         reduceMotion: state.reduceMotion,
+        emergencyContact: state.emergencyContact,
+        emergencyContact2: state.emergencyContact2,
+        classTimes: state.classTimes,
+        shiftStart: state.shiftStart,
+        shiftEnd: state.shiftEnd,
+        seniorCheckInMin: state.seniorCheckInMin,
+        riderOnline: state.riderOnline,
+        riderLastRestMs: state.riderLastRestMs,
       }),
     },
   ),
