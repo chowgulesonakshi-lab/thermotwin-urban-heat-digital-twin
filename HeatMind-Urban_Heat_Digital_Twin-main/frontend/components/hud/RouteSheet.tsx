@@ -177,7 +177,7 @@ export default function RouteSheet({ compare, variant }: { compare: CompareResul
 
   if (variant === "side") {
     return (
-      <div className={`glass-strong rounded-[26px] flex flex-col w-[340px] overflow-hidden transition-[max-height] duration-500 ${open ? (detail ? "max-h-[calc(100dvh-220px)]" : "max-h-[calc(100dvh-220px)]") : "max-h-[52px]"}`}>
+      <div className={`glass-strong rounded-[26px] flex flex-col w-full max-w-[340px] min-h-0 overflow-hidden transition-[max-height] duration-300 ${open ? "max-h-full" : "max-h-[52px] shrink-0"}`}>
         {header}
         {open && (
           <div className="flex-1 min-h-0 overflow-y-auto scroll-thin px-2.5 pb-3 fade-in">
@@ -204,7 +204,7 @@ export default function RouteSheet({ compare, variant }: { compare: CompareResul
 
   // ── phone: slim peek (route chips) that expands into list / detail ──
   return (
-    <div className={`glass-strong rounded-[24px] flex flex-col w-full overflow-hidden transition-[max-height] duration-500 ${open ? "max-h-[62dvh]" : "max-h-[118px]"}`}>
+    <div className={`glass-strong rounded-[24px] flex flex-col w-full overflow-hidden transition-[max-height] duration-300 ${open ? "max-h-[44dvh]" : "max-h-[112px]"}`}>
       {header}
       {!open ? (
         <div className="flex gap-2 overflow-x-auto no-scrollbar px-2.5 pb-2.5">

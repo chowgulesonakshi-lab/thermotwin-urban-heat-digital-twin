@@ -54,7 +54,7 @@ export default function SeniorCheckInWatcher() {
   if (!active || !promptOpen) return null;
 
   return (
-    <div className="fixed inset-x-0 top-20 z-[75] flex justify-center px-4 pointer-events-none">
+    <div className="fixed top-[76px] inset-x-3 md:inset-x-auto md:top-[136px] md:right-5 md:w-[340px] z-[75] flex justify-center md:justify-end pointer-events-none">
       <div className="glass-strong pointer-events-auto rounded-[24px] p-4 w-full max-w-[360px] pop-in border border-pink-400/30">
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2.5">

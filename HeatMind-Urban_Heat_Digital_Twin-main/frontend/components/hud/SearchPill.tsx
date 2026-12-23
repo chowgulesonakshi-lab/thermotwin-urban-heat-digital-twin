@@ -46,7 +46,7 @@ export default function SearchPill() {
   const hasTrip = origin || destination;
 
   return (
-    <div className="relative w-full md:w-[300px] lg:w-[360px]">
+    <div className="relative w-full md:w-[228px] lg:w-[292px] xl:w-[340px]">
       <div className="glass flex items-center h-13 rounded-full pl-4 pr-1.5 gap-2.5">
         {loading ? <Loader2 size={18} className="animate-spin text-cool-300 shrink-0" /> : <Search size={18} className="text-ink-300 shrink-0" />}
         <button

@@ -281,10 +281,10 @@ const MODULE_MAP: Record<PersonaModuleId, React.FC> = {
 export default function PersonaHomeCard({ compact = false }: { compact?: boolean }) {
   const persona = usePrefs((s) => s.persona);
   const cfg = personaOf(persona);
-  const [collapsed, setCollapsed] = useState(compact);
+  const [collapsed, setCollapsed] = useState(true);
 
   return (
-    <div className={`glass rounded-[22px] p-3 text-left ${compact ? "w-full" : "w-[290px]"}`}>
+    <div className={`glass rounded-[22px] ${compact ? "px-3 py-2" : "px-3.5 py-2.5"} text-left w-full`}>
       <button
         type="button"
         onClick={() => setCollapsed((c) => !c)}

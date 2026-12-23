@@ -16,8 +16,15 @@ const BLURB: Record<InterventionKind, string> = {
 };
 
 /** SDG 13/15 — "What if we fixed this street?" Pick a fix, tap the map, see the twin respond. */
-export default function InterventionPanel({ compact = false }: { compact?: boolean }) {
+export default function InterventionPanel({ compact = false, popover }: { compact?: boolean; popover?: "up" | "down" | "side" }) {
   const [open, setOpen] = useState(false);
+  const pop = popover ?? (compact ? "side" : "up");
+  const popClass =
+    pop === "side"
+      ? "fixed top-[74px] right-[72px] w-[min(300px,calc(100vw-88px))] max-h-[calc(100dvh-150px)] overflow-y-auto"
+      : pop === "down"
+        ? "absolute right-0 top-full mt-2.5 w-[min(300px,calc(100vw-24px))] max-h-[calc(100dvh-120px)] overflow-y-auto"
+        : "absolute right-0 bottom-full mb-3 w-[min(300px,calc(100vw-24px))] max-h-[calc(100dvh-120px)] overflow-y-auto";
   const pickMode = useMap((s) => s.pickMode);
   const results = useMap((s) => s.interventionResults);
   const busy = useMap((s) => s.interventionBusy);
@@ -39,9 +46,9 @@ export default function InterventionPanel({ compact = false }: { compact?: boole
     <div className="relative">
       {open && (
         <>
-          <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} aria-hidden />
+          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} aria-hidden />
           <div
-            className={`glass-strong z-20 rounded-[26px] p-4 pop-in ${compact ? "fixed top-[72px] right-[76px] w-[min(300px,calc(100vw-100px))] max-h-[calc(100dvh-140px)] overflow-y-auto" : "absolute right-0 bottom-full mb-3 w-[300px]"}`}
+            className={`glass-strong z-50 rounded-[26px] p-4 pop-in ${popClass}`}
             role="dialog"
             aria-label="Intervention simulator"
           >
@@ -113,7 +120,7 @@ export default function InterventionPanel({ compact = false }: { compact?: boole
           if (picking) set({ pickMode: null });
           setOpen((o) => !o);
         }}
-        className={`press flex items-center justify-center gap-2 rounded-full text-[14px] font-semibold ${compact ? "w-11 h-11" : "glass h-12 pl-3.5 pr-4"} ${picking ? "glow-pulse bg-ink-100 text-ink-950" : ""}`}
+        className={`press flex items-center justify-center gap-2 rounded-full text-[14px] font-semibold ${pop === "side" ? "w-11 h-11" : compact ? "glass w-11 h-11" : "glass h-12 pl-3.5 pr-4"} ${picking ? "glow-pulse bg-ink-100 text-ink-950" : ""}`}
         aria-label="Simulate a street-cooling intervention"
         aria-expanded={open}
       >

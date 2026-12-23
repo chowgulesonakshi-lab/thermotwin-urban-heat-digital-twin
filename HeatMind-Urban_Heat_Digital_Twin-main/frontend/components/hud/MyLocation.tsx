@@ -20,7 +20,14 @@ import { useMap } from "@/lib/store";
  * else is a legitimate outcome that has to be said out loud rather than swallowed —
  * hence the explicit `outside` state and the offer to walk the campus instead.
  */
-export default function MyLocation({ compact = false }: { compact?: boolean }) {
+export default function MyLocation({ compact = false, popover }: { compact?: boolean; popover?: "up" | "down" | "side" }) {
+  const pop = popover ?? (compact ? "side" : "up");
+  const popClass =
+    pop === "side"
+      ? "fixed top-[74px] right-[72px] w-[min(300px,calc(100vw-88px))] max-h-[calc(100dvh-150px)] overflow-y-auto"
+      : pop === "down"
+        ? "absolute right-0 top-full mt-2.5 w-[min(300px,calc(100vw-24px))] max-h-[calc(100dvh-120px)] overflow-y-auto"
+        : "absolute right-0 bottom-full mb-3 w-[min(300px,calc(100vw-24px))] max-h-[calc(100dvh-120px)] overflow-y-auto";
   const open = useMap((s) => s.locationPanelOpen);
   const setOpen = (v: boolean) => useMap.getState().set({ locationPanelOpen: v });
   const meta = useMeta();
@@ -112,9 +119,9 @@ export default function MyLocation({ compact = false }: { compact?: boolean }) {
     <div className="relative">
       {open && (
         <>
-          <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} aria-hidden />
+          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} aria-hidden />
           <div
-            className={`glass-strong z-20 rounded-[26px] p-4 pop-in ${compact ? "fixed top-[72px] right-[76px] w-[min(300px,calc(100vw-100px))] max-h-[calc(100dvh-140px)] overflow-y-auto" : "absolute right-0 bottom-full mb-3 w-[300px]"}`}
+            className={`glass-strong z-50 rounded-[26px] p-4 pop-in ${popClass}`}
             role="dialog"
             aria-label="My location"
           >
@@ -278,7 +285,7 @@ export default function MyLocation({ compact = false }: { compact?: boolean }) {
 
       <button
         onClick={() => setOpen(!open)}
-        className={`press flex items-center justify-center gap-2 rounded-full text-[14px] font-semibold ${compact ? "w-11 h-11" : "glass h-12 pl-3.5 pr-4"} ${live ? "glow-pulse" : ""}`}
+        className={`press flex items-center justify-center gap-2 rounded-full text-[14px] font-semibold ${pop === "side" ? "w-11 h-11" : compact ? "glass w-11 h-11" : "glass h-12 pl-3.5 pr-4"} ${live ? "glow-pulse" : ""}`}
         aria-label="Use my location"
         aria-expanded={open}
         style={

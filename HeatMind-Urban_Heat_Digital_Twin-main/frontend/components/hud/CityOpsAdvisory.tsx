@@ -24,9 +24,35 @@ function useAdvisory() {
 }
 const sourceKey = (compareId: string, frameKey: string) => `${compareId}|${frameKey}`;
 
-export function CityOpsToggle() {
+export function CityOpsToggle({ variant = "desktop" }: { variant?: "desktop" | "mobile" }) {
   const advisory = useAdvisory();
-  return <button type="button" onClick={() => update({ open: !advisory.open })} aria-expanded={advisory.open} aria-controls="city-ops-advisory" className="press flex-1 flex items-center justify-center rounded-full px-3 py-2 text-[11px] md:text-[13px] text-ink-200 hover:bg-white/10">City Partner View</button>;
+  if (variant === "mobile") {
+    return (
+      <button
+        type="button"
+        onClick={() => update({ open: !advisory.open })}
+        aria-expanded={advisory.open}
+        aria-controls="city-ops-advisory"
+        className={`flex-1 flex flex-col items-center justify-center gap-1 ${advisory.open ? "text-cool-300" : "text-ink-400"}`}
+      >
+        <Sparkles size={19} aria-hidden="true" />
+        <span className="text-[10.5px] font-medium">Partner</span>
+      </button>
+    );
+  }
+  return (
+    <button
+      type="button"
+      onClick={() => update({ open: !advisory.open })}
+      aria-expanded={advisory.open}
+      aria-controls="city-ops-advisory"
+      title="City Partner View"
+      className={`press flex items-center gap-1.5 h-10 rounded-full px-2.5 lg:px-3 text-[12.5px] lg:text-[13px] font-medium whitespace-nowrap transition-colors ${advisory.open ? "bg-white/[0.12] text-cool-300" : "text-ink-300 hover:text-ink-100 hover:bg-white/[0.05]"}`}
+    >
+      <Sparkles size={15} aria-hidden="true" />
+      <span className="hidden lg:inline">Partner</span>
+    </button>
+  );
 }
 
 function actionVisual(action: string) {

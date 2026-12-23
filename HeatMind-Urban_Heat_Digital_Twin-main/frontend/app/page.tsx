@@ -47,10 +47,12 @@ export default function Home() {
   const hydrated = useHydrated();
   const onboarded = usePrefs((s) => s.onboarded);
   const wide = useMedia("(min-width: 768px)");
+  const xl = useMedia("(min-width: 1280px)");
   useFrameLoader();
 
   const panel = useMap((s) => s.panel);
   const compare = useMap((s) => s.compare);
+  const sheetOpen = useMap((s) => s.sheetOpen);
   const loading = useMap((s) => s.loading);
   const error = useMap((s) => s.error);
   const pickMode = useMap((s) => s.pickMode);
@@ -97,7 +99,7 @@ export default function Home() {
   const sheet = navRoute ? null : compare ? (
     <RouteSheet compare={compare} variant={wide ? "side" : "bottom"} />
   ) : loading ? (
-    <div className={`glass-strong skeleton rounded-[26px] ${wide ? "w-[340px] h-[240px]" : "w-full h-[118px]"}`} />
+    <div className={`glass-strong skeleton rounded-[26px] ${wide ? "w-full max-w-[340px] h-[200px]" : "w-full h-[112px]"}`} />
   ) : null;
 
   // Don't flash the map/HUD before the redirect to /onboarding fires (or while prefs are still loading).
@@ -107,44 +109,50 @@ export default function Home() {
     <main className="fixed inset-0 overflow-clip bg-ink-950">
       <TwinMap />
 
-      {/* ── guidance: the only thing on screen while it runs ── */}
+      {/* ── guidance: NavHud docked bottom-left, clear of the map center & controls ── */}
       {navRoute && (
-        <div className="absolute top-0 inset-x-0 z-40 p-3 md:p-5 pt-[max(12px,env(safe-area-inset-top))] flex flex-col items-center gap-2 pointer-events-none">
-          <NavHud route={navRoute} />
-          <div className="pointer-events-auto">
-            <SimStatusChip />
+        <>
+          <div className="fixed left-3 right-3 bottom-[max(12px,env(safe-area-inset-bottom))] md:left-5 md:right-auto md:bottom-5 z-40 md:w-[390px] max-w-[420px] max-h-[54dvh] md:max-h-[calc(100dvh-100px)] flex flex-col items-start gap-2 pointer-events-none">
+            <div className="pointer-events-auto flex flex-wrap items-center gap-1.5">
+              <SimStatusChip />
+              {!wide && <HeatAlertBanner />}
+            </div>
+            <NavHud route={navRoute} />
           </div>
-        </div>
+
+          {wide && (
+            <div className="fixed top-5 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5 pointer-events-none max-w-[440px]">
+              <div className="pointer-events-auto">
+                <HeatAlertBanner />
+              </div>
+              {(error || pickMode) && (
+                <div className="pointer-events-auto glass-strong flex items-center gap-3 rounded-full pl-4 pr-2 h-10 text-[13px] rise-in">
+                  <span className={error ? "text-red-300" : "text-cool-300"}>{error ?? pickModeLabel(pickMode)}</span>
+                  <button onClick={() => set({ error: null, pickMode: null })} className="grid place-items-center w-7 h-7 rounded-full hover:bg-white/10 text-ink-300" aria-label="Dismiss">
+                    <X size={14} />
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Controls stay opposite NavHud: top-right on phones, bottom-right on desktop */}
+          <div className={`fixed right-3 md:right-5 z-30 pointer-events-auto flex items-center gap-2 ${wide ? "bottom-5" : "top-[max(12px,env(safe-area-inset-top))]"}`}>
+            <SimulateButton compact popover={wide ? "up" : "down"} />
+            <MyLocation compact={!wide} popover={wide ? "up" : "down"} />
+          </div>
+        </>
       )}
 
-      {/* ── top: search · (global nav is centred by the layout) · mode · profile ── */}
-      <div className={`absolute top-0 inset-x-0 z-30 p-3 md:p-5 pt-[max(12px,env(safe-area-inset-top))] pointer-events-none ${navRoute ? "hidden" : ""}`}>
+      {/* ── top bar: search · (global nav is centred by layout) · view toggles · profile ── */}
+      <div className={`fixed top-0 inset-x-0 z-40 p-3 md:p-4 lg:p-5 pt-[max(12px,env(safe-area-inset-top))] pointer-events-none ${navRoute ? "hidden" : ""}`}>
         <div className="flex items-start gap-2.5">
-          <div className="pointer-events-auto flex-1 md:flex-none min-w-0 flex flex-col gap-2.5 items-start">
+          <div className="pointer-events-auto flex-1 md:flex-none min-w-0">
             <SearchPill />
-            {/* Travel mode belongs with the trip inputs, not the view controls: it
-                changes the answer, where Map/Heat Twin only changes the picture. */}
-            <div className="hidden md:block">
-              <ModeSelector />
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <SimStatusChip />
-              <HeatAlertBanner />
-            </div>
-            {/* The route sheet belongs in this column, in flow, rather than pinned
-                to its own absolute top. It used to sit at top-[84px] — a constant
-                measured before the mode selector was added above it, which then
-                landed the sheet straight on top of the mode row and left only its
-                right edge showing. Stacking them means the two cannot collide
-                whatever either one's height turns out to be. */}
-            {wide && sheet}
           </div>
-          <div className="pointer-events-auto ml-auto flex items-center gap-2.5">
-            {/* The global nav is fixed to the centre of this same bar, so the view
-                controls have to fit in what's left of it. Full-width pills need
-                1152px before they clear the nav; below that they collapse to one
-                grouped pill of icons rather than being drawn straight through. */}
-            <div className="hidden md:flex xl:hidden glass rounded-full p-1.5 gap-1">
+          <div className="pointer-events-auto ml-auto flex items-center gap-2">
+            {/* Full-width pills clear GlobalNav at xl+; below that collapse to one compact pill */}
+            <div className="hidden md:flex xl:hidden glass rounded-full p-1 gap-0.5">
               <ModeToggle compact />
               <EquityToggle compact />
             </div>
@@ -159,76 +167,91 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ── phone: one control rail on the right edge ──
-           Grouped into a single surface rather than a column of free-floating
-           circles: seven identical dark dots down the side of a phone read as
-           clutter over the map, and gave no hint which of them do related jobs.
-           The dividers do that instead — what you're looking at, what it says,
-           what you can change. */}
-      {!wide && (
-        <div className={`absolute right-3 top-[76px] z-30 glass rounded-[26px] p-1.5 flex flex-col gap-1 ${navRoute ? "hidden" : ""}`}>
+      {/* ── status lane: single stack so SimStatusChip, HeatAlertBanner & error/pickMode never collide ── */}
+      {!navRoute && (
+        <div
+          className={`fixed z-[28] pointer-events-none flex flex-col gap-1.5 ${
+            wide
+              ? "top-[78px] left-[312px] lg:left-[368px] right-[112px] items-center"
+              : "top-[74px] left-[64px] right-[68px] items-start"
+          }`}
+        >
+          {(error || pickMode) && (
+            <div className="pointer-events-auto glass-strong flex items-center gap-2.5 rounded-full pl-3.5 pr-1.5 h-9 max-w-full text-[12px] rise-in">
+              <span className={`truncate ${error ? "text-red-300" : "text-cool-300"}`}>{error ?? pickModeLabel(pickMode)}</span>
+              <button onClick={() => set({ error: null, pickMode: null })} className="grid place-items-center w-6 h-6 rounded-full hover:bg-white/10 text-ink-300 shrink-0" aria-label="Dismiss">
+                <X size={13} />
+              </button>
+            </div>
+          )}
+          <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 max-w-full">
+            <SimStatusChip />
+            <HeatAlertBanner />
+          </div>
+        </div>
+      )}
+
+      {/* ── phone: one compact control rail on the right edge ── */}
+      {!wide && !navRoute && (
+        <div className="fixed right-3 top-[74px] z-30 glass rounded-[24px] p-1 flex flex-col gap-0.5">
           <ModeToggle compact />
           <EquityToggle compact />
-          <span className="h-px mx-2.5 bg-white/[0.07]" aria-hidden />
+          <span className="h-px mx-2 bg-white/[0.07]" aria-hidden />
           <InsightChip compact />
-          <span className="h-px mx-2.5 bg-white/[0.07]" aria-hidden />
-          <MyLocation compact />
-          <SimulateButton compact />
-          <InterventionPanel compact />
+          <span className="h-px mx-2 bg-white/[0.07]" aria-hidden />
+          <MyLocation compact popover="side" />
+          <SimulateButton compact popover="side" />
+          <InterventionPanel compact popover="side" />
         </div>
       )}
 
-      {(error || pickMode) && (
-        <div className="absolute top-20 md:top-[84px] left-1/2 -translate-x-1/2 z-40 rise-in">
-          <div className="glass-strong flex items-center gap-3 rounded-full pl-4 pr-2 h-11 text-[13px]">
-            <span className={error ? "text-red-300" : "text-cool-300"}>{error ?? pickModeLabel(pickMode)}</span>
-            <button onClick={() => set({ error: null, pickMode: null })} className="grid place-items-center w-7 h-7 rounded-full hover:bg-white/10 text-ink-300" aria-label="Dismiss">
-              <X size={14} />
-            </button>
+      {/* ── planning surfaces: single flex lanes so panels never overlap ── */}
+      {navRoute ? null : wide ? (
+        <>
+          {/* Single left dock: top (ModeSelector + RouteSheet) and bottom (Persona + Insight) share height */}
+          <div className="fixed top-[80px] lg:top-[84px] bottom-5 left-4 lg:left-5 w-[280px] lg:w-[332px] xl:w-[340px] z-30 flex flex-col justify-between gap-2.5 pointer-events-none">
+            <div className="flex-1 min-h-0 flex flex-col items-start gap-2 w-full">
+              <div className="pointer-events-auto shrink-0 max-w-full overflow-x-auto no-scrollbar">
+                <ModeSelector compact={!xl} />
+              </div>
+              {sheet && (
+                <div className="pointer-events-auto w-full min-h-0 flex flex-col flex-1">
+                  {sheet}
+                </div>
+              )}
+            </div>
+            <div className="pointer-events-auto shrink-0 flex flex-col items-start gap-2 w-full">
+              <MicroRestCard />
+              <PersonaHomeCard />
+              <InsightChip />
+            </div>
           </div>
-        </div>
-      )}
 
-      {/* ── bottom ── */}
-      {navRoute ? (
-        /* Guidance owns the screen, with one exception: the control that started the
-           simulated position has to still be there to stop it. Hiding the whole rail
-           meant the only way out of a fake trip was the X on the instruction card,
-           which reads as "close the directions" rather than "stop pretending I am
-           here". This is that control and nothing else. */
-        <div className="absolute right-4 bottom-5 z-30 pointer-events-auto flex items-center gap-2">
-          <SimulateButton compact />
-          <MyLocation />
-        </div>
-      ) : wide ? (
-        <div className="absolute bottom-0 inset-x-0 z-30 p-5 pointer-events-none flex items-end gap-3">
-          <div className="pointer-events-auto shrink-0 flex flex-col items-start gap-2">
-            {/* The sun readout sits with the timeline: scrubbing moves both the sun in
-                the 3D sky and this number, which is what ties the two together. */}
-            <PersonaHomeCard />
-            <SunChip />
-            <MicroRestCard />
-            <InsightChip />
+          {/* Bottom-center timeline (+ SunChip tied above it) and bottom-right action buttons */}
+          <div className="fixed bottom-5 left-[312px] lg:left-[368px] right-4 lg:right-5 z-30 pointer-events-none flex items-end gap-3">
+            <div className="pointer-events-auto flex-1 min-w-0 flex flex-col items-center gap-1.5">
+              <SunChip compact />
+              <div className="w-full max-w-[560px]">
+                <Timeline compact={!xl} />
+              </div>
+            </div>
+            <div className="pointer-events-auto shrink-0 flex items-end gap-2">
+              <InterventionPanel compact={!xl} popover="up" />
+              <SimulateButton compact={!xl} popover="up" />
+              <MyLocation compact={!xl} popover="up" />
+            </div>
           </div>
-          <div className="pointer-events-auto flex-1 min-w-0 max-w-[600px] mx-auto">
-            <Timeline />
-          </div>
-          <div className="pointer-events-auto shrink-0 flex items-end gap-3">
-            <InterventionPanel />
-            <SimulateButton />
-            <MyLocation />
-          </div>
-        </div>
+        </>
       ) : (
-        <div className="absolute inset-x-0 bottom-[calc(56px+env(safe-area-inset-bottom))] z-30 p-2 flex flex-col gap-2 pointer-events-none">
-          {/* Same card as the desktop bar; the two layouts are separate trees, so a
-              worker on a phone would otherwise never see it. */}
+        <div className="fixed inset-x-0 bottom-[calc(56px+env(safe-area-inset-bottom))] z-30 px-2 pb-2 flex flex-col gap-1.5 pointer-events-none">
           <div className="pointer-events-auto self-center">
             <MicroRestCard />
           </div>
-          <div className="pointer-events-auto">
-            <PersonaHomeCard compact />
-          </div>
+          {!(sheet && sheetOpen) && (
+            <div className="pointer-events-auto">
+              <PersonaHomeCard compact />
+            </div>
+          )}
           <div className="pointer-events-auto self-center max-w-full overflow-x-auto no-scrollbar">
             <ModeSelector compact />
           </div>

@@ -118,7 +118,8 @@ export default function NavHud({ route }: { route: Route }) {
   const hotNext = next && next.exposure > 0.55;
 
   return (
-    <div className="glass-strong rounded-[26px] overflow-hidden w-full max-w-[420px] pointer-events-auto">
+    <div className="glass-strong rounded-[26px] flex flex-col overflow-hidden w-full max-w-[420px] max-h-full pointer-events-auto">
+      <div className="min-h-0 flex-1 overflow-y-auto scroll-thin">
       {/* ── the instruction ── */}
       <div className="flex items-center gap-3.5 p-4 pb-3">
         <span className="grid place-items-center w-14 h-14 rounded-2xl bg-white/[0.1] text-ink-100 shrink-0">
@@ -317,7 +318,8 @@ export default function NavHud({ route }: { route: Route }) {
       )}
 
       {/* ── progress ── */}
-      <div className="h-1 bg-white/[0.06]">
+      </div>
+      <div className="h-1 shrink-0 bg-white/[0.06]">
         <div
           className="h-full transition-[width] duration-200"
           style={{ width: `${total > 0 ? Math.min(100, (progressM / total) * 100) : 0}%`, background: route.color }}

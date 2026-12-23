@@ -13,8 +13,10 @@
 3. **Navigation, Rerouting & Persistent SOS (45s)**
    - Plan a route (Narhe to Katraj) and click **Start**.
    - **Expected:**
+     - **Navigation panel (`NavHud`)** docks cleanly at **bottom-left** (clear of the center map and controls).
      - **2D/3D toggle** inside `NavHud` smoothly switches pitch/bearing every time.
-     - **SOS button (`SosFab`)** remains visible at bottom-left during guidance; requires two taps or a 0.8s hold to open.
+     - **SOS button (`SosFab`)** stays visible at **top-left** during guidance (top-right on desktop planning, top-left icon on mobile planning); requires two taps or a 0.8s hold to open.
+     - **Simulate** & **MyLocation** controls stay opposite `NavHud` (bottom-right on desktop, top-right on mobile) and open anchored popovers without overlapping.
      - Inside **Emergency SOS**, see persona-specific headline, `108` & `112` call buttons, **Share my location** (opens OS share sheet or `sms:`/`WhatsApp` with maps link + honest disclaimer), and **Route me there** (`Navigation` icon) on each nearby water/shade POI.
      - In `NavHud`, tap **Alternatives** to inspect and switch routes mid-trip, or **Reroute** to recompute from the current position.
 
