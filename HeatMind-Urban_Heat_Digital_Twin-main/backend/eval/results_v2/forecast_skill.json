@@ -1,0 +1,7134 @@
+{
+  "check": "forecast_skill_v2_single_runs_vs_station_obs",
+  "kind": "forecast_input_skill_station_verified",
+  "station_id": "43063",
+  "station_name": "IMD Poona / Shivajinagar (7.32 km from zone center)",
+  "forecast_source": "Open-Meteo Single Runs API (00Z & 12Z runs, publication-delay gated)",
+  "models": [
+    "ecmwf_ifs025",
+    "gfs_seamless",
+    "icon_seamless",
+    "ecmwf_ifs"
+  ],
+  "model_labels": {
+    "ecmwf_ifs025": "ecmwf_ifs025",
+    "gfs_seamless": "gfs_seamless",
+    "icon_seamless": "icon_seamless (== icon_global)",
+    "ecmwf_ifs": "ecmwf_ifs (== Open-Meteo best_match default)"
+  },
+  "publication_delay_h": {
+    "ecmwf_ifs025": 6.5,
+    "ecmwf_ifs": 6.5,
+    "gfs_seamless": 4.5,
+    "icon_seamless": 4.0
+  },
+  "half_hour_note": "Open-Meteo Single Runs provides hourly outputs; +30m (and any off-hour) values are linearly interpolated between bounding hourly values (0 rows flagged).",
+  "v1_day0_audit": "CONFIRMED BUG in v1 forecast_skill.py: previous-runs-api `temperature_2m_{m}` (day0) is a single fixed daily 00:00 UTC stitched series independent of issue time T, so +30m/+60m/+120m/+180m evaluated the exact same forecast series (identical MAE 1.24 C) and included look-ahead bias prior to run publication.",
+  "n_rows_saved": 65494,
+  "seasons": {
+    "apr_may": {
+      "chosen_model_on_train_70": "icon_seamless",
+      "train_70_mean_air_c_mae": {
+        "ecmwf_ifs025": 1.814,
+        "gfs_seamless": 1.325,
+        "icon_seamless": 1.267,
+        "ecmwf_ifs": 1.391
+      },
+      "test_30_mean_air_c_mae": {
+        "ecmwf_ifs025": 1.872,
+        "gfs_seamless": 1.15,
+        "icon_seamless": 1.352,
+        "ecmwf_ifs": 1.622
+      },
+      "split_cutoff_utc": "2026-05-13T03:00:00+00:00",
+      "splits": {
+        "train_70": {
+          "+30m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 325,
+                "mae": 1.818,
+                "mae_ci95": [
+                  1.679,
+                  1.958
+                ],
+                "rmse": 2.226,
+                "bias": -1.302
+              },
+              "gfs_seamless": {
+                "n": 326,
+                "mae": 1.319,
+                "mae_ci95": [
+                  1.193,
+                  1.441
+                ],
+                "rmse": 1.77,
+                "bias": 0.175
+              },
+              "icon_seamless": {
+                "n": 326,
+                "mae": 1.256,
+                "mae_ci95": [
+                  1.157,
+                  1.363
+                ],
+                "rmse": 1.575,
+                "bias": -0.414
+              },
+              "ecmwf_ifs": {
+                "n": 325,
+                "mae": 1.392,
+                "mae_ci95": [
+                  1.277,
+                  1.507
+                ],
+                "rmse": 1.764,
+                "bias": -0.05
+              },
+              "persistence": {
+                "n": 335,
+                "mae": 3.657,
+                "mae_ci95": [
+                  3.427,
+                  3.875
+                ],
+                "rmse": 4.228,
+                "bias": -0.019
+              },
+              "climatology_causal": {
+                "n": 296,
+                "mae": 2.241,
+                "mae_ci95": [
+                  2.06,
+                  2.419
+                ],
+                "rmse": 2.682,
+                "bias": -1.989
+              },
+              "static_imd_normal": {
+                "n": 336,
+                "mae": 2.419,
+                "mae_ci95": [
+                  2.211,
+                  2.645
+                ],
+                "rmse": 3.161,
+                "bias": 0.03
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 325,
+                "mae": 9.144,
+                "mae_ci95": [
+                  8.341,
+                  9.963
+                ],
+                "rmse": 11.908,
+                "bias": -0.102
+              },
+              "gfs_seamless": {
+                "n": 326,
+                "mae": 13.734,
+                "mae_ci95": [
+                  12.585,
+                  14.693
+                ],
+                "rmse": 17.116,
+                "bias": -12.166
+              },
+              "icon_seamless": {
+                "n": 326,
+                "mae": 8.513,
+                "mae_ci95": [
+                  7.707,
+                  9.253
+                ],
+                "rmse": 11.006,
+                "bias": 4.706
+              },
+              "ecmwf_ifs": {
+                "n": 325,
+                "mae": 9.565,
+                "mae_ci95": [
+                  8.708,
+                  10.566
+                ],
+                "rmse": 12.49,
+                "bias": -5.49
+              },
+              "persistence": {
+                "n": 335,
+                "mae": 13.029,
+                "mae_ci95": [
+                  12.079,
+                  14.057
+                ],
+                "rmse": 16.307,
+                "bias": 0.079
+              },
+              "climatology_causal": {
+                "n": 296,
+                "mae": 9.166,
+                "mae_ci95": [
+                  8.405,
+                  10.032
+                ],
+                "rmse": 11.645,
+                "bias": 6.663
+              },
+              "static_imd_normal": {
+                "n": 336,
+                "mae": 12.694,
+                "mae_ci95": [
+                  11.657,
+                  13.871
+                ],
+                "rmse": 16.475,
+                "bias": -5.81
+              }
+            }
+          },
+          "+60m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 325,
+                "mae": 1.818,
+                "mae_ci95": [
+                  1.679,
+                  1.958
+                ],
+                "rmse": 2.226,
+                "bias": -1.302
+              },
+              "gfs_seamless": {
+                "n": 326,
+                "mae": 1.319,
+                "mae_ci95": [
+                  1.193,
+                  1.441
+                ],
+                "rmse": 1.77,
+                "bias": 0.175
+              },
+              "icon_seamless": {
+                "n": 326,
+                "mae": 1.256,
+                "mae_ci95": [
+                  1.157,
+                  1.363
+                ],
+                "rmse": 1.575,
+                "bias": -0.414
+              },
+              "ecmwf_ifs": {
+                "n": 325,
+                "mae": 1.392,
+                "mae_ci95": [
+                  1.277,
+                  1.507
+                ],
+                "rmse": 1.764,
+                "bias": -0.05
+              },
+              "persistence": {
+                "n": 335,
+                "mae": 3.657,
+                "mae_ci95": [
+                  3.427,
+                  3.875
+                ],
+                "rmse": 4.228,
+                "bias": -0.019
+              },
+              "climatology_causal": {
+                "n": 296,
+                "mae": 2.241,
+                "mae_ci95": [
+                  2.06,
+                  2.419
+                ],
+                "rmse": 2.682,
+                "bias": -1.989
+              },
+              "static_imd_normal": {
+                "n": 336,
+                "mae": 2.419,
+                "mae_ci95": [
+                  2.211,
+                  2.645
+                ],
+                "rmse": 3.161,
+                "bias": 0.03
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 325,
+                "mae": 9.144,
+                "mae_ci95": [
+                  8.341,
+                  9.963
+                ],
+                "rmse": 11.908,
+                "bias": -0.102
+              },
+              "gfs_seamless": {
+                "n": 326,
+                "mae": 13.734,
+                "mae_ci95": [
+                  12.585,
+                  14.693
+                ],
+                "rmse": 17.116,
+                "bias": -12.166
+              },
+              "icon_seamless": {
+                "n": 326,
+                "mae": 8.513,
+                "mae_ci95": [
+                  7.707,
+                  9.253
+                ],
+                "rmse": 11.006,
+                "bias": 4.706
+              },
+              "ecmwf_ifs": {
+                "n": 325,
+                "mae": 9.565,
+                "mae_ci95": [
+                  8.708,
+                  10.566
+                ],
+                "rmse": 12.49,
+                "bias": -5.49
+              },
+              "persistence": {
+                "n": 335,
+                "mae": 13.029,
+                "mae_ci95": [
+                  12.079,
+                  14.057
+                ],
+                "rmse": 16.307,
+                "bias": 0.079
+              },
+              "climatology_causal": {
+                "n": 296,
+                "mae": 9.166,
+                "mae_ci95": [
+                  8.405,
+                  10.032
+                ],
+                "rmse": 11.645,
+                "bias": 6.663
+              },
+              "static_imd_normal": {
+                "n": 336,
+                "mae": 12.694,
+                "mae_ci95": [
+                  11.657,
+                  13.871
+                ],
+                "rmse": 16.475,
+                "bias": -5.81
+              }
+            }
+          },
+          "+120m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 325,
+                "mae": 1.818,
+                "mae_ci95": [
+                  1.679,
+                  1.958
+                ],
+                "rmse": 2.226,
+                "bias": -1.302
+              },
+              "gfs_seamless": {
+                "n": 325,
+                "mae": 1.332,
+                "mae_ci95": [
+                  1.206,
+                  1.453
+                ],
+                "rmse": 1.775,
+                "bias": 0.174
+              },
+              "icon_seamless": {
+                "n": 326,
+                "mae": 1.256,
+                "mae_ci95": [
+                  1.157,
+                  1.363
+                ],
+                "rmse": 1.575,
+                "bias": -0.414
+              },
+              "ecmwf_ifs": {
+                "n": 325,
+                "mae": 1.392,
+                "mae_ci95": [
+                  1.277,
+                  1.507
+                ],
+                "rmse": 1.764,
+                "bias": -0.05
+              },
+              "persistence": {
+                "n": 335,
+                "mae": 3.657,
+                "mae_ci95": [
+                  3.427,
+                  3.875
+                ],
+                "rmse": 4.228,
+                "bias": -0.019
+              },
+              "climatology_causal": {
+                "n": 296,
+                "mae": 2.241,
+                "mae_ci95": [
+                  2.06,
+                  2.419
+                ],
+                "rmse": 2.682,
+                "bias": -1.989
+              },
+              "static_imd_normal": {
+                "n": 336,
+                "mae": 2.419,
+                "mae_ci95": [
+                  2.211,
+                  2.645
+                ],
+                "rmse": 3.161,
+                "bias": 0.03
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 325,
+                "mae": 9.144,
+                "mae_ci95": [
+                  8.341,
+                  9.963
+                ],
+                "rmse": 11.908,
+                "bias": -0.102
+              },
+              "gfs_seamless": {
+                "n": 325,
+                "mae": 14.085,
+                "mae_ci95": [
+                  12.914,
+                  15.218
+                ],
+                "rmse": 17.337,
+                "bias": -12.481
+              },
+              "icon_seamless": {
+                "n": 326,
+                "mae": 8.513,
+                "mae_ci95": [
+                  7.707,
+                  9.253
+                ],
+                "rmse": 11.006,
+                "bias": 4.706
+              },
+              "ecmwf_ifs": {
+                "n": 325,
+                "mae": 9.565,
+                "mae_ci95": [
+                  8.708,
+                  10.566
+                ],
+                "rmse": 12.49,
+                "bias": -5.49
+              },
+              "persistence": {
+                "n": 335,
+                "mae": 13.029,
+                "mae_ci95": [
+                  12.079,
+                  14.057
+                ],
+                "rmse": 16.307,
+                "bias": 0.079
+              },
+              "climatology_causal": {
+                "n": 296,
+                "mae": 9.166,
+                "mae_ci95": [
+                  8.405,
+                  10.032
+                ],
+                "rmse": 11.645,
+                "bias": 6.663
+              },
+              "static_imd_normal": {
+                "n": 336,
+                "mae": 12.694,
+                "mae_ci95": [
+                  11.657,
+                  13.871
+                ],
+                "rmse": 16.475,
+                "bias": -5.81
+              }
+            }
+          },
+          "+180m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 324,
+                "mae": 1.801,
+                "mae_ci95": [
+                  1.666,
+                  1.928
+                ],
+                "rmse": 2.215,
+                "bias": -1.245
+              },
+              "gfs_seamless": {
+                "n": 325,
+                "mae": 1.332,
+                "mae_ci95": [
+                  1.206,
+                  1.453
+                ],
+                "rmse": 1.775,
+                "bias": 0.174
+              },
+              "icon_seamless": {
+                "n": 325,
+                "mae": 1.301,
+                "mae_ci95": [
+                  1.189,
+                  1.411
+                ],
+                "rmse": 1.626,
+                "bias": -0.452
+              },
+              "ecmwf_ifs": {
+                "n": 324,
+                "mae": 1.387,
+                "mae_ci95": [
+                  1.254,
+                  1.497
+                ],
+                "rmse": 1.775,
+                "bias": 0.018
+              },
+              "persistence": {
+                "n": 335,
+                "mae": 3.657,
+                "mae_ci95": [
+                  3.427,
+                  3.875
+                ],
+                "rmse": 4.228,
+                "bias": -0.019
+              },
+              "climatology_causal": {
+                "n": 296,
+                "mae": 2.241,
+                "mae_ci95": [
+                  2.06,
+                  2.419
+                ],
+                "rmse": 2.682,
+                "bias": -1.989
+              },
+              "static_imd_normal": {
+                "n": 336,
+                "mae": 2.419,
+                "mae_ci95": [
+                  2.211,
+                  2.645
+                ],
+                "rmse": 3.161,
+                "bias": 0.03
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 324,
+                "mae": 9.319,
+                "mae_ci95": [
+                  8.46,
+                  10.146
+                ],
+                "rmse": 11.995,
+                "bias": -0.491
+              },
+              "gfs_seamless": {
+                "n": 325,
+                "mae": 14.085,
+                "mae_ci95": [
+                  12.914,
+                  15.218
+                ],
+                "rmse": 17.337,
+                "bias": -12.481
+              },
+              "icon_seamless": {
+                "n": 325,
+                "mae": 8.461,
+                "mae_ci95": [
+                  7.694,
+                  9.259
+                ],
+                "rmse": 11.027,
+                "bias": 4.562
+              },
+              "ecmwf_ifs": {
+                "n": 324,
+                "mae": 9.938,
+                "mae_ci95": [
+                  9.038,
+                  10.783
+                ],
+                "rmse": 12.802,
+                "bias": -5.904
+              },
+              "persistence": {
+                "n": 335,
+                "mae": 13.029,
+                "mae_ci95": [
+                  12.079,
+                  14.057
+                ],
+                "rmse": 16.307,
+                "bias": 0.079
+              },
+              "climatology_causal": {
+                "n": 296,
+                "mae": 9.166,
+                "mae_ci95": [
+                  8.405,
+                  10.032
+                ],
+                "rmse": 11.645,
+                "bias": 6.663
+              },
+              "static_imd_normal": {
+                "n": 336,
+                "mae": 12.694,
+                "mae_ci95": [
+                  11.657,
+                  13.871
+                ],
+                "rmse": 16.475,
+                "bias": -5.81
+              }
+            }
+          }
+        },
+        "test_30": {
+          "+30m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 145,
+                "mae": 1.881,
+                "mae_ci95": [
+                  1.678,
+                  2.101
+                ],
+                "rmse": 2.299,
+                "bias": -1.599
+              },
+              "gfs_seamless": {
+                "n": 145,
+                "mae": 1.151,
+                "mae_ci95": [
+                  0.978,
+                  1.31
+                ],
+                "rmse": 1.5,
+                "bias": -0.787
+              },
+              "icon_seamless": {
+                "n": 145,
+                "mae": 1.344,
+                "mae_ci95": [
+                  1.199,
+                  1.493
+                ],
+                "rmse": 1.615,
+                "bias": -1.15
+              },
+              "ecmwf_ifs": {
+                "n": 145,
+                "mae": 1.63,
+                "mae_ci95": [
+                  1.465,
+                  1.833
+                ],
+                "rmse": 1.98,
+                "bias": -1.252
+              },
+              "persistence": {
+                "n": 145,
+                "mae": 2.821,
+                "mae_ci95": [
+                  2.52,
+                  3.13
+                ],
+                "rmse": 3.39,
+                "bias": 0.004
+              },
+              "climatology_causal": {
+                "n": 145,
+                "mae": 1.392,
+                "mae_ci95": [
+                  1.177,
+                  1.607
+                ],
+                "rmse": 1.908,
+                "bias": -0.356
+              },
+              "static_imd_normal": {
+                "n": 145,
+                "mae": 2.087,
+                "mae_ci95": [
+                  1.857,
+                  2.362
+                ],
+                "rmse": 2.609,
+                "bias": -0.093
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 145,
+                "mae": 8.694,
+                "mae_ci95": [
+                  7.733,
+                  9.794
+                ],
+                "rmse": 10.679,
+                "bias": 5.692
+              },
+              "gfs_seamless": {
+                "n": 145,
+                "mae": 7.255,
+                "mae_ci95": [
+                  6.427,
+                  8.102
+                ],
+                "rmse": 9.043,
+                "bias": -3.59
+              },
+              "icon_seamless": {
+                "n": 145,
+                "mae": 7.677,
+                "mae_ci95": [
+                  6.863,
+                  8.53
+                ],
+                "rmse": 9.233,
+                "bias": 6.265
+              },
+              "ecmwf_ifs": {
+                "n": 145,
+                "mae": 7.968,
+                "mae_ci95": [
+                  7.036,
+                  8.866
+                ],
+                "rmse": 9.629,
+                "bias": 4.375
+              },
+              "persistence": {
+                "n": 145,
+                "mae": 11.028,
+                "mae_ci95": [
+                  9.411,
+                  12.424
+                ],
+                "rmse": 13.998,
+                "bias": -0.03
+              },
+              "climatology_causal": {
+                "n": 145,
+                "mae": 10.583,
+                "mae_ci95": [
+                  9.308,
+                  12.049
+                ],
+                "rmse": 13.347,
+                "bias": -9.19
+              },
+              "static_imd_normal": {
+                "n": 145,
+                "mae": 12.297,
+                "mae_ci95": [
+                  11.059,
+                  13.77
+                ],
+                "rmse": 15.038,
+                "bias": -8.908
+              }
+            }
+          },
+          "+60m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 145,
+                "mae": 1.881,
+                "mae_ci95": [
+                  1.678,
+                  2.101
+                ],
+                "rmse": 2.299,
+                "bias": -1.599
+              },
+              "gfs_seamless": {
+                "n": 145,
+                "mae": 1.151,
+                "mae_ci95": [
+                  0.978,
+                  1.31
+                ],
+                "rmse": 1.5,
+                "bias": -0.787
+              },
+              "icon_seamless": {
+                "n": 145,
+                "mae": 1.344,
+                "mae_ci95": [
+                  1.199,
+                  1.493
+                ],
+                "rmse": 1.615,
+                "bias": -1.15
+              },
+              "ecmwf_ifs": {
+                "n": 145,
+                "mae": 1.63,
+                "mae_ci95": [
+                  1.465,
+                  1.833
+                ],
+                "rmse": 1.98,
+                "bias": -1.252
+              },
+              "persistence": {
+                "n": 145,
+                "mae": 2.821,
+                "mae_ci95": [
+                  2.52,
+                  3.13
+                ],
+                "rmse": 3.39,
+                "bias": 0.004
+              },
+              "climatology_causal": {
+                "n": 145,
+                "mae": 1.392,
+                "mae_ci95": [
+                  1.177,
+                  1.607
+                ],
+                "rmse": 1.908,
+                "bias": -0.356
+              },
+              "static_imd_normal": {
+                "n": 145,
+                "mae": 2.087,
+                "mae_ci95": [
+                  1.857,
+                  2.362
+                ],
+                "rmse": 2.609,
+                "bias": -0.093
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 145,
+                "mae": 8.694,
+                "mae_ci95": [
+                  7.733,
+                  9.794
+                ],
+                "rmse": 10.679,
+                "bias": 5.692
+              },
+              "gfs_seamless": {
+                "n": 145,
+                "mae": 7.255,
+                "mae_ci95": [
+                  6.427,
+                  8.102
+                ],
+                "rmse": 9.043,
+                "bias": -3.59
+              },
+              "icon_seamless": {
+                "n": 145,
+                "mae": 7.677,
+                "mae_ci95": [
+                  6.863,
+                  8.53
+                ],
+                "rmse": 9.233,
+                "bias": 6.265
+              },
+              "ecmwf_ifs": {
+                "n": 145,
+                "mae": 7.968,
+                "mae_ci95": [
+                  7.036,
+                  8.866
+                ],
+                "rmse": 9.629,
+                "bias": 4.375
+              },
+              "persistence": {
+                "n": 145,
+                "mae": 11.028,
+                "mae_ci95": [
+                  9.411,
+                  12.424
+                ],
+                "rmse": 13.998,
+                "bias": -0.03
+              },
+              "climatology_causal": {
+                "n": 145,
+                "mae": 10.583,
+                "mae_ci95": [
+                  9.308,
+                  12.049
+                ],
+                "rmse": 13.347,
+                "bias": -9.19
+              },
+              "static_imd_normal": {
+                "n": 145,
+                "mae": 12.297,
+                "mae_ci95": [
+                  11.059,
+                  13.77
+                ],
+                "rmse": 15.038,
+                "bias": -8.908
+              }
+            }
+          },
+          "+120m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 145,
+                "mae": 1.881,
+                "mae_ci95": [
+                  1.678,
+                  2.101
+                ],
+                "rmse": 2.299,
+                "bias": -1.599
+              },
+              "gfs_seamless": {
+                "n": 145,
+                "mae": 1.148,
+                "mae_ci95": [
+                  0.991,
+                  1.304
+                ],
+                "rmse": 1.459,
+                "bias": -0.757
+              },
+              "icon_seamless": {
+                "n": 145,
+                "mae": 1.344,
+                "mae_ci95": [
+                  1.199,
+                  1.493
+                ],
+                "rmse": 1.615,
+                "bias": -1.15
+              },
+              "ecmwf_ifs": {
+                "n": 145,
+                "mae": 1.63,
+                "mae_ci95": [
+                  1.465,
+                  1.833
+                ],
+                "rmse": 1.98,
+                "bias": -1.252
+              },
+              "persistence": {
+                "n": 145,
+                "mae": 2.821,
+                "mae_ci95": [
+                  2.52,
+                  3.13
+                ],
+                "rmse": 3.39,
+                "bias": 0.004
+              },
+              "climatology_causal": {
+                "n": 145,
+                "mae": 1.392,
+                "mae_ci95": [
+                  1.177,
+                  1.607
+                ],
+                "rmse": 1.908,
+                "bias": -0.356
+              },
+              "static_imd_normal": {
+                "n": 145,
+                "mae": 2.087,
+                "mae_ci95": [
+                  1.857,
+                  2.362
+                ],
+                "rmse": 2.609,
+                "bias": -0.093
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 145,
+                "mae": 8.694,
+                "mae_ci95": [
+                  7.733,
+                  9.794
+                ],
+                "rmse": 10.679,
+                "bias": 5.692
+              },
+              "gfs_seamless": {
+                "n": 145,
+                "mae": 7.251,
+                "mae_ci95": [
+                  6.417,
+                  8.155
+                ],
+                "rmse": 9.125,
+                "bias": -3.963
+              },
+              "icon_seamless": {
+                "n": 145,
+                "mae": 7.677,
+                "mae_ci95": [
+                  6.863,
+                  8.53
+                ],
+                "rmse": 9.233,
+                "bias": 6.265
+              },
+              "ecmwf_ifs": {
+                "n": 145,
+                "mae": 7.968,
+                "mae_ci95": [
+                  7.036,
+                  8.866
+                ],
+                "rmse": 9.629,
+                "bias": 4.375
+              },
+              "persistence": {
+                "n": 145,
+                "mae": 11.028,
+                "mae_ci95": [
+                  9.411,
+                  12.424
+                ],
+                "rmse": 13.998,
+                "bias": -0.03
+              },
+              "climatology_causal": {
+                "n": 145,
+                "mae": 10.583,
+                "mae_ci95": [
+                  9.308,
+                  12.049
+                ],
+                "rmse": 13.347,
+                "bias": -9.19
+              },
+              "static_imd_normal": {
+                "n": 145,
+                "mae": 12.297,
+                "mae_ci95": [
+                  11.059,
+                  13.77
+                ],
+                "rmse": 15.038,
+                "bias": -8.908
+              }
+            }
+          },
+          "+180m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 145,
+                "mae": 1.843,
+                "mae_ci95": [
+                  1.669,
+                  2.028
+                ],
+                "rmse": 2.173,
+                "bias": -1.549
+              },
+              "gfs_seamless": {
+                "n": 145,
+                "mae": 1.148,
+                "mae_ci95": [
+                  0.991,
+                  1.304
+                ],
+                "rmse": 1.459,
+                "bias": -0.757
+              },
+              "icon_seamless": {
+                "n": 145,
+                "mae": 1.376,
+                "mae_ci95": [
+                  1.237,
+                  1.526
+                ],
+                "rmse": 1.653,
+                "bias": -1.151
+              },
+              "ecmwf_ifs": {
+                "n": 145,
+                "mae": 1.6,
+                "mae_ci95": [
+                  1.445,
+                  1.768
+                ],
+                "rmse": 1.891,
+                "bias": -1.21
+              },
+              "persistence": {
+                "n": 145,
+                "mae": 2.821,
+                "mae_ci95": [
+                  2.52,
+                  3.13
+                ],
+                "rmse": 3.39,
+                "bias": 0.004
+              },
+              "climatology_causal": {
+                "n": 145,
+                "mae": 1.392,
+                "mae_ci95": [
+                  1.177,
+                  1.607
+                ],
+                "rmse": 1.908,
+                "bias": -0.356
+              },
+              "static_imd_normal": {
+                "n": 145,
+                "mae": 2.087,
+                "mae_ci95": [
+                  1.857,
+                  2.362
+                ],
+                "rmse": 2.609,
+                "bias": -0.093
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 145,
+                "mae": 8.367,
+                "mae_ci95": [
+                  7.521,
+                  9.288
+                ],
+                "rmse": 9.969,
+                "bias": 5.313
+              },
+              "gfs_seamless": {
+                "n": 145,
+                "mae": 7.251,
+                "mae_ci95": [
+                  6.417,
+                  8.155
+                ],
+                "rmse": 9.125,
+                "bias": -3.963
+              },
+              "icon_seamless": {
+                "n": 145,
+                "mae": 7.559,
+                "mae_ci95": [
+                  6.68,
+                  8.418
+                ],
+                "rmse": 9.167,
+                "bias": 6.03
+              },
+              "ecmwf_ifs": {
+                "n": 145,
+                "mae": 7.741,
+                "mae_ci95": [
+                  6.891,
+                  8.526
+                ],
+                "rmse": 9.179,
+                "bias": 4.141
+              },
+              "persistence": {
+                "n": 145,
+                "mae": 11.028,
+                "mae_ci95": [
+                  9.411,
+                  12.424
+                ],
+                "rmse": 13.998,
+                "bias": -0.03
+              },
+              "climatology_causal": {
+                "n": 145,
+                "mae": 10.583,
+                "mae_ci95": [
+                  9.308,
+                  12.049
+                ],
+                "rmse": 13.347,
+                "bias": -9.19
+              },
+              "static_imd_normal": {
+                "n": 145,
+                "mae": 12.297,
+                "mae_ci95": [
+                  11.059,
+                  13.77
+                ],
+                "rmse": 15.038,
+                "bias": -8.908
+              }
+            }
+          }
+        },
+        "all": {
+          "+30m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 470,
+                "mae": 1.838,
+                "mae_ci95": [
+                  1.728,
+                  1.959
+                ],
+                "rmse": 2.249,
+                "bias": -1.394
+              },
+              "gfs_seamless": {
+                "n": 471,
+                "mae": 1.267,
+                "mae_ci95": [
+                  1.169,
+                  1.371
+                ],
+                "rmse": 1.692,
+                "bias": -0.121
+              },
+              "icon_seamless": {
+                "n": 471,
+                "mae": 1.283,
+                "mae_ci95": [
+                  1.198,
+                  1.375
+                ],
+                "rmse": 1.587,
+                "bias": -0.641
+              },
+              "ecmwf_ifs": {
+                "n": 470,
+                "mae": 1.466,
+                "mae_ci95": [
+                  1.363,
+                  1.571
+                ],
+                "rmse": 1.833,
+                "bias": -0.421
+              },
+              "persistence": {
+                "n": 480,
+                "mae": 3.405,
+                "mae_ci95": [
+                  3.201,
+                  3.607
+                ],
+                "rmse": 3.993,
+                "bias": -0.012
+              },
+              "climatology_causal": {
+                "n": 441,
+                "mae": 1.962,
+                "mae_ci95": [
+                  1.823,
+                  2.093
+                ],
+                "rmse": 2.454,
+                "bias": -1.452
+              },
+              "static_imd_normal": {
+                "n": 481,
+                "mae": 2.319,
+                "mae_ci95": [
+                  2.13,
+                  2.496
+                ],
+                "rmse": 3.006,
+                "bias": -0.007
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 470,
+                "mae": 9.005,
+                "mae_ci95": [
+                  8.344,
+                  9.682
+                ],
+                "rmse": 11.543,
+                "bias": 1.685
+              },
+              "gfs_seamless": {
+                "n": 471,
+                "mae": 11.739,
+                "mae_ci95": [
+                  10.865,
+                  12.622
+                ],
+                "rmse": 15.098,
+                "bias": -9.526
+              },
+              "icon_seamless": {
+                "n": 471,
+                "mae": 8.256,
+                "mae_ci95": [
+                  7.706,
+                  8.872
+                ],
+                "rmse": 10.492,
+                "bias": 5.186
+              },
+              "ecmwf_ifs": {
+                "n": 470,
+                "mae": 9.072,
+                "mae_ci95": [
+                  8.372,
+                  9.801
+                ],
+                "rmse": 11.682,
+                "bias": -2.447
+              },
+              "persistence": {
+                "n": 480,
+                "mae": 12.424,
+                "mae_ci95": [
+                  11.507,
+                  13.287
+                ],
+                "rmse": 15.646,
+                "bias": 0.046
+              },
+              "climatology_causal": {
+                "n": 441,
+                "mae": 9.632,
+                "mae_ci95": [
+                  8.986,
+                  10.261
+                ],
+                "rmse": 12.231,
+                "bias": 1.45
+              },
+              "static_imd_normal": {
+                "n": 481,
+                "mae": 12.575,
+                "mae_ci95": [
+                  11.591,
+                  13.437
+                ],
+                "rmse": 16.055,
+                "bias": -6.744
+              }
+            }
+          },
+          "+60m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 470,
+                "mae": 1.838,
+                "mae_ci95": [
+                  1.728,
+                  1.959
+                ],
+                "rmse": 2.249,
+                "bias": -1.394
+              },
+              "gfs_seamless": {
+                "n": 471,
+                "mae": 1.267,
+                "mae_ci95": [
+                  1.169,
+                  1.371
+                ],
+                "rmse": 1.692,
+                "bias": -0.121
+              },
+              "icon_seamless": {
+                "n": 471,
+                "mae": 1.283,
+                "mae_ci95": [
+                  1.198,
+                  1.375
+                ],
+                "rmse": 1.587,
+                "bias": -0.641
+              },
+              "ecmwf_ifs": {
+                "n": 470,
+                "mae": 1.466,
+                "mae_ci95": [
+                  1.363,
+                  1.571
+                ],
+                "rmse": 1.833,
+                "bias": -0.421
+              },
+              "persistence": {
+                "n": 480,
+                "mae": 3.405,
+                "mae_ci95": [
+                  3.201,
+                  3.607
+                ],
+                "rmse": 3.993,
+                "bias": -0.012
+              },
+              "climatology_causal": {
+                "n": 441,
+                "mae": 1.962,
+                "mae_ci95": [
+                  1.823,
+                  2.093
+                ],
+                "rmse": 2.454,
+                "bias": -1.452
+              },
+              "static_imd_normal": {
+                "n": 481,
+                "mae": 2.319,
+                "mae_ci95": [
+                  2.13,
+                  2.496
+                ],
+                "rmse": 3.006,
+                "bias": -0.007
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 470,
+                "mae": 9.005,
+                "mae_ci95": [
+                  8.344,
+                  9.682
+                ],
+                "rmse": 11.543,
+                "bias": 1.685
+              },
+              "gfs_seamless": {
+                "n": 471,
+                "mae": 11.739,
+                "mae_ci95": [
+                  10.865,
+                  12.622
+                ],
+                "rmse": 15.098,
+                "bias": -9.526
+              },
+              "icon_seamless": {
+                "n": 471,
+                "mae": 8.256,
+                "mae_ci95": [
+                  7.706,
+                  8.872
+                ],
+                "rmse": 10.492,
+                "bias": 5.186
+              },
+              "ecmwf_ifs": {
+                "n": 470,
+                "mae": 9.072,
+                "mae_ci95": [
+                  8.372,
+                  9.801
+                ],
+                "rmse": 11.682,
+                "bias": -2.447
+              },
+              "persistence": {
+                "n": 480,
+                "mae": 12.424,
+                "mae_ci95": [
+                  11.507,
+                  13.287
+                ],
+                "rmse": 15.646,
+                "bias": 0.046
+              },
+              "climatology_causal": {
+                "n": 441,
+                "mae": 9.632,
+                "mae_ci95": [
+                  8.986,
+                  10.261
+                ],
+                "rmse": 12.231,
+                "bias": 1.45
+              },
+              "static_imd_normal": {
+                "n": 481,
+                "mae": 12.575,
+                "mae_ci95": [
+                  11.591,
+                  13.437
+                ],
+                "rmse": 16.055,
+                "bias": -6.744
+              }
+            }
+          },
+          "+120m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 470,
+                "mae": 1.838,
+                "mae_ci95": [
+                  1.728,
+                  1.959
+                ],
+                "rmse": 2.249,
+                "bias": -1.394
+              },
+              "gfs_seamless": {
+                "n": 470,
+                "mae": 1.275,
+                "mae_ci95": [
+                  1.177,
+                  1.371
+                ],
+                "rmse": 1.684,
+                "bias": -0.113
+              },
+              "icon_seamless": {
+                "n": 471,
+                "mae": 1.283,
+                "mae_ci95": [
+                  1.198,
+                  1.375
+                ],
+                "rmse": 1.587,
+                "bias": -0.641
+              },
+              "ecmwf_ifs": {
+                "n": 470,
+                "mae": 1.466,
+                "mae_ci95": [
+                  1.363,
+                  1.571
+                ],
+                "rmse": 1.833,
+                "bias": -0.421
+              },
+              "persistence": {
+                "n": 480,
+                "mae": 3.405,
+                "mae_ci95": [
+                  3.201,
+                  3.607
+                ],
+                "rmse": 3.993,
+                "bias": -0.012
+              },
+              "climatology_causal": {
+                "n": 441,
+                "mae": 1.962,
+                "mae_ci95": [
+                  1.823,
+                  2.093
+                ],
+                "rmse": 2.454,
+                "bias": -1.452
+              },
+              "static_imd_normal": {
+                "n": 481,
+                "mae": 2.319,
+                "mae_ci95": [
+                  2.13,
+                  2.496
+                ],
+                "rmse": 3.006,
+                "bias": -0.007
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 470,
+                "mae": 9.005,
+                "mae_ci95": [
+                  8.344,
+                  9.682
+                ],
+                "rmse": 11.543,
+                "bias": 1.685
+              },
+              "gfs_seamless": {
+                "n": 470,
+                "mae": 11.976,
+                "mae_ci95": [
+                  11.116,
+                  12.795
+                ],
+                "rmse": 15.281,
+                "bias": -9.853
+              },
+              "icon_seamless": {
+                "n": 471,
+                "mae": 8.256,
+                "mae_ci95": [
+                  7.706,
+                  8.872
+                ],
+                "rmse": 10.492,
+                "bias": 5.186
+              },
+              "ecmwf_ifs": {
+                "n": 470,
+                "mae": 9.072,
+                "mae_ci95": [
+                  8.372,
+                  9.801
+                ],
+                "rmse": 11.682,
+                "bias": -2.447
+              },
+              "persistence": {
+                "n": 480,
+                "mae": 12.424,
+                "mae_ci95": [
+                  11.507,
+                  13.287
+                ],
+                "rmse": 15.646,
+                "bias": 0.046
+              },
+              "climatology_causal": {
+                "n": 441,
+                "mae": 9.632,
+                "mae_ci95": [
+                  8.986,
+                  10.261
+                ],
+                "rmse": 12.231,
+                "bias": 1.45
+              },
+              "static_imd_normal": {
+                "n": 481,
+                "mae": 12.575,
+                "mae_ci95": [
+                  11.591,
+                  13.437
+                ],
+                "rmse": 16.055,
+                "bias": -6.744
+              }
+            }
+          },
+          "+180m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 469,
+                "mae": 1.814,
+                "mae_ci95": [
+                  1.706,
+                  1.919
+                ],
+                "rmse": 2.202,
+                "bias": -1.339
+              },
+              "gfs_seamless": {
+                "n": 470,
+                "mae": 1.275,
+                "mae_ci95": [
+                  1.177,
+                  1.371
+                ],
+                "rmse": 1.684,
+                "bias": -0.113
+              },
+              "icon_seamless": {
+                "n": 470,
+                "mae": 1.324,
+                "mae_ci95": [
+                  1.237,
+                  1.408
+                ],
+                "rmse": 1.635,
+                "bias": -0.668
+              },
+              "ecmwf_ifs": {
+                "n": 469,
+                "mae": 1.453,
+                "mae_ci95": [
+                  1.358,
+                  1.558
+                ],
+                "rmse": 1.812,
+                "bias": -0.361
+              },
+              "persistence": {
+                "n": 480,
+                "mae": 3.405,
+                "mae_ci95": [
+                  3.201,
+                  3.607
+                ],
+                "rmse": 3.993,
+                "bias": -0.012
+              },
+              "climatology_causal": {
+                "n": 441,
+                "mae": 1.962,
+                "mae_ci95": [
+                  1.823,
+                  2.093
+                ],
+                "rmse": 2.454,
+                "bias": -1.452
+              },
+              "static_imd_normal": {
+                "n": 481,
+                "mae": 2.319,
+                "mae_ci95": [
+                  2.13,
+                  2.496
+                ],
+                "rmse": 3.006,
+                "bias": -0.007
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 469,
+                "mae": 9.025,
+                "mae_ci95": [
+                  8.408,
+                  9.696
+                ],
+                "rmse": 11.407,
+                "bias": 1.304
+              },
+              "gfs_seamless": {
+                "n": 470,
+                "mae": 11.976,
+                "mae_ci95": [
+                  11.116,
+                  12.795
+                ],
+                "rmse": 15.281,
+                "bias": -9.853
+              },
+              "icon_seamless": {
+                "n": 470,
+                "mae": 8.183,
+                "mae_ci95": [
+                  7.629,
+                  8.855
+                ],
+                "rmse": 10.489,
+                "bias": 5.015
+              },
+              "ecmwf_ifs": {
+                "n": 469,
+                "mae": 9.258,
+                "mae_ci95": [
+                  8.622,
+                  9.918
+                ],
+                "rmse": 11.801,
+                "bias": -2.799
+              },
+              "persistence": {
+                "n": 480,
+                "mae": 12.424,
+                "mae_ci95": [
+                  11.507,
+                  13.287
+                ],
+                "rmse": 15.646,
+                "bias": 0.046
+              },
+              "climatology_causal": {
+                "n": 441,
+                "mae": 9.632,
+                "mae_ci95": [
+                  8.986,
+                  10.261
+                ],
+                "rmse": 12.231,
+                "bias": 1.45
+              },
+              "static_imd_normal": {
+                "n": 481,
+                "mae": 12.575,
+                "mae_ci95": [
+                  11.591,
+                  13.437
+                ],
+                "rmse": 16.055,
+                "bias": -6.744
+              }
+            }
+          }
+        }
+      }
+    },
+    "jun_sep": {
+      "chosen_model_on_train_70": "icon_seamless",
+      "train_70_mean_air_c_mae": {
+        "ecmwf_ifs025": 1.642,
+        "gfs_seamless": 1.744,
+        "icon_seamless": 1.243,
+        "ecmwf_ifs": 1.403
+      },
+      "test_30_mean_air_c_mae": {
+        "ecmwf_ifs025": 1.652,
+        "gfs_seamless": 1.784,
+        "icon_seamless": 1.085,
+        "ecmwf_ifs": 1.375
+      },
+      "split_cutoff_utc": "2026-08-25T21:00:00+00:00",
+      "splits": {
+        "train_70": {
+          "+30m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 657,
+                "mae": 1.638,
+                "mae_ci95": [
+                  1.558,
+                  1.715
+                ],
+                "rmse": 1.977,
+                "bias": -1.516
+              },
+              "gfs_seamless": {
+                "n": 657,
+                "mae": 1.721,
+                "mae_ci95": [
+                  1.653,
+                  1.801
+                ],
+                "rmse": 1.998,
+                "bias": -1.585
+              },
+              "icon_seamless": {
+                "n": 657,
+                "mae": 1.24,
+                "mae_ci95": [
+                  1.17,
+                  1.307
+                ],
+                "rmse": 1.528,
+                "bias": -1.066
+              },
+              "ecmwf_ifs": {
+                "n": 657,
+                "mae": 1.403,
+                "mae_ci95": [
+                  1.324,
+                  1.489
+                ],
+                "rmse": 1.75,
+                "bias": -1.185
+              },
+              "persistence": {
+                "n": 654,
+                "mae": 1.513,
+                "mae_ci95": [
+                  1.41,
+                  1.61
+                ],
+                "rmse": 2.044,
+                "bias": 0.012
+              },
+              "climatology_causal": {
+                "n": 657,
+                "mae": 3.06,
+                "mae_ci95": [
+                  2.868,
+                  3.248
+                ],
+                "rmse": 3.939,
+                "bias": 2.824
+              },
+              "static_imd_normal": {
+                "n": 657,
+                "mae": 1.819,
+                "mae_ci95": [
+                  1.731,
+                  1.911
+                ],
+                "rmse": 2.182,
+                "bias": -0.284
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 656,
+                "mae": 6.965,
+                "mae_ci95": [
+                  6.497,
+                  7.376
+                ],
+                "rmse": 9.049,
+                "bias": 4.853
+              },
+              "gfs_seamless": {
+                "n": 656,
+                "mae": 5.083,
+                "mae_ci95": [
+                  4.774,
+                  5.437
+                ],
+                "rmse": 6.916,
+                "bias": 0.895
+              },
+              "icon_seamless": {
+                "n": 656,
+                "mae": 6.043,
+                "mae_ci95": [
+                  5.675,
+                  6.389
+                ],
+                "rmse": 7.805,
+                "bias": 3.593
+              },
+              "ecmwf_ifs": {
+                "n": 656,
+                "mae": 6.963,
+                "mae_ci95": [
+                  6.509,
+                  7.367
+                ],
+                "rmse": 9.03,
+                "bias": 4.212
+              },
+              "persistence": {
+                "n": 652,
+                "mae": 6.821,
+                "mae_ci95": [
+                  6.33,
+                  7.324
+                ],
+                "rmse": 9.126,
+                "bias": -0.013
+              },
+              "climatology_causal": {
+                "n": 656,
+                "mae": 18.752,
+                "mae_ci95": [
+                  17.85,
+                  19.646
+                ],
+                "rmse": 22.161,
+                "bias": -18.71
+              },
+              "static_imd_normal": {
+                "n": 656,
+                "mae": 12.869,
+                "mae_ci95": [
+                  12.297,
+                  13.45
+                ],
+                "rmse": 15.127,
+                "bias": 10.408
+              }
+            }
+          },
+          "+60m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 657,
+                "mae": 1.638,
+                "mae_ci95": [
+                  1.558,
+                  1.715
+                ],
+                "rmse": 1.977,
+                "bias": -1.516
+              },
+              "gfs_seamless": {
+                "n": 657,
+                "mae": 1.721,
+                "mae_ci95": [
+                  1.653,
+                  1.801
+                ],
+                "rmse": 1.998,
+                "bias": -1.585
+              },
+              "icon_seamless": {
+                "n": 657,
+                "mae": 1.24,
+                "mae_ci95": [
+                  1.17,
+                  1.307
+                ],
+                "rmse": 1.528,
+                "bias": -1.066
+              },
+              "ecmwf_ifs": {
+                "n": 657,
+                "mae": 1.403,
+                "mae_ci95": [
+                  1.324,
+                  1.489
+                ],
+                "rmse": 1.75,
+                "bias": -1.185
+              },
+              "persistence": {
+                "n": 654,
+                "mae": 1.513,
+                "mae_ci95": [
+                  1.41,
+                  1.61
+                ],
+                "rmse": 2.044,
+                "bias": 0.012
+              },
+              "climatology_causal": {
+                "n": 657,
+                "mae": 3.06,
+                "mae_ci95": [
+                  2.868,
+                  3.248
+                ],
+                "rmse": 3.939,
+                "bias": 2.824
+              },
+              "static_imd_normal": {
+                "n": 657,
+                "mae": 1.819,
+                "mae_ci95": [
+                  1.731,
+                  1.911
+                ],
+                "rmse": 2.182,
+                "bias": -0.284
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 656,
+                "mae": 6.965,
+                "mae_ci95": [
+                  6.497,
+                  7.376
+                ],
+                "rmse": 9.049,
+                "bias": 4.853
+              },
+              "gfs_seamless": {
+                "n": 656,
+                "mae": 5.083,
+                "mae_ci95": [
+                  4.774,
+                  5.437
+                ],
+                "rmse": 6.916,
+                "bias": 0.895
+              },
+              "icon_seamless": {
+                "n": 656,
+                "mae": 6.043,
+                "mae_ci95": [
+                  5.675,
+                  6.389
+                ],
+                "rmse": 7.805,
+                "bias": 3.593
+              },
+              "ecmwf_ifs": {
+                "n": 656,
+                "mae": 6.963,
+                "mae_ci95": [
+                  6.509,
+                  7.367
+                ],
+                "rmse": 9.03,
+                "bias": 4.212
+              },
+              "persistence": {
+                "n": 652,
+                "mae": 6.821,
+                "mae_ci95": [
+                  6.33,
+                  7.324
+                ],
+                "rmse": 9.126,
+                "bias": -0.013
+              },
+              "climatology_causal": {
+                "n": 656,
+                "mae": 18.752,
+                "mae_ci95": [
+                  17.85,
+                  19.646
+                ],
+                "rmse": 22.161,
+                "bias": -18.71
+              },
+              "static_imd_normal": {
+                "n": 656,
+                "mae": 12.869,
+                "mae_ci95": [
+                  12.297,
+                  13.45
+                ],
+                "rmse": 15.127,
+                "bias": 10.408
+              }
+            }
+          },
+          "+120m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 657,
+                "mae": 1.638,
+                "mae_ci95": [
+                  1.558,
+                  1.715
+                ],
+                "rmse": 1.977,
+                "bias": -1.516
+              },
+              "gfs_seamless": {
+                "n": 657,
+                "mae": 1.767,
+                "mae_ci95": [
+                  1.696,
+                  1.844
+                ],
+                "rmse": 2.054,
+                "bias": -1.637
+              },
+              "icon_seamless": {
+                "n": 657,
+                "mae": 1.24,
+                "mae_ci95": [
+                  1.17,
+                  1.307
+                ],
+                "rmse": 1.528,
+                "bias": -1.066
+              },
+              "ecmwf_ifs": {
+                "n": 657,
+                "mae": 1.403,
+                "mae_ci95": [
+                  1.324,
+                  1.489
+                ],
+                "rmse": 1.75,
+                "bias": -1.185
+              },
+              "persistence": {
+                "n": 654,
+                "mae": 1.513,
+                "mae_ci95": [
+                  1.41,
+                  1.61
+                ],
+                "rmse": 2.044,
+                "bias": 0.012
+              },
+              "climatology_causal": {
+                "n": 657,
+                "mae": 3.06,
+                "mae_ci95": [
+                  2.868,
+                  3.248
+                ],
+                "rmse": 3.939,
+                "bias": 2.824
+              },
+              "static_imd_normal": {
+                "n": 657,
+                "mae": 1.819,
+                "mae_ci95": [
+                  1.731,
+                  1.911
+                ],
+                "rmse": 2.182,
+                "bias": -0.284
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 656,
+                "mae": 6.965,
+                "mae_ci95": [
+                  6.497,
+                  7.376
+                ],
+                "rmse": 9.049,
+                "bias": 4.853
+              },
+              "gfs_seamless": {
+                "n": 656,
+                "mae": 5.126,
+                "mae_ci95": [
+                  4.794,
+                  5.49
+                ],
+                "rmse": 6.975,
+                "bias": 0.911
+              },
+              "icon_seamless": {
+                "n": 656,
+                "mae": 6.043,
+                "mae_ci95": [
+                  5.675,
+                  6.389
+                ],
+                "rmse": 7.805,
+                "bias": 3.593
+              },
+              "ecmwf_ifs": {
+                "n": 656,
+                "mae": 6.963,
+                "mae_ci95": [
+                  6.509,
+                  7.367
+                ],
+                "rmse": 9.03,
+                "bias": 4.212
+              },
+              "persistence": {
+                "n": 652,
+                "mae": 6.821,
+                "mae_ci95": [
+                  6.33,
+                  7.324
+                ],
+                "rmse": 9.126,
+                "bias": -0.013
+              },
+              "climatology_causal": {
+                "n": 656,
+                "mae": 18.752,
+                "mae_ci95": [
+                  17.85,
+                  19.646
+                ],
+                "rmse": 22.161,
+                "bias": -18.71
+              },
+              "static_imd_normal": {
+                "n": 656,
+                "mae": 12.869,
+                "mae_ci95": [
+                  12.297,
+                  13.45
+                ],
+                "rmse": 15.127,
+                "bias": 10.408
+              }
+            }
+          },
+          "+180m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 657,
+                "mae": 1.653,
+                "mae_ci95": [
+                  1.577,
+                  1.734
+                ],
+                "rmse": 1.993,
+                "bias": -1.551
+              },
+              "gfs_seamless": {
+                "n": 657,
+                "mae": 1.767,
+                "mae_ci95": [
+                  1.696,
+                  1.844
+                ],
+                "rmse": 2.054,
+                "bias": -1.637
+              },
+              "icon_seamless": {
+                "n": 657,
+                "mae": 1.252,
+                "mae_ci95": [
+                  1.184,
+                  1.32
+                ],
+                "rmse": 1.542,
+                "bias": -1.091
+              },
+              "ecmwf_ifs": {
+                "n": 657,
+                "mae": 1.402,
+                "mae_ci95": [
+                  1.331,
+                  1.486
+                ],
+                "rmse": 1.736,
+                "bias": -1.219
+              },
+              "persistence": {
+                "n": 656,
+                "mae": 1.52,
+                "mae_ci95": [
+                  1.41,
+                  1.631
+                ],
+                "rmse": 2.054,
+                "bias": 0.001
+              },
+              "climatology_causal": {
+                "n": 657,
+                "mae": 3.06,
+                "mae_ci95": [
+                  2.868,
+                  3.248
+                ],
+                "rmse": 3.939,
+                "bias": 2.824
+              },
+              "static_imd_normal": {
+                "n": 657,
+                "mae": 1.819,
+                "mae_ci95": [
+                  1.731,
+                  1.911
+                ],
+                "rmse": 2.182,
+                "bias": -0.284
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 656,
+                "mae": 6.991,
+                "mae_ci95": [
+                  6.549,
+                  7.433
+                ],
+                "rmse": 9.077,
+                "bias": 5.052
+              },
+              "gfs_seamless": {
+                "n": 656,
+                "mae": 5.126,
+                "mae_ci95": [
+                  4.794,
+                  5.49
+                ],
+                "rmse": 6.975,
+                "bias": 0.911
+              },
+              "icon_seamless": {
+                "n": 656,
+                "mae": 5.95,
+                "mae_ci95": [
+                  5.578,
+                  6.311
+                ],
+                "rmse": 7.723,
+                "bias": 3.572
+              },
+              "ecmwf_ifs": {
+                "n": 656,
+                "mae": 6.922,
+                "mae_ci95": [
+                  6.496,
+                  7.365
+                ],
+                "rmse": 8.936,
+                "bias": 4.337
+              },
+              "persistence": {
+                "n": 654,
+                "mae": 6.844,
+                "mae_ci95": [
+                  6.361,
+                  7.299
+                ],
+                "rmse": 9.157,
+                "bias": 0.03
+              },
+              "climatology_causal": {
+                "n": 656,
+                "mae": 18.752,
+                "mae_ci95": [
+                  17.85,
+                  19.646
+                ],
+                "rmse": 22.161,
+                "bias": -18.71
+              },
+              "static_imd_normal": {
+                "n": 656,
+                "mae": 12.869,
+                "mae_ci95": [
+                  12.297,
+                  13.45
+                ],
+                "rmse": 15.127,
+                "bias": 10.408
+              }
+            }
+          }
+        },
+        "test_30": {
+          "+30m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 282,
+                "mae": 1.657,
+                "mae_ci95": [
+                  1.536,
+                  1.789
+                ],
+                "rmse": 2.002,
+                "bias": -1.543
+              },
+              "gfs_seamless": {
+                "n": 282,
+                "mae": 1.769,
+                "mae_ci95": [
+                  1.668,
+                  1.877
+                ],
+                "rmse": 1.99,
+                "bias": -1.627
+              },
+              "icon_seamless": {
+                "n": 282,
+                "mae": 1.079,
+                "mae_ci95": [
+                  0.988,
+                  1.184
+                ],
+                "rmse": 1.382,
+                "bias": -0.88
+              },
+              "ecmwf_ifs": {
+                "n": 282,
+                "mae": 1.382,
+                "mae_ci95": [
+                  1.273,
+                  1.511
+                ],
+                "rmse": 1.742,
+                "bias": -1.217
+              },
+              "persistence": {
+                "n": 282,
+                "mae": 1.774,
+                "mae_ci95": [
+                  1.608,
+                  1.926
+                ],
+                "rmse": 2.307,
+                "bias": 0.003
+              },
+              "climatology_causal": {
+                "n": 282,
+                "mae": 2.199,
+                "mae_ci95": [
+                  2.021,
+                  2.357
+                ],
+                "rmse": 2.646,
+                "bias": 2.166
+              },
+              "static_imd_normal": {
+                "n": 282,
+                "mae": 1.732,
+                "mae_ci95": [
+                  1.605,
+                  1.852
+                ],
+                "rmse": 2.083,
+                "bias": 0.17
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 282,
+                "mae": 7.236,
+                "mae_ci95": [
+                  6.636,
+                  7.908
+                ],
+                "rmse": 9.235,
+                "bias": 5.477
+              },
+              "gfs_seamless": {
+                "n": 282,
+                "mae": 6.427,
+                "mae_ci95": [
+                  5.778,
+                  7.019
+                ],
+                "rmse": 8.153,
+                "bias": 1.689
+              },
+              "icon_seamless": {
+                "n": 282,
+                "mae": 5.501,
+                "mae_ci95": [
+                  4.938,
+                  6.093
+                ],
+                "rmse": 7.399,
+                "bias": 2.966
+              },
+              "ecmwf_ifs": {
+                "n": 282,
+                "mae": 6.794,
+                "mae_ci95": [
+                  6.206,
+                  7.453
+                ],
+                "rmse": 8.84,
+                "bias": 4.704
+              },
+              "persistence": {
+                "n": 282,
+                "mae": 8.638,
+                "mae_ci95": [
+                  7.818,
+                  9.576
+                ],
+                "rmse": 11.672,
+                "bias": -0.015
+              },
+              "climatology_causal": {
+                "n": 282,
+                "mae": 11.608,
+                "mae_ci95": [
+                  10.832,
+                  12.41
+                ],
+                "rmse": 13.517,
+                "bias": -11.369
+              },
+              "static_imd_normal": {
+                "n": 282,
+                "mae": 9.254,
+                "mae_ci95": [
+                  8.464,
+                  9.984
+                ],
+                "rmse": 11.449,
+                "bias": 6.71
+              }
+            }
+          },
+          "+60m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 282,
+                "mae": 1.657,
+                "mae_ci95": [
+                  1.536,
+                  1.789
+                ],
+                "rmse": 2.002,
+                "bias": -1.543
+              },
+              "gfs_seamless": {
+                "n": 282,
+                "mae": 1.769,
+                "mae_ci95": [
+                  1.668,
+                  1.877
+                ],
+                "rmse": 1.99,
+                "bias": -1.627
+              },
+              "icon_seamless": {
+                "n": 282,
+                "mae": 1.079,
+                "mae_ci95": [
+                  0.988,
+                  1.184
+                ],
+                "rmse": 1.382,
+                "bias": -0.88
+              },
+              "ecmwf_ifs": {
+                "n": 282,
+                "mae": 1.382,
+                "mae_ci95": [
+                  1.273,
+                  1.511
+                ],
+                "rmse": 1.742,
+                "bias": -1.217
+              },
+              "persistence": {
+                "n": 282,
+                "mae": 1.774,
+                "mae_ci95": [
+                  1.608,
+                  1.926
+                ],
+                "rmse": 2.307,
+                "bias": 0.003
+              },
+              "climatology_causal": {
+                "n": 282,
+                "mae": 2.199,
+                "mae_ci95": [
+                  2.021,
+                  2.357
+                ],
+                "rmse": 2.646,
+                "bias": 2.166
+              },
+              "static_imd_normal": {
+                "n": 282,
+                "mae": 1.732,
+                "mae_ci95": [
+                  1.605,
+                  1.852
+                ],
+                "rmse": 2.083,
+                "bias": 0.17
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 282,
+                "mae": 7.236,
+                "mae_ci95": [
+                  6.636,
+                  7.908
+                ],
+                "rmse": 9.235,
+                "bias": 5.477
+              },
+              "gfs_seamless": {
+                "n": 282,
+                "mae": 6.427,
+                "mae_ci95": [
+                  5.778,
+                  7.019
+                ],
+                "rmse": 8.153,
+                "bias": 1.689
+              },
+              "icon_seamless": {
+                "n": 282,
+                "mae": 5.501,
+                "mae_ci95": [
+                  4.938,
+                  6.093
+                ],
+                "rmse": 7.399,
+                "bias": 2.966
+              },
+              "ecmwf_ifs": {
+                "n": 282,
+                "mae": 6.794,
+                "mae_ci95": [
+                  6.206,
+                  7.453
+                ],
+                "rmse": 8.84,
+                "bias": 4.704
+              },
+              "persistence": {
+                "n": 282,
+                "mae": 8.638,
+                "mae_ci95": [
+                  7.818,
+                  9.576
+                ],
+                "rmse": 11.672,
+                "bias": -0.015
+              },
+              "climatology_causal": {
+                "n": 282,
+                "mae": 11.608,
+                "mae_ci95": [
+                  10.832,
+                  12.41
+                ],
+                "rmse": 13.517,
+                "bias": -11.369
+              },
+              "static_imd_normal": {
+                "n": 282,
+                "mae": 9.254,
+                "mae_ci95": [
+                  8.464,
+                  9.984
+                ],
+                "rmse": 11.449,
+                "bias": 6.71
+              }
+            }
+          },
+          "+120m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 282,
+                "mae": 1.657,
+                "mae_ci95": [
+                  1.536,
+                  1.789
+                ],
+                "rmse": 2.002,
+                "bias": -1.543
+              },
+              "gfs_seamless": {
+                "n": 282,
+                "mae": 1.799,
+                "mae_ci95": [
+                  1.694,
+                  1.912
+                ],
+                "rmse": 2.02,
+                "bias": -1.64
+              },
+              "icon_seamless": {
+                "n": 282,
+                "mae": 1.079,
+                "mae_ci95": [
+                  0.988,
+                  1.184
+                ],
+                "rmse": 1.382,
+                "bias": -0.88
+              },
+              "ecmwf_ifs": {
+                "n": 282,
+                "mae": 1.382,
+                "mae_ci95": [
+                  1.273,
+                  1.511
+                ],
+                "rmse": 1.742,
+                "bias": -1.217
+              },
+              "persistence": {
+                "n": 282,
+                "mae": 1.774,
+                "mae_ci95": [
+                  1.608,
+                  1.926
+                ],
+                "rmse": 2.307,
+                "bias": 0.003
+              },
+              "climatology_causal": {
+                "n": 282,
+                "mae": 2.199,
+                "mae_ci95": [
+                  2.021,
+                  2.357
+                ],
+                "rmse": 2.646,
+                "bias": 2.166
+              },
+              "static_imd_normal": {
+                "n": 282,
+                "mae": 1.732,
+                "mae_ci95": [
+                  1.605,
+                  1.852
+                ],
+                "rmse": 2.083,
+                "bias": 0.17
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 282,
+                "mae": 7.236,
+                "mae_ci95": [
+                  6.636,
+                  7.908
+                ],
+                "rmse": 9.235,
+                "bias": 5.477
+              },
+              "gfs_seamless": {
+                "n": 282,
+                "mae": 6.492,
+                "mae_ci95": [
+                  5.855,
+                  7.094
+                ],
+                "rmse": 8.166,
+                "bias": 1.675
+              },
+              "icon_seamless": {
+                "n": 282,
+                "mae": 5.501,
+                "mae_ci95": [
+                  4.938,
+                  6.093
+                ],
+                "rmse": 7.399,
+                "bias": 2.966
+              },
+              "ecmwf_ifs": {
+                "n": 282,
+                "mae": 6.794,
+                "mae_ci95": [
+                  6.206,
+                  7.453
+                ],
+                "rmse": 8.84,
+                "bias": 4.704
+              },
+              "persistence": {
+                "n": 282,
+                "mae": 8.638,
+                "mae_ci95": [
+                  7.818,
+                  9.576
+                ],
+                "rmse": 11.672,
+                "bias": -0.015
+              },
+              "climatology_causal": {
+                "n": 282,
+                "mae": 11.608,
+                "mae_ci95": [
+                  10.832,
+                  12.41
+                ],
+                "rmse": 13.517,
+                "bias": -11.369
+              },
+              "static_imd_normal": {
+                "n": 282,
+                "mae": 9.254,
+                "mae_ci95": [
+                  8.464,
+                  9.984
+                ],
+                "rmse": 11.449,
+                "bias": 6.71
+              }
+            }
+          },
+          "+180m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 282,
+                "mae": 1.637,
+                "mae_ci95": [
+                  1.514,
+                  1.765
+                ],
+                "rmse": 1.967,
+                "bias": -1.534
+              },
+              "gfs_seamless": {
+                "n": 282,
+                "mae": 1.799,
+                "mae_ci95": [
+                  1.694,
+                  1.912
+                ],
+                "rmse": 2.02,
+                "bias": -1.64
+              },
+              "icon_seamless": {
+                "n": 282,
+                "mae": 1.104,
+                "mae_ci95": [
+                  1.013,
+                  1.204
+                ],
+                "rmse": 1.393,
+                "bias": -0.9
+              },
+              "ecmwf_ifs": {
+                "n": 282,
+                "mae": 1.353,
+                "mae_ci95": [
+                  1.235,
+                  1.472
+                ],
+                "rmse": 1.694,
+                "bias": -1.183
+              },
+              "persistence": {
+                "n": 282,
+                "mae": 1.774,
+                "mae_ci95": [
+                  1.608,
+                  1.926
+                ],
+                "rmse": 2.307,
+                "bias": 0.003
+              },
+              "climatology_causal": {
+                "n": 282,
+                "mae": 2.199,
+                "mae_ci95": [
+                  2.021,
+                  2.357
+                ],
+                "rmse": 2.646,
+                "bias": 2.166
+              },
+              "static_imd_normal": {
+                "n": 282,
+                "mae": 1.732,
+                "mae_ci95": [
+                  1.605,
+                  1.852
+                ],
+                "rmse": 2.083,
+                "bias": 0.17
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 282,
+                "mae": 7.096,
+                "mae_ci95": [
+                  6.49,
+                  7.73
+                ],
+                "rmse": 9.046,
+                "bias": 5.388
+              },
+              "gfs_seamless": {
+                "n": 282,
+                "mae": 6.492,
+                "mae_ci95": [
+                  5.855,
+                  7.094
+                ],
+                "rmse": 8.166,
+                "bias": 1.675
+              },
+              "icon_seamless": {
+                "n": 282,
+                "mae": 5.606,
+                "mae_ci95": [
+                  5.059,
+                  6.164
+                ],
+                "rmse": 7.445,
+                "bias": 2.991
+              },
+              "ecmwf_ifs": {
+                "n": 282,
+                "mae": 6.632,
+                "mae_ci95": [
+                  6.027,
+                  7.239
+                ],
+                "rmse": 8.505,
+                "bias": 4.569
+              },
+              "persistence": {
+                "n": 282,
+                "mae": 8.638,
+                "mae_ci95": [
+                  7.818,
+                  9.576
+                ],
+                "rmse": 11.672,
+                "bias": -0.015
+              },
+              "climatology_causal": {
+                "n": 282,
+                "mae": 11.608,
+                "mae_ci95": [
+                  10.832,
+                  12.41
+                ],
+                "rmse": 13.517,
+                "bias": -11.369
+              },
+              "static_imd_normal": {
+                "n": 282,
+                "mae": 9.254,
+                "mae_ci95": [
+                  8.464,
+                  9.984
+                ],
+                "rmse": 11.449,
+                "bias": 6.71
+              }
+            }
+          }
+        },
+        "all": {
+          "+30m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 939,
+                "mae": 1.644,
+                "mae_ci95": [
+                  1.576,
+                  1.705
+                ],
+                "rmse": 1.985,
+                "bias": -1.524
+              },
+              "gfs_seamless": {
+                "n": 939,
+                "mae": 1.736,
+                "mae_ci95": [
+                  1.68,
+                  1.796
+                ],
+                "rmse": 1.996,
+                "bias": -1.597
+              },
+              "icon_seamless": {
+                "n": 939,
+                "mae": 1.192,
+                "mae_ci95": [
+                  1.141,
+                  1.246
+                ],
+                "rmse": 1.485,
+                "bias": -1.01
+              },
+              "ecmwf_ifs": {
+                "n": 939,
+                "mae": 1.397,
+                "mae_ci95": [
+                  1.335,
+                  1.462
+                ],
+                "rmse": 1.747,
+                "bias": -1.195
+              },
+              "persistence": {
+                "n": 936,
+                "mae": 1.592,
+                "mae_ci95": [
+                  1.502,
+                  1.681
+                ],
+                "rmse": 2.126,
+                "bias": 0.009
+              },
+              "climatology_causal": {
+                "n": 939,
+                "mae": 2.802,
+                "mae_ci95": [
+                  2.66,
+                  2.955
+                ],
+                "rmse": 3.6,
+                "bias": 2.626
+              },
+              "static_imd_normal": {
+                "n": 939,
+                "mae": 1.793,
+                "mae_ci95": [
+                  1.722,
+                  1.867
+                ],
+                "rmse": 2.153,
+                "bias": -0.148
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 938,
+                "mae": 7.047,
+                "mae_ci95": [
+                  6.72,
+                  7.415
+                ],
+                "rmse": 9.106,
+                "bias": 5.04
+              },
+              "gfs_seamless": {
+                "n": 938,
+                "mae": 5.487,
+                "mae_ci95": [
+                  5.236,
+                  5.799
+                ],
+                "rmse": 7.31,
+                "bias": 1.134
+              },
+              "icon_seamless": {
+                "n": 938,
+                "mae": 5.88,
+                "mae_ci95": [
+                  5.597,
+                  6.187
+                ],
+                "rmse": 7.685,
+                "bias": 3.405
+              },
+              "ecmwf_ifs": {
+                "n": 938,
+                "mae": 6.912,
+                "mae_ci95": [
+                  6.586,
+                  7.273
+                ],
+                "rmse": 8.973,
+                "bias": 4.36
+              },
+              "persistence": {
+                "n": 934,
+                "mae": 7.369,
+                "mae_ci95": [
+                  6.935,
+                  7.765
+                ],
+                "rmse": 9.963,
+                "bias": -0.014
+              },
+              "climatology_causal": {
+                "n": 938,
+                "mae": 16.604,
+                "mae_ci95": [
+                  15.941,
+                  17.339
+                ],
+                "rmse": 19.96,
+                "bias": -16.503
+              },
+              "static_imd_normal": {
+                "n": 938,
+                "mae": 11.782,
+                "mae_ci95": [
+                  11.25,
+                  12.238
+                ],
+                "rmse": 14.122,
+                "bias": 9.296
+              }
+            }
+          },
+          "+60m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 939,
+                "mae": 1.644,
+                "mae_ci95": [
+                  1.576,
+                  1.705
+                ],
+                "rmse": 1.985,
+                "bias": -1.524
+              },
+              "gfs_seamless": {
+                "n": 939,
+                "mae": 1.736,
+                "mae_ci95": [
+                  1.68,
+                  1.796
+                ],
+                "rmse": 1.996,
+                "bias": -1.597
+              },
+              "icon_seamless": {
+                "n": 939,
+                "mae": 1.192,
+                "mae_ci95": [
+                  1.141,
+                  1.246
+                ],
+                "rmse": 1.485,
+                "bias": -1.01
+              },
+              "ecmwf_ifs": {
+                "n": 939,
+                "mae": 1.397,
+                "mae_ci95": [
+                  1.335,
+                  1.462
+                ],
+                "rmse": 1.747,
+                "bias": -1.195
+              },
+              "persistence": {
+                "n": 936,
+                "mae": 1.592,
+                "mae_ci95": [
+                  1.502,
+                  1.681
+                ],
+                "rmse": 2.126,
+                "bias": 0.009
+              },
+              "climatology_causal": {
+                "n": 939,
+                "mae": 2.802,
+                "mae_ci95": [
+                  2.66,
+                  2.955
+                ],
+                "rmse": 3.6,
+                "bias": 2.626
+              },
+              "static_imd_normal": {
+                "n": 939,
+                "mae": 1.793,
+                "mae_ci95": [
+                  1.722,
+                  1.867
+                ],
+                "rmse": 2.153,
+                "bias": -0.148
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 938,
+                "mae": 7.047,
+                "mae_ci95": [
+                  6.72,
+                  7.415
+                ],
+                "rmse": 9.106,
+                "bias": 5.04
+              },
+              "gfs_seamless": {
+                "n": 938,
+                "mae": 5.487,
+                "mae_ci95": [
+                  5.236,
+                  5.799
+                ],
+                "rmse": 7.31,
+                "bias": 1.134
+              },
+              "icon_seamless": {
+                "n": 938,
+                "mae": 5.88,
+                "mae_ci95": [
+                  5.597,
+                  6.187
+                ],
+                "rmse": 7.685,
+                "bias": 3.405
+              },
+              "ecmwf_ifs": {
+                "n": 938,
+                "mae": 6.912,
+                "mae_ci95": [
+                  6.586,
+                  7.273
+                ],
+                "rmse": 8.973,
+                "bias": 4.36
+              },
+              "persistence": {
+                "n": 934,
+                "mae": 7.369,
+                "mae_ci95": [
+                  6.935,
+                  7.765
+                ],
+                "rmse": 9.963,
+                "bias": -0.014
+              },
+              "climatology_causal": {
+                "n": 938,
+                "mae": 16.604,
+                "mae_ci95": [
+                  15.941,
+                  17.339
+                ],
+                "rmse": 19.96,
+                "bias": -16.503
+              },
+              "static_imd_normal": {
+                "n": 938,
+                "mae": 11.782,
+                "mae_ci95": [
+                  11.25,
+                  12.238
+                ],
+                "rmse": 14.122,
+                "bias": 9.296
+              }
+            }
+          },
+          "+120m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 939,
+                "mae": 1.644,
+                "mae_ci95": [
+                  1.576,
+                  1.705
+                ],
+                "rmse": 1.985,
+                "bias": -1.524
+              },
+              "gfs_seamless": {
+                "n": 939,
+                "mae": 1.777,
+                "mae_ci95": [
+                  1.72,
+                  1.84
+                ],
+                "rmse": 2.044,
+                "bias": -1.638
+              },
+              "icon_seamless": {
+                "n": 939,
+                "mae": 1.192,
+                "mae_ci95": [
+                  1.141,
+                  1.246
+                ],
+                "rmse": 1.485,
+                "bias": -1.01
+              },
+              "ecmwf_ifs": {
+                "n": 939,
+                "mae": 1.397,
+                "mae_ci95": [
+                  1.335,
+                  1.462
+                ],
+                "rmse": 1.747,
+                "bias": -1.195
+              },
+              "persistence": {
+                "n": 936,
+                "mae": 1.592,
+                "mae_ci95": [
+                  1.502,
+                  1.681
+                ],
+                "rmse": 2.126,
+                "bias": 0.009
+              },
+              "climatology_causal": {
+                "n": 939,
+                "mae": 2.802,
+                "mae_ci95": [
+                  2.66,
+                  2.955
+                ],
+                "rmse": 3.6,
+                "bias": 2.626
+              },
+              "static_imd_normal": {
+                "n": 939,
+                "mae": 1.793,
+                "mae_ci95": [
+                  1.722,
+                  1.867
+                ],
+                "rmse": 2.153,
+                "bias": -0.148
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 938,
+                "mae": 7.047,
+                "mae_ci95": [
+                  6.72,
+                  7.415
+                ],
+                "rmse": 9.106,
+                "bias": 5.04
+              },
+              "gfs_seamless": {
+                "n": 938,
+                "mae": 5.537,
+                "mae_ci95": [
+                  5.265,
+                  5.821
+                ],
+                "rmse": 7.353,
+                "bias": 1.14
+              },
+              "icon_seamless": {
+                "n": 938,
+                "mae": 5.88,
+                "mae_ci95": [
+                  5.597,
+                  6.187
+                ],
+                "rmse": 7.685,
+                "bias": 3.405
+              },
+              "ecmwf_ifs": {
+                "n": 938,
+                "mae": 6.912,
+                "mae_ci95": [
+                  6.586,
+                  7.273
+                ],
+                "rmse": 8.973,
+                "bias": 4.36
+              },
+              "persistence": {
+                "n": 934,
+                "mae": 7.369,
+                "mae_ci95": [
+                  6.935,
+                  7.765
+                ],
+                "rmse": 9.963,
+                "bias": -0.014
+              },
+              "climatology_causal": {
+                "n": 938,
+                "mae": 16.604,
+                "mae_ci95": [
+                  15.941,
+                  17.339
+                ],
+                "rmse": 19.96,
+                "bias": -16.503
+              },
+              "static_imd_normal": {
+                "n": 938,
+                "mae": 11.782,
+                "mae_ci95": [
+                  11.25,
+                  12.238
+                ],
+                "rmse": 14.122,
+                "bias": 9.296
+              }
+            }
+          },
+          "+180m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 939,
+                "mae": 1.648,
+                "mae_ci95": [
+                  1.586,
+                  1.71
+                ],
+                "rmse": 1.985,
+                "bias": -1.546
+              },
+              "gfs_seamless": {
+                "n": 939,
+                "mae": 1.777,
+                "mae_ci95": [
+                  1.72,
+                  1.84
+                ],
+                "rmse": 2.044,
+                "bias": -1.638
+              },
+              "icon_seamless": {
+                "n": 939,
+                "mae": 1.208,
+                "mae_ci95": [
+                  1.157,
+                  1.261
+                ],
+                "rmse": 1.498,
+                "bias": -1.034
+              },
+              "ecmwf_ifs": {
+                "n": 939,
+                "mae": 1.387,
+                "mae_ci95": [
+                  1.326,
+                  1.448
+                ],
+                "rmse": 1.724,
+                "bias": -1.208
+              },
+              "persistence": {
+                "n": 938,
+                "mae": 1.596,
+                "mae_ci95": [
+                  1.51,
+                  1.685
+                ],
+                "rmse": 2.133,
+                "bias": 0.001
+              },
+              "climatology_causal": {
+                "n": 939,
+                "mae": 2.802,
+                "mae_ci95": [
+                  2.66,
+                  2.955
+                ],
+                "rmse": 3.6,
+                "bias": 2.626
+              },
+              "static_imd_normal": {
+                "n": 939,
+                "mae": 1.793,
+                "mae_ci95": [
+                  1.722,
+                  1.867
+                ],
+                "rmse": 2.153,
+                "bias": -0.148
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 938,
+                "mae": 7.023,
+                "mae_ci95": [
+                  6.68,
+                  7.368
+                ],
+                "rmse": 9.068,
+                "bias": 5.153
+              },
+              "gfs_seamless": {
+                "n": 938,
+                "mae": 5.537,
+                "mae_ci95": [
+                  5.265,
+                  5.821
+                ],
+                "rmse": 7.353,
+                "bias": 1.14
+              },
+              "icon_seamless": {
+                "n": 938,
+                "mae": 5.847,
+                "mae_ci95": [
+                  5.546,
+                  6.156
+                ],
+                "rmse": 7.64,
+                "bias": 3.397
+              },
+              "ecmwf_ifs": {
+                "n": 938,
+                "mae": 6.835,
+                "mae_ci95": [
+                  6.483,
+                  7.189
+                ],
+                "rmse": 8.809,
+                "bias": 4.407
+              },
+              "persistence": {
+                "n": 936,
+                "mae": 7.384,
+                "mae_ci95": [
+                  6.967,
+                  7.82
+                ],
+                "rmse": 9.982,
+                "bias": 0.017
+              },
+              "climatology_causal": {
+                "n": 938,
+                "mae": 16.604,
+                "mae_ci95": [
+                  15.941,
+                  17.339
+                ],
+                "rmse": 19.96,
+                "bias": -16.503
+              },
+              "static_imd_normal": {
+                "n": 938,
+                "mae": 11.782,
+                "mae_ci95": [
+                  11.25,
+                  12.238
+                ],
+                "rmse": 14.122,
+                "bias": 9.296
+              }
+            }
+          }
+        }
+      }
+    },
+    "oct_dec": {
+      "chosen_model_on_train_70": "icon_seamless",
+      "train_70_mean_air_c_mae": {
+        "ecmwf_ifs025": 1.711,
+        "gfs_seamless": 1.883,
+        "icon_seamless": 1.334,
+        "ecmwf_ifs": 2.081
+      },
+      "test_30_mean_air_c_mae": {
+        "ecmwf_ifs025": 1.49,
+        "gfs_seamless": 2.023,
+        "icon_seamless": 1.133,
+        "ecmwf_ifs": 2.559
+      },
+      "split_cutoff_utc": "2026-11-26T06:00:00+00:00",
+      "splits": {
+        "train_70": {
+          "+30m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 446,
+                "mae": 1.718,
+                "mae_ci95": [
+                  1.611,
+                  1.825
+                ],
+                "rmse": 2.055,
+                "bias": -0.364
+              },
+              "gfs_seamless": {
+                "n": 446,
+                "mae": 1.883,
+                "mae_ci95": [
+                  1.778,
+                  1.988
+                ],
+                "rmse": 2.25,
+                "bias": 0.07
+              },
+              "icon_seamless": {
+                "n": 446,
+                "mae": 1.341,
+                "mae_ci95": [
+                  1.252,
+                  1.433
+                ],
+                "rmse": 1.704,
+                "bias": -0.589
+              },
+              "ecmwf_ifs": {
+                "n": 446,
+                "mae": 2.098,
+                "mae_ci95": [
+                  1.958,
+                  2.25
+                ],
+                "rmse": 2.598,
+                "bias": 0.739
+              },
+              "persistence": {
+                "n": 446,
+                "mae": 3.392,
+                "mae_ci95": [
+                  3.155,
+                  3.637
+                ],
+                "rmse": 4.216,
+                "bias": 0.004
+              },
+              "climatology_causal": {
+                "n": 446,
+                "mae": 2.886,
+                "mae_ci95": [
+                  2.639,
+                  3.13
+                ],
+                "rmse": 3.841,
+                "bias": 2.117
+              },
+              "static_imd_normal": {
+                "n": 446,
+                "mae": 2.671,
+                "mae_ci95": [
+                  2.494,
+                  2.854
+                ],
+                "rmse": 3.247,
+                "bias": -1.323
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 446,
+                "mae": 9.854,
+                "mae_ci95": [
+                  9.081,
+                  10.607
+                ],
+                "rmse": 12.778,
+                "bias": -5.81
+              },
+              "gfs_seamless": {
+                "n": 446,
+                "mae": 18.031,
+                "mae_ci95": [
+                  16.689,
+                  19.419
+                ],
+                "rmse": 23.198,
+                "bias": -16.478
+              },
+              "icon_seamless": {
+                "n": 446,
+                "mae": 8.782,
+                "mae_ci95": [
+                  8.022,
+                  9.532
+                ],
+                "rmse": 11.651,
+                "bias": -2.961
+              },
+              "ecmwf_ifs": {
+                "n": 446,
+                "mae": 15.187,
+                "mae_ci95": [
+                  14.008,
+                  16.302
+                ],
+                "rmse": 19.257,
+                "bias": -12.887
+              },
+              "persistence": {
+                "n": 446,
+                "mae": 14.297,
+                "mae_ci95": [
+                  13.223,
+                  15.295
+                ],
+                "rmse": 17.897,
+                "bias": 0.012
+              },
+              "climatology_causal": {
+                "n": 446,
+                "mae": 9.891,
+                "mae_ci95": [
+                  9.183,
+                  10.552
+                ],
+                "rmse": 12.322,
+                "bias": 3.245
+              },
+              "static_imd_normal": {
+                "n": 446,
+                "mae": 13.242,
+                "mae_ci95": [
+                  12.414,
+                  14.029
+                ],
+                "rmse": 15.871,
+                "bias": -0.142
+              }
+            }
+          },
+          "+60m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 446,
+                "mae": 1.718,
+                "mae_ci95": [
+                  1.611,
+                  1.825
+                ],
+                "rmse": 2.055,
+                "bias": -0.364
+              },
+              "gfs_seamless": {
+                "n": 446,
+                "mae": 1.883,
+                "mae_ci95": [
+                  1.778,
+                  1.988
+                ],
+                "rmse": 2.25,
+                "bias": 0.07
+              },
+              "icon_seamless": {
+                "n": 446,
+                "mae": 1.341,
+                "mae_ci95": [
+                  1.252,
+                  1.433
+                ],
+                "rmse": 1.704,
+                "bias": -0.589
+              },
+              "ecmwf_ifs": {
+                "n": 446,
+                "mae": 2.098,
+                "mae_ci95": [
+                  1.958,
+                  2.25
+                ],
+                "rmse": 2.598,
+                "bias": 0.739
+              },
+              "persistence": {
+                "n": 446,
+                "mae": 3.392,
+                "mae_ci95": [
+                  3.155,
+                  3.637
+                ],
+                "rmse": 4.216,
+                "bias": 0.004
+              },
+              "climatology_causal": {
+                "n": 446,
+                "mae": 2.886,
+                "mae_ci95": [
+                  2.639,
+                  3.13
+                ],
+                "rmse": 3.841,
+                "bias": 2.117
+              },
+              "static_imd_normal": {
+                "n": 446,
+                "mae": 2.671,
+                "mae_ci95": [
+                  2.494,
+                  2.854
+                ],
+                "rmse": 3.247,
+                "bias": -1.323
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 446,
+                "mae": 9.854,
+                "mae_ci95": [
+                  9.081,
+                  10.607
+                ],
+                "rmse": 12.778,
+                "bias": -5.81
+              },
+              "gfs_seamless": {
+                "n": 446,
+                "mae": 18.031,
+                "mae_ci95": [
+                  16.689,
+                  19.419
+                ],
+                "rmse": 23.198,
+                "bias": -16.478
+              },
+              "icon_seamless": {
+                "n": 446,
+                "mae": 8.782,
+                "mae_ci95": [
+                  8.022,
+                  9.532
+                ],
+                "rmse": 11.651,
+                "bias": -2.961
+              },
+              "ecmwf_ifs": {
+                "n": 446,
+                "mae": 15.187,
+                "mae_ci95": [
+                  14.008,
+                  16.302
+                ],
+                "rmse": 19.257,
+                "bias": -12.887
+              },
+              "persistence": {
+                "n": 446,
+                "mae": 14.297,
+                "mae_ci95": [
+                  13.223,
+                  15.295
+                ],
+                "rmse": 17.897,
+                "bias": 0.012
+              },
+              "climatology_causal": {
+                "n": 446,
+                "mae": 9.891,
+                "mae_ci95": [
+                  9.183,
+                  10.552
+                ],
+                "rmse": 12.322,
+                "bias": 3.245
+              },
+              "static_imd_normal": {
+                "n": 446,
+                "mae": 13.242,
+                "mae_ci95": [
+                  12.414,
+                  14.029
+                ],
+                "rmse": 15.871,
+                "bias": -0.142
+              }
+            }
+          },
+          "+120m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 446,
+                "mae": 1.718,
+                "mae_ci95": [
+                  1.611,
+                  1.825
+                ],
+                "rmse": 2.055,
+                "bias": -0.364
+              },
+              "gfs_seamless": {
+                "n": 446,
+                "mae": 1.883,
+                "mae_ci95": [
+                  1.781,
+                  1.996
+                ],
+                "rmse": 2.252,
+                "bias": 0.076
+              },
+              "icon_seamless": {
+                "n": 446,
+                "mae": 1.341,
+                "mae_ci95": [
+                  1.252,
+                  1.433
+                ],
+                "rmse": 1.704,
+                "bias": -0.589
+              },
+              "ecmwf_ifs": {
+                "n": 446,
+                "mae": 2.098,
+                "mae_ci95": [
+                  1.958,
+                  2.25
+                ],
+                "rmse": 2.598,
+                "bias": 0.739
+              },
+              "persistence": {
+                "n": 446,
+                "mae": 3.392,
+                "mae_ci95": [
+                  3.155,
+                  3.637
+                ],
+                "rmse": 4.216,
+                "bias": 0.004
+              },
+              "climatology_causal": {
+                "n": 446,
+                "mae": 2.886,
+                "mae_ci95": [
+                  2.639,
+                  3.13
+                ],
+                "rmse": 3.841,
+                "bias": 2.117
+              },
+              "static_imd_normal": {
+                "n": 446,
+                "mae": 2.671,
+                "mae_ci95": [
+                  2.494,
+                  2.854
+                ],
+                "rmse": 3.247,
+                "bias": -1.323
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 446,
+                "mae": 9.854,
+                "mae_ci95": [
+                  9.081,
+                  10.607
+                ],
+                "rmse": 12.778,
+                "bias": -5.81
+              },
+              "gfs_seamless": {
+                "n": 446,
+                "mae": 17.875,
+                "mae_ci95": [
+                  16.539,
+                  19.24
+                ],
+                "rmse": 23.011,
+                "bias": -16.292
+              },
+              "icon_seamless": {
+                "n": 446,
+                "mae": 8.782,
+                "mae_ci95": [
+                  8.022,
+                  9.532
+                ],
+                "rmse": 11.651,
+                "bias": -2.961
+              },
+              "ecmwf_ifs": {
+                "n": 446,
+                "mae": 15.187,
+                "mae_ci95": [
+                  14.008,
+                  16.302
+                ],
+                "rmse": 19.257,
+                "bias": -12.887
+              },
+              "persistence": {
+                "n": 446,
+                "mae": 14.297,
+                "mae_ci95": [
+                  13.223,
+                  15.295
+                ],
+                "rmse": 17.897,
+                "bias": 0.012
+              },
+              "climatology_causal": {
+                "n": 446,
+                "mae": 9.891,
+                "mae_ci95": [
+                  9.183,
+                  10.552
+                ],
+                "rmse": 12.322,
+                "bias": 3.245
+              },
+              "static_imd_normal": {
+                "n": 446,
+                "mae": 13.242,
+                "mae_ci95": [
+                  12.414,
+                  14.029
+                ],
+                "rmse": 15.871,
+                "bias": -0.142
+              }
+            }
+          },
+          "+180m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 446,
+                "mae": 1.69,
+                "mae_ci95": [
+                  1.582,
+                  1.8
+                ],
+                "rmse": 2.055,
+                "bias": -0.369
+              },
+              "gfs_seamless": {
+                "n": 446,
+                "mae": 1.883,
+                "mae_ci95": [
+                  1.781,
+                  1.996
+                ],
+                "rmse": 2.252,
+                "bias": 0.076
+              },
+              "icon_seamless": {
+                "n": 446,
+                "mae": 1.316,
+                "mae_ci95": [
+                  1.22,
+                  1.415
+                ],
+                "rmse": 1.688,
+                "bias": -0.626
+              },
+              "ecmwf_ifs": {
+                "n": 446,
+                "mae": 2.029,
+                "mae_ci95": [
+                  1.881,
+                  2.182
+                ],
+                "rmse": 2.562,
+                "bias": 0.707
+              },
+              "persistence": {
+                "n": 446,
+                "mae": 3.392,
+                "mae_ci95": [
+                  3.155,
+                  3.637
+                ],
+                "rmse": 4.216,
+                "bias": 0.004
+              },
+              "climatology_causal": {
+                "n": 446,
+                "mae": 2.886,
+                "mae_ci95": [
+                  2.639,
+                  3.13
+                ],
+                "rmse": 3.841,
+                "bias": 2.117
+              },
+              "static_imd_normal": {
+                "n": 446,
+                "mae": 2.671,
+                "mae_ci95": [
+                  2.494,
+                  2.854
+                ],
+                "rmse": 3.247,
+                "bias": -1.323
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 446,
+                "mae": 9.815,
+                "mae_ci95": [
+                  9.011,
+                  10.531
+                ],
+                "rmse": 12.804,
+                "bias": -5.848
+              },
+              "gfs_seamless": {
+                "n": 446,
+                "mae": 17.875,
+                "mae_ci95": [
+                  16.539,
+                  19.24
+                ],
+                "rmse": 23.011,
+                "bias": -16.292
+              },
+              "icon_seamless": {
+                "n": 446,
+                "mae": 8.651,
+                "mae_ci95": [
+                  7.934,
+                  9.384
+                ],
+                "rmse": 11.388,
+                "bias": -2.918
+              },
+              "ecmwf_ifs": {
+                "n": 446,
+                "mae": 15.2,
+                "mae_ci95": [
+                  14.065,
+                  16.275
+                ],
+                "rmse": 19.255,
+                "bias": -12.86
+              },
+              "persistence": {
+                "n": 446,
+                "mae": 14.297,
+                "mae_ci95": [
+                  13.223,
+                  15.295
+                ],
+                "rmse": 17.897,
+                "bias": 0.012
+              },
+              "climatology_causal": {
+                "n": 446,
+                "mae": 9.891,
+                "mae_ci95": [
+                  9.183,
+                  10.552
+                ],
+                "rmse": 12.322,
+                "bias": 3.245
+              },
+              "static_imd_normal": {
+                "n": 446,
+                "mae": 13.242,
+                "mae_ci95": [
+                  12.414,
+                  14.029
+                ],
+                "rmse": 15.871,
+                "bias": -0.142
+              }
+            }
+          }
+        },
+        "test_30": {
+          "+30m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 192,
+                "mae": 1.488,
+                "mae_ci95": [
+                  1.35,
+                  1.629
+                ],
+                "rmse": 1.794,
+                "bias": 1.093
+              },
+              "gfs_seamless": {
+                "n": 192,
+                "mae": 1.995,
+                "mae_ci95": [
+                  1.823,
+                  2.186
+                ],
+                "rmse": 2.376,
+                "bias": 1.146
+              },
+              "icon_seamless": {
+                "n": 192,
+                "mae": 1.122,
+                "mae_ci95": [
+                  1.014,
+                  1.236
+                ],
+                "rmse": 1.425,
+                "bias": -0.481
+              },
+              "ecmwf_ifs": {
+                "n": 192,
+                "mae": 2.563,
+                "mae_ci95": [
+                  2.34,
+                  2.803
+                ],
+                "rmse": 3.055,
+                "bias": 2.368
+              },
+              "persistence": {
+                "n": 183,
+                "mae": 3.969,
+                "mae_ci95": [
+                  3.551,
+                  4.416
+                ],
+                "rmse": 5.05,
+                "bias": 0.101
+              },
+              "climatology_causal": {
+                "n": 192,
+                "mae": 4.309,
+                "mae_ci95": [
+                  3.931,
+                  4.691
+                ],
+                "rmse": 5.128,
+                "bias": 4.189
+              },
+              "static_imd_normal": {
+                "n": 192,
+                "mae": 2.459,
+                "mae_ci95": [
+                  2.234,
+                  2.661
+                ],
+                "rmse": 2.916,
+                "bias": -1.246
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 192,
+                "mae": 14.73,
+                "mae_ci95": [
+                  13.52,
+                  15.925
+                ],
+                "rmse": 17.118,
+                "bias": -14.494
+              },
+              "gfs_seamless": {
+                "n": 192,
+                "mae": 26.272,
+                "mae_ci95": [
+                  24.18,
+                  28.357
+                ],
+                "rmse": 30.47,
+                "bias": -26.156
+              },
+              "icon_seamless": {
+                "n": 192,
+                "mae": 6.653,
+                "mae_ci95": [
+                  5.861,
+                  7.509
+                ],
+                "rmse": 8.995,
+                "bias": -0.822
+              },
+              "ecmwf_ifs": {
+                "n": 192,
+                "mae": 20.501,
+                "mae_ci95": [
+                  18.875,
+                  22.091
+                ],
+                "rmse": 23.585,
+                "bias": -20.499
+              },
+              "persistence": {
+                "n": 183,
+                "mae": 15.329,
+                "mae_ci95": [
+                  13.557,
+                  17.156
+                ],
+                "rmse": 19.765,
+                "bias": -0.185
+              },
+              "climatology_causal": {
+                "n": 192,
+                "mae": 8.509,
+                "mae_ci95": [
+                  7.713,
+                  9.456
+                ],
+                "rmse": 10.566,
+                "bias": 1.45
+              },
+              "static_imd_normal": {
+                "n": 192,
+                "mae": 15.177,
+                "mae_ci95": [
+                  13.823,
+                  16.39
+                ],
+                "rmse": 17.375,
+                "bias": -11.014
+              }
+            }
+          },
+          "+60m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 192,
+                "mae": 1.488,
+                "mae_ci95": [
+                  1.35,
+                  1.629
+                ],
+                "rmse": 1.794,
+                "bias": 1.093
+              },
+              "gfs_seamless": {
+                "n": 192,
+                "mae": 1.995,
+                "mae_ci95": [
+                  1.823,
+                  2.186
+                ],
+                "rmse": 2.376,
+                "bias": 1.146
+              },
+              "icon_seamless": {
+                "n": 192,
+                "mae": 1.122,
+                "mae_ci95": [
+                  1.014,
+                  1.236
+                ],
+                "rmse": 1.425,
+                "bias": -0.481
+              },
+              "ecmwf_ifs": {
+                "n": 192,
+                "mae": 2.563,
+                "mae_ci95": [
+                  2.34,
+                  2.803
+                ],
+                "rmse": 3.055,
+                "bias": 2.368
+              },
+              "persistence": {
+                "n": 183,
+                "mae": 3.969,
+                "mae_ci95": [
+                  3.551,
+                  4.416
+                ],
+                "rmse": 5.05,
+                "bias": 0.101
+              },
+              "climatology_causal": {
+                "n": 192,
+                "mae": 4.309,
+                "mae_ci95": [
+                  3.931,
+                  4.691
+                ],
+                "rmse": 5.128,
+                "bias": 4.189
+              },
+              "static_imd_normal": {
+                "n": 192,
+                "mae": 2.459,
+                "mae_ci95": [
+                  2.234,
+                  2.661
+                ],
+                "rmse": 2.916,
+                "bias": -1.246
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 192,
+                "mae": 14.73,
+                "mae_ci95": [
+                  13.52,
+                  15.925
+                ],
+                "rmse": 17.118,
+                "bias": -14.494
+              },
+              "gfs_seamless": {
+                "n": 192,
+                "mae": 26.272,
+                "mae_ci95": [
+                  24.18,
+                  28.357
+                ],
+                "rmse": 30.47,
+                "bias": -26.156
+              },
+              "icon_seamless": {
+                "n": 192,
+                "mae": 6.653,
+                "mae_ci95": [
+                  5.861,
+                  7.509
+                ],
+                "rmse": 8.995,
+                "bias": -0.822
+              },
+              "ecmwf_ifs": {
+                "n": 192,
+                "mae": 20.501,
+                "mae_ci95": [
+                  18.875,
+                  22.091
+                ],
+                "rmse": 23.585,
+                "bias": -20.499
+              },
+              "persistence": {
+                "n": 183,
+                "mae": 15.329,
+                "mae_ci95": [
+                  13.557,
+                  17.156
+                ],
+                "rmse": 19.765,
+                "bias": -0.185
+              },
+              "climatology_causal": {
+                "n": 192,
+                "mae": 8.509,
+                "mae_ci95": [
+                  7.713,
+                  9.456
+                ],
+                "rmse": 10.566,
+                "bias": 1.45
+              },
+              "static_imd_normal": {
+                "n": 192,
+                "mae": 15.177,
+                "mae_ci95": [
+                  13.823,
+                  16.39
+                ],
+                "rmse": 17.375,
+                "bias": -11.014
+              }
+            }
+          },
+          "+120m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 192,
+                "mae": 1.488,
+                "mae_ci95": [
+                  1.35,
+                  1.629
+                ],
+                "rmse": 1.794,
+                "bias": 1.093
+              },
+              "gfs_seamless": {
+                "n": 192,
+                "mae": 2.052,
+                "mae_ci95": [
+                  1.881,
+                  2.245
+                ],
+                "rmse": 2.429,
+                "bias": 1.214
+              },
+              "icon_seamless": {
+                "n": 192,
+                "mae": 1.122,
+                "mae_ci95": [
+                  1.014,
+                  1.236
+                ],
+                "rmse": 1.425,
+                "bias": -0.481
+              },
+              "ecmwf_ifs": {
+                "n": 192,
+                "mae": 2.563,
+                "mae_ci95": [
+                  2.34,
+                  2.803
+                ],
+                "rmse": 3.055,
+                "bias": 2.368
+              },
+              "persistence": {
+                "n": 183,
+                "mae": 3.969,
+                "mae_ci95": [
+                  3.551,
+                  4.416
+                ],
+                "rmse": 5.05,
+                "bias": 0.101
+              },
+              "climatology_causal": {
+                "n": 192,
+                "mae": 4.309,
+                "mae_ci95": [
+                  3.931,
+                  4.691
+                ],
+                "rmse": 5.128,
+                "bias": 4.189
+              },
+              "static_imd_normal": {
+                "n": 192,
+                "mae": 2.459,
+                "mae_ci95": [
+                  2.234,
+                  2.661
+                ],
+                "rmse": 2.916,
+                "bias": -1.246
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 192,
+                "mae": 14.73,
+                "mae_ci95": [
+                  13.52,
+                  15.925
+                ],
+                "rmse": 17.118,
+                "bias": -14.494
+              },
+              "gfs_seamless": {
+                "n": 192,
+                "mae": 26.679,
+                "mae_ci95": [
+                  24.58,
+                  28.844
+                ],
+                "rmse": 30.903,
+                "bias": -26.562
+              },
+              "icon_seamless": {
+                "n": 192,
+                "mae": 6.653,
+                "mae_ci95": [
+                  5.861,
+                  7.509
+                ],
+                "rmse": 8.995,
+                "bias": -0.822
+              },
+              "ecmwf_ifs": {
+                "n": 192,
+                "mae": 20.501,
+                "mae_ci95": [
+                  18.875,
+                  22.091
+                ],
+                "rmse": 23.585,
+                "bias": -20.499
+              },
+              "persistence": {
+                "n": 183,
+                "mae": 15.329,
+                "mae_ci95": [
+                  13.557,
+                  17.156
+                ],
+                "rmse": 19.765,
+                "bias": -0.185
+              },
+              "climatology_causal": {
+                "n": 192,
+                "mae": 8.509,
+                "mae_ci95": [
+                  7.713,
+                  9.456
+                ],
+                "rmse": 10.566,
+                "bias": 1.45
+              },
+              "static_imd_normal": {
+                "n": 192,
+                "mae": 15.177,
+                "mae_ci95": [
+                  13.823,
+                  16.39
+                ],
+                "rmse": 17.375,
+                "bias": -11.014
+              }
+            }
+          },
+          "+180m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 192,
+                "mae": 1.496,
+                "mae_ci95": [
+                  1.36,
+                  1.634
+                ],
+                "rmse": 1.788,
+                "bias": 1.122
+              },
+              "gfs_seamless": {
+                "n": 192,
+                "mae": 2.052,
+                "mae_ci95": [
+                  1.881,
+                  2.245
+                ],
+                "rmse": 2.429,
+                "bias": 1.214
+              },
+              "icon_seamless": {
+                "n": 192,
+                "mae": 1.167,
+                "mae_ci95": [
+                  1.056,
+                  1.293
+                ],
+                "rmse": 1.468,
+                "bias": -0.487
+              },
+              "ecmwf_ifs": {
+                "n": 192,
+                "mae": 2.547,
+                "mae_ci95": [
+                  2.323,
+                  2.773
+                ],
+                "rmse": 3.026,
+                "bias": 2.388
+              },
+              "persistence": {
+                "n": 191,
+                "mae": 4.2,
+                "mae_ci95": [
+                  3.749,
+                  4.686
+                ],
+                "rmse": 5.383,
+                "bias": 0.106
+              },
+              "climatology_causal": {
+                "n": 192,
+                "mae": 4.309,
+                "mae_ci95": [
+                  3.931,
+                  4.691
+                ],
+                "rmse": 5.128,
+                "bias": 4.189
+              },
+              "static_imd_normal": {
+                "n": 192,
+                "mae": 2.459,
+                "mae_ci95": [
+                  2.234,
+                  2.661
+                ],
+                "rmse": 2.916,
+                "bias": -1.246
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 192,
+                "mae": 14.809,
+                "mae_ci95": [
+                  13.611,
+                  16.032
+                ],
+                "rmse": 17.195,
+                "bias": -14.562
+              },
+              "gfs_seamless": {
+                "n": 192,
+                "mae": 26.679,
+                "mae_ci95": [
+                  24.58,
+                  28.844
+                ],
+                "rmse": 30.903,
+                "bias": -26.562
+              },
+              "icon_seamless": {
+                "n": 192,
+                "mae": 6.803,
+                "mae_ci95": [
+                  6.034,
+                  7.748
+                ],
+                "rmse": 9.114,
+                "bias": -0.901
+              },
+              "ecmwf_ifs": {
+                "n": 192,
+                "mae": 20.573,
+                "mae_ci95": [
+                  19.002,
+                  22.177
+                ],
+                "rmse": 23.593,
+                "bias": -20.572
+              },
+              "persistence": {
+                "n": 191,
+                "mae": 16.225,
+                "mae_ci95": [
+                  14.459,
+                  18.215
+                ],
+                "rmse": 21.068,
+                "bias": -0.307
+              },
+              "climatology_causal": {
+                "n": 192,
+                "mae": 8.509,
+                "mae_ci95": [
+                  7.713,
+                  9.456
+                ],
+                "rmse": 10.566,
+                "bias": 1.45
+              },
+              "static_imd_normal": {
+                "n": 192,
+                "mae": 15.177,
+                "mae_ci95": [
+                  13.823,
+                  16.39
+                ],
+                "rmse": 17.375,
+                "bias": -11.014
+              }
+            }
+          }
+        },
+        "all": {
+          "+30m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 638,
+                "mae": 1.649,
+                "mae_ci95": [
+                  1.567,
+                  1.731
+                ],
+                "rmse": 1.98,
+                "bias": 0.074
+              },
+              "gfs_seamless": {
+                "n": 638,
+                "mae": 1.917,
+                "mae_ci95": [
+                  1.824,
+                  2.018
+                ],
+                "rmse": 2.289,
+                "bias": 0.394
+              },
+              "icon_seamless": {
+                "n": 638,
+                "mae": 1.275,
+                "mae_ci95": [
+                  1.2,
+                  1.362
+                ],
+                "rmse": 1.625,
+                "bias": -0.556
+              },
+              "ecmwf_ifs": {
+                "n": 638,
+                "mae": 2.238,
+                "mae_ci95": [
+                  2.129,
+                  2.364
+                ],
+                "rmse": 2.744,
+                "bias": 1.229
+              },
+              "persistence": {
+                "n": 629,
+                "mae": 3.56,
+                "mae_ci95": [
+                  3.34,
+                  3.774
+                ],
+                "rmse": 4.475,
+                "bias": 0.032
+              },
+              "climatology_causal": {
+                "n": 638,
+                "mae": 3.314,
+                "mae_ci95": [
+                  3.104,
+                  3.516
+                ],
+                "rmse": 4.269,
+                "bias": 2.74
+              },
+              "static_imd_normal": {
+                "n": 638,
+                "mae": 2.607,
+                "mae_ci95": [
+                  2.481,
+                  2.763
+                ],
+                "rmse": 3.151,
+                "bias": -1.3
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 638,
+                "mae": 11.321,
+                "mae_ci95": [
+                  10.582,
+                  12.023
+                ],
+                "rmse": 14.224,
+                "bias": -8.424
+              },
+              "gfs_seamless": {
+                "n": 638,
+                "mae": 20.511,
+                "mae_ci95": [
+                  19.28,
+                  21.802
+                ],
+                "rmse": 25.605,
+                "bias": -19.391
+              },
+              "icon_seamless": {
+                "n": 638,
+                "mae": 8.141,
+                "mae_ci95": [
+                  7.561,
+                  8.729
+                ],
+                "rmse": 10.92,
+                "bias": -2.317
+              },
+              "ecmwf_ifs": {
+                "n": 638,
+                "mae": 16.786,
+                "mae_ci95": [
+                  15.81,
+                  17.764
+                ],
+                "rmse": 20.655,
+                "bias": -15.178
+              },
+              "persistence": {
+                "n": 629,
+                "mae": 14.597,
+                "mae_ci95": [
+                  13.719,
+                  15.496
+                ],
+                "rmse": 18.46,
+                "bias": -0.045
+              },
+              "climatology_causal": {
+                "n": 638,
+                "mae": 9.475,
+                "mae_ci95": [
+                  8.914,
+                  10.074
+                ],
+                "rmse": 11.821,
+                "bias": 2.705
+              },
+              "static_imd_normal": {
+                "n": 638,
+                "mae": 13.824,
+                "mae_ci95": [
+                  13.046,
+                  14.489
+                ],
+                "rmse": 16.339,
+                "bias": -3.414
+              }
+            }
+          },
+          "+60m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 638,
+                "mae": 1.649,
+                "mae_ci95": [
+                  1.567,
+                  1.731
+                ],
+                "rmse": 1.98,
+                "bias": 0.074
+              },
+              "gfs_seamless": {
+                "n": 638,
+                "mae": 1.917,
+                "mae_ci95": [
+                  1.824,
+                  2.018
+                ],
+                "rmse": 2.289,
+                "bias": 0.394
+              },
+              "icon_seamless": {
+                "n": 638,
+                "mae": 1.275,
+                "mae_ci95": [
+                  1.2,
+                  1.362
+                ],
+                "rmse": 1.625,
+                "bias": -0.556
+              },
+              "ecmwf_ifs": {
+                "n": 638,
+                "mae": 2.238,
+                "mae_ci95": [
+                  2.129,
+                  2.364
+                ],
+                "rmse": 2.744,
+                "bias": 1.229
+              },
+              "persistence": {
+                "n": 629,
+                "mae": 3.56,
+                "mae_ci95": [
+                  3.34,
+                  3.774
+                ],
+                "rmse": 4.475,
+                "bias": 0.032
+              },
+              "climatology_causal": {
+                "n": 638,
+                "mae": 3.314,
+                "mae_ci95": [
+                  3.104,
+                  3.516
+                ],
+                "rmse": 4.269,
+                "bias": 2.74
+              },
+              "static_imd_normal": {
+                "n": 638,
+                "mae": 2.607,
+                "mae_ci95": [
+                  2.481,
+                  2.763
+                ],
+                "rmse": 3.151,
+                "bias": -1.3
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 638,
+                "mae": 11.321,
+                "mae_ci95": [
+                  10.582,
+                  12.023
+                ],
+                "rmse": 14.224,
+                "bias": -8.424
+              },
+              "gfs_seamless": {
+                "n": 638,
+                "mae": 20.511,
+                "mae_ci95": [
+                  19.28,
+                  21.802
+                ],
+                "rmse": 25.605,
+                "bias": -19.391
+              },
+              "icon_seamless": {
+                "n": 638,
+                "mae": 8.141,
+                "mae_ci95": [
+                  7.561,
+                  8.729
+                ],
+                "rmse": 10.92,
+                "bias": -2.317
+              },
+              "ecmwf_ifs": {
+                "n": 638,
+                "mae": 16.786,
+                "mae_ci95": [
+                  15.81,
+                  17.764
+                ],
+                "rmse": 20.655,
+                "bias": -15.178
+              },
+              "persistence": {
+                "n": 629,
+                "mae": 14.597,
+                "mae_ci95": [
+                  13.719,
+                  15.496
+                ],
+                "rmse": 18.46,
+                "bias": -0.045
+              },
+              "climatology_causal": {
+                "n": 638,
+                "mae": 9.475,
+                "mae_ci95": [
+                  8.914,
+                  10.074
+                ],
+                "rmse": 11.821,
+                "bias": 2.705
+              },
+              "static_imd_normal": {
+                "n": 638,
+                "mae": 13.824,
+                "mae_ci95": [
+                  13.046,
+                  14.489
+                ],
+                "rmse": 16.339,
+                "bias": -3.414
+              }
+            }
+          },
+          "+120m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 638,
+                "mae": 1.649,
+                "mae_ci95": [
+                  1.567,
+                  1.731
+                ],
+                "rmse": 1.98,
+                "bias": 0.074
+              },
+              "gfs_seamless": {
+                "n": 638,
+                "mae": 1.934,
+                "mae_ci95": [
+                  1.841,
+                  2.036
+                ],
+                "rmse": 2.307,
+                "bias": 0.418
+              },
+              "icon_seamless": {
+                "n": 638,
+                "mae": 1.275,
+                "mae_ci95": [
+                  1.2,
+                  1.362
+                ],
+                "rmse": 1.625,
+                "bias": -0.556
+              },
+              "ecmwf_ifs": {
+                "n": 638,
+                "mae": 2.238,
+                "mae_ci95": [
+                  2.129,
+                  2.364
+                ],
+                "rmse": 2.744,
+                "bias": 1.229
+              },
+              "persistence": {
+                "n": 629,
+                "mae": 3.56,
+                "mae_ci95": [
+                  3.34,
+                  3.774
+                ],
+                "rmse": 4.475,
+                "bias": 0.032
+              },
+              "climatology_causal": {
+                "n": 638,
+                "mae": 3.314,
+                "mae_ci95": [
+                  3.104,
+                  3.516
+                ],
+                "rmse": 4.269,
+                "bias": 2.74
+              },
+              "static_imd_normal": {
+                "n": 638,
+                "mae": 2.607,
+                "mae_ci95": [
+                  2.481,
+                  2.763
+                ],
+                "rmse": 3.151,
+                "bias": -1.3
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 638,
+                "mae": 11.321,
+                "mae_ci95": [
+                  10.582,
+                  12.023
+                ],
+                "rmse": 14.224,
+                "bias": -8.424
+              },
+              "gfs_seamless": {
+                "n": 638,
+                "mae": 20.525,
+                "mae_ci95": [
+                  19.318,
+                  21.901
+                ],
+                "rmse": 25.643,
+                "bias": -19.383
+              },
+              "icon_seamless": {
+                "n": 638,
+                "mae": 8.141,
+                "mae_ci95": [
+                  7.561,
+                  8.729
+                ],
+                "rmse": 10.92,
+                "bias": -2.317
+              },
+              "ecmwf_ifs": {
+                "n": 638,
+                "mae": 16.786,
+                "mae_ci95": [
+                  15.81,
+                  17.764
+                ],
+                "rmse": 20.655,
+                "bias": -15.178
+              },
+              "persistence": {
+                "n": 629,
+                "mae": 14.597,
+                "mae_ci95": [
+                  13.719,
+                  15.496
+                ],
+                "rmse": 18.46,
+                "bias": -0.045
+              },
+              "climatology_causal": {
+                "n": 638,
+                "mae": 9.475,
+                "mae_ci95": [
+                  8.914,
+                  10.074
+                ],
+                "rmse": 11.821,
+                "bias": 2.705
+              },
+              "static_imd_normal": {
+                "n": 638,
+                "mae": 13.824,
+                "mae_ci95": [
+                  13.046,
+                  14.489
+                ],
+                "rmse": 16.339,
+                "bias": -3.414
+              }
+            }
+          },
+          "+180m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 638,
+                "mae": 1.632,
+                "mae_ci95": [
+                  1.549,
+                  1.716
+                ],
+                "rmse": 1.978,
+                "bias": 0.08
+              },
+              "gfs_seamless": {
+                "n": 638,
+                "mae": 1.934,
+                "mae_ci95": [
+                  1.841,
+                  2.036
+                ],
+                "rmse": 2.307,
+                "bias": 0.418
+              },
+              "icon_seamless": {
+                "n": 638,
+                "mae": 1.271,
+                "mae_ci95": [
+                  1.194,
+                  1.357
+                ],
+                "rmse": 1.625,
+                "bias": -0.584
+              },
+              "ecmwf_ifs": {
+                "n": 638,
+                "mae": 2.185,
+                "mae_ci95": [
+                  2.077,
+                  2.311
+                ],
+                "rmse": 2.71,
+                "bias": 1.213
+              },
+              "persistence": {
+                "n": 637,
+                "mae": 3.634,
+                "mae_ci95": [
+                  3.421,
+                  3.868
+                ],
+                "rmse": 4.597,
+                "bias": 0.034
+              },
+              "climatology_causal": {
+                "n": 638,
+                "mae": 3.314,
+                "mae_ci95": [
+                  3.104,
+                  3.516
+                ],
+                "rmse": 4.269,
+                "bias": 2.74
+              },
+              "static_imd_normal": {
+                "n": 638,
+                "mae": 2.607,
+                "mae_ci95": [
+                  2.481,
+                  2.763
+                ],
+                "rmse": 3.151,
+                "bias": -1.3
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 638,
+                "mae": 11.318,
+                "mae_ci95": [
+                  10.598,
+                  12.046
+                ],
+                "rmse": 14.268,
+                "bias": -8.471
+              },
+              "gfs_seamless": {
+                "n": 638,
+                "mae": 20.525,
+                "mae_ci95": [
+                  19.318,
+                  21.901
+                ],
+                "rmse": 25.643,
+                "bias": -19.383
+              },
+              "icon_seamless": {
+                "n": 638,
+                "mae": 8.095,
+                "mae_ci95": [
+                  7.522,
+                  8.66
+                ],
+                "rmse": 10.754,
+                "bias": -2.311
+              },
+              "ecmwf_ifs": {
+                "n": 638,
+                "mae": 16.817,
+                "mae_ci95": [
+                  15.874,
+                  17.78
+                ],
+                "rmse": 20.657,
+                "bias": -15.181
+              },
+              "persistence": {
+                "n": 637,
+                "mae": 14.875,
+                "mae_ci95": [
+                  14.02,
+                  15.835
+                ],
+                "rmse": 18.904,
+                "bias": -0.083
+              },
+              "climatology_causal": {
+                "n": 638,
+                "mae": 9.475,
+                "mae_ci95": [
+                  8.914,
+                  10.074
+                ],
+                "rmse": 11.821,
+                "bias": 2.705
+              },
+              "static_imd_normal": {
+                "n": 638,
+                "mae": 13.824,
+                "mae_ci95": [
+                  13.046,
+                  14.489
+                ],
+                "rmse": 16.339,
+                "bias": -3.414
+              }
+            }
+          }
+        }
+      }
+    },
+    "overall": {
+      "chosen_model_on_train_70": "icon_seamless",
+      "train_70_mean_air_c_mae": {
+        "ecmwf_ifs025": 1.703,
+        "gfs_seamless": 1.692,
+        "icon_seamless": 1.277,
+        "ecmwf_ifs": 1.612
+      },
+      "test_30_mean_air_c_mae": {
+        "ecmwf_ifs025": 1.653,
+        "gfs_seamless": 1.71,
+        "icon_seamless": 1.163,
+        "ecmwf_ifs": 1.8
+      },
+      "split_cutoff_utc": null,
+      "splits": {
+        "train_70": {
+          "+30m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 1428,
+                "mae": 1.704,
+                "mae_ci95": [
+                  1.645,
+                  1.76
+                ],
+                "rmse": 2.061,
+                "bias": -1.107
+              },
+              "gfs_seamless": {
+                "n": 1429,
+                "mae": 1.68,
+                "mae_ci95": [
+                  1.62,
+                  1.739
+                ],
+                "rmse": 2.032,
+                "bias": -0.667
+              },
+              "icon_seamless": {
+                "n": 1429,
+                "mae": 1.275,
+                "mae_ci95": [
+                  1.23,
+                  1.323
+                ],
+                "rmse": 1.595,
+                "bias": -0.768
+              },
+              "ecmwf_ifs": {
+                "n": 1428,
+                "mae": 1.618,
+                "mae_ci95": [
+                  1.556,
+                  1.688
+                ],
+                "rmse": 2.056,
+                "bias": -0.326
+              },
+              "persistence": {
+                "n": 1435,
+                "mae": 2.598,
+                "mae_ci95": [
+                  2.491,
+                  2.706
+                ],
+                "rmse": 3.406,
+                "bias": 0.002
+              },
+              "climatology_causal": {
+                "n": 1399,
+                "mae": 2.832,
+                "mae_ci95": [
+                  2.723,
+                  2.962
+                ],
+                "rmse": 3.676,
+                "bias": 1.58
+              },
+              "static_imd_normal": {
+                "n": 1439,
+                "mae": 2.223,
+                "mae_ci95": [
+                  2.134,
+                  2.313
+                ],
+                "rmse": 2.788,
+                "bias": -0.533
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 1427,
+                "mae": 8.364,
+                "mae_ci95": [
+                  7.997,
+                  8.718
+                ],
+                "rmse": 10.999,
+                "bias": 0.391
+              },
+              "gfs_seamless": {
+                "n": 1428,
+                "mae": 11.102,
+                "mae_ci95": [
+                  10.49,
+                  11.652
+                ],
+                "rmse": 16.029,
+                "bias": -7.513
+              },
+              "icon_seamless": {
+                "n": 1428,
+                "mae": 7.462,
+                "mae_ci95": [
+                  7.138,
+                  7.816
+                ],
+                "rmse": 9.901,
+                "bias": 1.8
+              },
+              "ecmwf_ifs": {
+                "n": 1427,
+                "mae": 10.126,
+                "mae_ci95": [
+                  9.652,
+                  10.591
+                ],
+                "rmse": 13.745,
+                "bias": -3.342
+              },
+              "persistence": {
+                "n": 1433,
+                "mae": 10.599,
+                "mae_ci95": [
+                  10.099,
+                  11.03
+                ],
+                "rmse": 14.133,
+                "bias": 0.016
+              },
+              "climatology_causal": {
+                "n": 1398,
+                "mae": 13.896,
+                "mae_ci95": [
+                  13.378,
+                  14.449
+                ],
+                "rmse": 17.539,
+                "bias": -6.334
+              },
+              "static_imd_normal": {
+                "n": 1438,
+                "mae": 12.944,
+                "mae_ci95": [
+                  12.493,
+                  13.386
+                ],
+                "rmse": 15.682,
+                "bias": 3.346
+              }
+            }
+          },
+          "+60m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 1428,
+                "mae": 1.704,
+                "mae_ci95": [
+                  1.645,
+                  1.76
+                ],
+                "rmse": 2.061,
+                "bias": -1.107
+              },
+              "gfs_seamless": {
+                "n": 1429,
+                "mae": 1.68,
+                "mae_ci95": [
+                  1.62,
+                  1.739
+                ],
+                "rmse": 2.032,
+                "bias": -0.667
+              },
+              "icon_seamless": {
+                "n": 1429,
+                "mae": 1.275,
+                "mae_ci95": [
+                  1.23,
+                  1.323
+                ],
+                "rmse": 1.595,
+                "bias": -0.768
+              },
+              "ecmwf_ifs": {
+                "n": 1428,
+                "mae": 1.618,
+                "mae_ci95": [
+                  1.556,
+                  1.688
+                ],
+                "rmse": 2.056,
+                "bias": -0.326
+              },
+              "persistence": {
+                "n": 1435,
+                "mae": 2.598,
+                "mae_ci95": [
+                  2.491,
+                  2.706
+                ],
+                "rmse": 3.406,
+                "bias": 0.002
+              },
+              "climatology_causal": {
+                "n": 1399,
+                "mae": 2.832,
+                "mae_ci95": [
+                  2.723,
+                  2.962
+                ],
+                "rmse": 3.676,
+                "bias": 1.58
+              },
+              "static_imd_normal": {
+                "n": 1439,
+                "mae": 2.223,
+                "mae_ci95": [
+                  2.134,
+                  2.313
+                ],
+                "rmse": 2.788,
+                "bias": -0.533
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 1427,
+                "mae": 8.364,
+                "mae_ci95": [
+                  7.997,
+                  8.718
+                ],
+                "rmse": 10.999,
+                "bias": 0.391
+              },
+              "gfs_seamless": {
+                "n": 1428,
+                "mae": 11.102,
+                "mae_ci95": [
+                  10.49,
+                  11.652
+                ],
+                "rmse": 16.029,
+                "bias": -7.513
+              },
+              "icon_seamless": {
+                "n": 1428,
+                "mae": 7.462,
+                "mae_ci95": [
+                  7.138,
+                  7.816
+                ],
+                "rmse": 9.901,
+                "bias": 1.8
+              },
+              "ecmwf_ifs": {
+                "n": 1427,
+                "mae": 10.126,
+                "mae_ci95": [
+                  9.652,
+                  10.591
+                ],
+                "rmse": 13.745,
+                "bias": -3.342
+              },
+              "persistence": {
+                "n": 1433,
+                "mae": 10.599,
+                "mae_ci95": [
+                  10.099,
+                  11.03
+                ],
+                "rmse": 14.133,
+                "bias": 0.016
+              },
+              "climatology_causal": {
+                "n": 1398,
+                "mae": 13.896,
+                "mae_ci95": [
+                  13.378,
+                  14.449
+                ],
+                "rmse": 17.539,
+                "bias": -6.334
+              },
+              "static_imd_normal": {
+                "n": 1438,
+                "mae": 12.944,
+                "mae_ci95": [
+                  12.493,
+                  13.386
+                ],
+                "rmse": 15.682,
+                "bias": 3.346
+              }
+            }
+          },
+          "+120m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 1428,
+                "mae": 1.704,
+                "mae_ci95": [
+                  1.645,
+                  1.76
+                ],
+                "rmse": 2.061,
+                "bias": -1.107
+              },
+              "gfs_seamless": {
+                "n": 1428,
+                "mae": 1.704,
+                "mae_ci95": [
+                  1.643,
+                  1.761
+                ],
+                "rmse": 2.059,
+                "bias": -0.69
+              },
+              "icon_seamless": {
+                "n": 1429,
+                "mae": 1.275,
+                "mae_ci95": [
+                  1.23,
+                  1.323
+                ],
+                "rmse": 1.595,
+                "bias": -0.768
+              },
+              "ecmwf_ifs": {
+                "n": 1428,
+                "mae": 1.618,
+                "mae_ci95": [
+                  1.556,
+                  1.688
+                ],
+                "rmse": 2.056,
+                "bias": -0.326
+              },
+              "persistence": {
+                "n": 1435,
+                "mae": 2.598,
+                "mae_ci95": [
+                  2.491,
+                  2.706
+                ],
+                "rmse": 3.406,
+                "bias": 0.002
+              },
+              "climatology_causal": {
+                "n": 1399,
+                "mae": 2.832,
+                "mae_ci95": [
+                  2.723,
+                  2.962
+                ],
+                "rmse": 3.676,
+                "bias": 1.58
+              },
+              "static_imd_normal": {
+                "n": 1439,
+                "mae": 2.223,
+                "mae_ci95": [
+                  2.134,
+                  2.313
+                ],
+                "rmse": 2.788,
+                "bias": -0.533
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 1427,
+                "mae": 8.364,
+                "mae_ci95": [
+                  7.997,
+                  8.718
+                ],
+                "rmse": 10.999,
+                "bias": 0.391
+              },
+              "gfs_seamless": {
+                "n": 1427,
+                "mae": 11.151,
+                "mae_ci95": [
+                  10.534,
+                  11.725
+                ],
+                "rmse": 16.01,
+                "bias": -7.516
+              },
+              "icon_seamless": {
+                "n": 1428,
+                "mae": 7.462,
+                "mae_ci95": [
+                  7.138,
+                  7.816
+                ],
+                "rmse": 9.901,
+                "bias": 1.8
+              },
+              "ecmwf_ifs": {
+                "n": 1427,
+                "mae": 10.126,
+                "mae_ci95": [
+                  9.652,
+                  10.591
+                ],
+                "rmse": 13.745,
+                "bias": -3.342
+              },
+              "persistence": {
+                "n": 1433,
+                "mae": 10.599,
+                "mae_ci95": [
+                  10.099,
+                  11.03
+                ],
+                "rmse": 14.133,
+                "bias": 0.016
+              },
+              "climatology_causal": {
+                "n": 1398,
+                "mae": 13.896,
+                "mae_ci95": [
+                  13.378,
+                  14.449
+                ],
+                "rmse": 17.539,
+                "bias": -6.334
+              },
+              "static_imd_normal": {
+                "n": 1438,
+                "mae": 12.944,
+                "mae_ci95": [
+                  12.493,
+                  13.386
+                ],
+                "rmse": 15.682,
+                "bias": 3.346
+              }
+            }
+          },
+          "+180m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 1427,
+                "mae": 1.698,
+                "mae_ci95": [
+                  1.637,
+                  1.751
+                ],
+                "rmse": 2.064,
+                "bias": -1.112
+              },
+              "gfs_seamless": {
+                "n": 1428,
+                "mae": 1.704,
+                "mae_ci95": [
+                  1.643,
+                  1.761
+                ],
+                "rmse": 2.059,
+                "bias": -0.69
+              },
+              "icon_seamless": {
+                "n": 1428,
+                "mae": 1.283,
+                "mae_ci95": [
+                  1.238,
+                  1.33
+                ],
+                "rmse": 1.608,
+                "bias": -0.8
+              },
+              "ecmwf_ifs": {
+                "n": 1427,
+                "mae": 1.594,
+                "mae_ci95": [
+                  1.533,
+                  1.656
+                ],
+                "rmse": 2.038,
+                "bias": -0.336
+              },
+              "persistence": {
+                "n": 1437,
+                "mae": 2.599,
+                "mae_ci95": [
+                  2.492,
+                  2.699
+                ],
+                "rmse": 3.408,
+                "bias": -0.003
+              },
+              "climatology_causal": {
+                "n": 1399,
+                "mae": 2.832,
+                "mae_ci95": [
+                  2.723,
+                  2.962
+                ],
+                "rmse": 3.676,
+                "bias": 1.58
+              },
+              "static_imd_normal": {
+                "n": 1439,
+                "mae": 2.223,
+                "mae_ci95": [
+                  2.134,
+                  2.313
+                ],
+                "rmse": 2.788,
+                "bias": -0.533
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 1426,
+                "mae": 8.403,
+                "mae_ci95": [
+                  8.043,
+                  8.749
+                ],
+                "rmse": 11.039,
+                "bias": 0.384
+              },
+              "gfs_seamless": {
+                "n": 1427,
+                "mae": 11.151,
+                "mae_ci95": [
+                  10.534,
+                  11.725
+                ],
+                "rmse": 16.01,
+                "bias": -7.516
+              },
+              "icon_seamless": {
+                "n": 1427,
+                "mae": 7.366,
+                "mae_ci95": [
+                  7.053,
+                  7.699
+                ],
+                "rmse": 9.78,
+                "bias": 1.769
+              },
+              "ecmwf_ifs": {
+                "n": 1426,
+                "mae": 10.196,
+                "mae_ci95": [
+                  9.713,
+                  10.661
+                ],
+                "rmse": 13.782,
+                "bias": -3.368
+              },
+              "persistence": {
+                "n": 1435,
+                "mae": 10.604,
+                "mae_ci95": [
+                  10.14,
+                  11.027
+                ],
+                "rmse": 14.137,
+                "bias": 0.036
+              },
+              "climatology_causal": {
+                "n": 1398,
+                "mae": 13.896,
+                "mae_ci95": [
+                  13.378,
+                  14.449
+                ],
+                "rmse": 17.539,
+                "bias": -6.334
+              },
+              "static_imd_normal": {
+                "n": 1438,
+                "mae": 12.944,
+                "mae_ci95": [
+                  12.493,
+                  13.386
+                ],
+                "rmse": 15.682,
+                "bias": 3.346
+              }
+            }
+          }
+        },
+        "test_30": {
+          "+30m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 619,
+                "mae": 1.657,
+                "mae_ci95": [
+                  1.566,
+                  1.749
+                ],
+                "rmse": 2.015,
+                "bias": -0.738
+              },
+              "gfs_seamless": {
+                "n": 619,
+                "mae": 1.694,
+                "mae_ci95": [
+                  1.607,
+                  1.781
+                ],
+                "rmse": 2.02,
+                "bias": -0.57
+              },
+              "icon_seamless": {
+                "n": 619,
+                "mae": 1.155,
+                "mae_ci95": [
+                  1.092,
+                  1.228
+                ],
+                "rmse": 1.453,
+                "bias": -0.82
+              },
+              "ecmwf_ifs": {
+                "n": 619,
+                "mae": 1.806,
+                "mae_ci95": [
+                  1.704,
+                  1.922
+                ],
+                "rmse": 2.28,
+                "bias": -0.113
+              },
+              "persistence": {
+                "n": 610,
+                "mae": 2.681,
+                "mae_ci95": [
+                  2.488,
+                  2.868
+                ],
+                "rmse": 3.584,
+                "bias": 0.033
+              },
+              "climatology_causal": {
+                "n": 619,
+                "mae": 2.664,
+                "mae_ci95": [
+                  2.481,
+                  2.831
+                ],
+                "rmse": 3.492,
+                "bias": 2.203
+              },
+              "static_imd_normal": {
+                "n": 619,
+                "mae": 2.041,
+                "mae_ci95": [
+                  1.927,
+                  2.157
+                ],
+                "rmse": 2.492,
+                "bias": -0.331
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 619,
+                "mae": 9.902,
+                "mae_ci95": [
+                  9.355,
+                  10.573
+                ],
+                "rmse": 12.508,
+                "bias": -0.667
+              },
+              "gfs_seamless": {
+                "n": 619,
+                "mae": 12.777,
+                "mae_ci95": [
+                  11.745,
+                  13.834
+                ],
+                "rmse": 18.369,
+                "bias": -8.184
+              },
+              "icon_seamless": {
+                "n": 619,
+                "mae": 6.368,
+                "mae_ci95": [
+                  5.944,
+                  6.798
+                ],
+                "rmse": 8.367,
+                "bias": 2.564
+              },
+              "ecmwf_ifs": {
+                "n": 619,
+                "mae": 11.321,
+                "mae_ci95": [
+                  10.548,
+                  12.144
+                ],
+                "rmse": 15.161,
+                "bias": -3.191
+              },
+              "persistence": {
+                "n": 610,
+                "mae": 11.213,
+                "mae_ci95": [
+                  10.392,
+                  12.005
+                ],
+                "rmse": 15.058,
+                "bias": -0.07
+              },
+              "climatology_causal": {
+                "n": 619,
+                "mae": 10.407,
+                "mae_ci95": [
+                  9.818,
+                  10.964
+                ],
+                "rmse": 12.633,
+                "bias": -6.883
+              },
+              "static_imd_normal": {
+                "n": 619,
+                "mae": 11.804,
+                "mae_ci95": [
+                  11.172,
+                  12.407
+                ],
+                "rmse": 14.364,
+                "bias": -2.446
+              }
+            }
+          },
+          "+60m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 619,
+                "mae": 1.657,
+                "mae_ci95": [
+                  1.566,
+                  1.749
+                ],
+                "rmse": 2.015,
+                "bias": -0.738
+              },
+              "gfs_seamless": {
+                "n": 619,
+                "mae": 1.694,
+                "mae_ci95": [
+                  1.607,
+                  1.781
+                ],
+                "rmse": 2.02,
+                "bias": -0.57
+              },
+              "icon_seamless": {
+                "n": 619,
+                "mae": 1.155,
+                "mae_ci95": [
+                  1.092,
+                  1.228
+                ],
+                "rmse": 1.453,
+                "bias": -0.82
+              },
+              "ecmwf_ifs": {
+                "n": 619,
+                "mae": 1.806,
+                "mae_ci95": [
+                  1.704,
+                  1.922
+                ],
+                "rmse": 2.28,
+                "bias": -0.113
+              },
+              "persistence": {
+                "n": 610,
+                "mae": 2.681,
+                "mae_ci95": [
+                  2.488,
+                  2.868
+                ],
+                "rmse": 3.584,
+                "bias": 0.033
+              },
+              "climatology_causal": {
+                "n": 619,
+                "mae": 2.664,
+                "mae_ci95": [
+                  2.481,
+                  2.831
+                ],
+                "rmse": 3.492,
+                "bias": 2.203
+              },
+              "static_imd_normal": {
+                "n": 619,
+                "mae": 2.041,
+                "mae_ci95": [
+                  1.927,
+                  2.157
+                ],
+                "rmse": 2.492,
+                "bias": -0.331
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 619,
+                "mae": 9.902,
+                "mae_ci95": [
+                  9.355,
+                  10.573
+                ],
+                "rmse": 12.508,
+                "bias": -0.667
+              },
+              "gfs_seamless": {
+                "n": 619,
+                "mae": 12.777,
+                "mae_ci95": [
+                  11.745,
+                  13.834
+                ],
+                "rmse": 18.369,
+                "bias": -8.184
+              },
+              "icon_seamless": {
+                "n": 619,
+                "mae": 6.368,
+                "mae_ci95": [
+                  5.944,
+                  6.798
+                ],
+                "rmse": 8.367,
+                "bias": 2.564
+              },
+              "ecmwf_ifs": {
+                "n": 619,
+                "mae": 11.321,
+                "mae_ci95": [
+                  10.548,
+                  12.144
+                ],
+                "rmse": 15.161,
+                "bias": -3.191
+              },
+              "persistence": {
+                "n": 610,
+                "mae": 11.213,
+                "mae_ci95": [
+                  10.392,
+                  12.005
+                ],
+                "rmse": 15.058,
+                "bias": -0.07
+              },
+              "climatology_causal": {
+                "n": 619,
+                "mae": 10.407,
+                "mae_ci95": [
+                  9.818,
+                  10.964
+                ],
+                "rmse": 12.633,
+                "bias": -6.883
+              },
+              "static_imd_normal": {
+                "n": 619,
+                "mae": 11.804,
+                "mae_ci95": [
+                  11.172,
+                  12.407
+                ],
+                "rmse": 14.364,
+                "bias": -2.446
+              }
+            }
+          },
+          "+120m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 619,
+                "mae": 1.657,
+                "mae_ci95": [
+                  1.566,
+                  1.749
+                ],
+                "rmse": 2.015,
+                "bias": -0.738
+              },
+              "gfs_seamless": {
+                "n": 619,
+                "mae": 1.725,
+                "mae_ci95": [
+                  1.638,
+                  1.816
+                ],
+                "rmse": 2.046,
+                "bias": -0.548
+              },
+              "icon_seamless": {
+                "n": 619,
+                "mae": 1.155,
+                "mae_ci95": [
+                  1.092,
+                  1.228
+                ],
+                "rmse": 1.453,
+                "bias": -0.82
+              },
+              "ecmwf_ifs": {
+                "n": 619,
+                "mae": 1.806,
+                "mae_ci95": [
+                  1.704,
+                  1.922
+                ],
+                "rmse": 2.28,
+                "bias": -0.113
+              },
+              "persistence": {
+                "n": 610,
+                "mae": 2.681,
+                "mae_ci95": [
+                  2.488,
+                  2.868
+                ],
+                "rmse": 3.584,
+                "bias": 0.033
+              },
+              "climatology_causal": {
+                "n": 619,
+                "mae": 2.664,
+                "mae_ci95": [
+                  2.481,
+                  2.831
+                ],
+                "rmse": 3.492,
+                "bias": 2.203
+              },
+              "static_imd_normal": {
+                "n": 619,
+                "mae": 2.041,
+                "mae_ci95": [
+                  1.927,
+                  2.157
+                ],
+                "rmse": 2.492,
+                "bias": -0.331
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 619,
+                "mae": 9.902,
+                "mae_ci95": [
+                  9.355,
+                  10.573
+                ],
+                "rmse": 12.508,
+                "bias": -0.667
+              },
+              "gfs_seamless": {
+                "n": 619,
+                "mae": 12.931,
+                "mae_ci95": [
+                  11.873,
+                  13.947
+                ],
+                "rmse": 18.604,
+                "bias": -8.404
+              },
+              "icon_seamless": {
+                "n": 619,
+                "mae": 6.368,
+                "mae_ci95": [
+                  5.944,
+                  6.798
+                ],
+                "rmse": 8.367,
+                "bias": 2.564
+              },
+              "ecmwf_ifs": {
+                "n": 619,
+                "mae": 11.321,
+                "mae_ci95": [
+                  10.548,
+                  12.144
+                ],
+                "rmse": 15.161,
+                "bias": -3.191
+              },
+              "persistence": {
+                "n": 610,
+                "mae": 11.213,
+                "mae_ci95": [
+                  10.392,
+                  12.005
+                ],
+                "rmse": 15.058,
+                "bias": -0.07
+              },
+              "climatology_causal": {
+                "n": 619,
+                "mae": 10.407,
+                "mae_ci95": [
+                  9.818,
+                  10.964
+                ],
+                "rmse": 12.633,
+                "bias": -6.883
+              },
+              "static_imd_normal": {
+                "n": 619,
+                "mae": 11.804,
+                "mae_ci95": [
+                  11.172,
+                  12.407
+                ],
+                "rmse": 14.364,
+                "bias": -2.446
+              }
+            }
+          },
+          "+180m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 619,
+                "mae": 1.641,
+                "mae_ci95": [
+                  1.549,
+                  1.731
+                ],
+                "rmse": 1.965,
+                "bias": -0.714
+              },
+              "gfs_seamless": {
+                "n": 619,
+                "mae": 1.725,
+                "mae_ci95": [
+                  1.638,
+                  1.816
+                ],
+                "rmse": 2.046,
+                "bias": -0.548
+              },
+              "icon_seamless": {
+                "n": 619,
+                "mae": 1.187,
+                "mae_ci95": [
+                  1.127,
+                  1.259
+                ],
+                "rmse": 1.481,
+                "bias": -0.831
+              },
+              "ecmwf_ifs": {
+                "n": 619,
+                "mae": 1.781,
+                "mae_ci95": [
+                  1.68,
+                  1.895
+                ],
+                "rmse": 2.233,
+                "bias": -0.082
+              },
+              "persistence": {
+                "n": 618,
+                "mae": 2.77,
+                "mae_ci95": [
+                  2.569,
+                  2.985
+                ],
+                "rmse": 3.752,
+                "bias": 0.035
+              },
+              "climatology_causal": {
+                "n": 619,
+                "mae": 2.664,
+                "mae_ci95": [
+                  2.481,
+                  2.831
+                ],
+                "rmse": 3.492,
+                "bias": 2.203
+              },
+              "static_imd_normal": {
+                "n": 619,
+                "mae": 2.041,
+                "mae_ci95": [
+                  1.927,
+                  2.157
+                ],
+                "rmse": 2.492,
+                "bias": -0.331
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 619,
+                "mae": 9.786,
+                "mae_ci95": [
+                  9.23,
+                  10.407
+                ],
+                "rmse": 12.34,
+                "bias": -0.818
+              },
+              "gfs_seamless": {
+                "n": 619,
+                "mae": 12.931,
+                "mae_ci95": [
+                  11.873,
+                  13.947
+                ],
+                "rmse": 18.604,
+                "bias": -8.404
+              },
+              "icon_seamless": {
+                "n": 619,
+                "mae": 6.434,
+                "mae_ci95": [
+                  6.051,
+                  6.871
+                ],
+                "rmse": 8.408,
+                "bias": 2.496
+              },
+              "ecmwf_ifs": {
+                "n": 619,
+                "mae": 11.216,
+                "mae_ci95": [
+                  10.459,
+                  12.025
+                ],
+                "rmse": 15.012,
+                "bias": -3.33
+              },
+              "persistence": {
+                "n": 618,
+                "mae": 11.543,
+                "mae_ci95": [
+                  10.739,
+                  12.411
+                ],
+                "rmse": 15.663,
+                "bias": -0.109
+              },
+              "climatology_causal": {
+                "n": 619,
+                "mae": 10.407,
+                "mae_ci95": [
+                  9.818,
+                  10.964
+                ],
+                "rmse": 12.633,
+                "bias": -6.883
+              },
+              "static_imd_normal": {
+                "n": 619,
+                "mae": 11.804,
+                "mae_ci95": [
+                  11.172,
+                  12.407
+                ],
+                "rmse": 14.364,
+                "bias": -2.446
+              }
+            }
+          }
+        },
+        "all": {
+          "+30m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 2047,
+                "mae": 1.69,
+                "mae_ci95": [
+                  1.643,
+                  1.741
+                ],
+                "rmse": 2.047,
+                "bias": -0.996
+              },
+              "gfs_seamless": {
+                "n": 2048,
+                "mae": 1.684,
+                "mae_ci95": [
+                  1.63,
+                  1.728
+                ],
+                "rmse": 2.029,
+                "bias": -0.638
+              },
+              "icon_seamless": {
+                "n": 2048,
+                "mae": 1.239,
+                "mae_ci95": [
+                  1.199,
+                  1.281
+                ],
+                "rmse": 1.554,
+                "bias": -0.784
+              },
+              "ecmwf_ifs": {
+                "n": 2047,
+                "mae": 1.675,
+                "mae_ci95": [
+                  1.616,
+                  1.73
+                ],
+                "rmse": 2.126,
+                "bias": -0.262
+              },
+              "persistence": {
+                "n": 2045,
+                "mae": 2.623,
+                "mae_ci95": [
+                  2.523,
+                  2.72
+                ],
+                "rmse": 3.46,
+                "bias": 0.011
+              },
+              "climatology_causal": {
+                "n": 2018,
+                "mae": 2.78,
+                "mae_ci95": [
+                  2.678,
+                  2.889
+                ],
+                "rmse": 3.621,
+                "bias": 1.771
+              },
+              "static_imd_normal": {
+                "n": 2058,
+                "mae": 2.168,
+                "mae_ci95": [
+                  2.103,
+                  2.232
+                ],
+                "rmse": 2.703,
+                "bias": -0.472
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 2046,
+                "mae": 8.83,
+                "mae_ci95": [
+                  8.497,
+                  9.157
+                ],
+                "rmse": 11.476,
+                "bias": 0.071
+              },
+              "gfs_seamless": {
+                "n": 2047,
+                "mae": 11.608,
+                "mae_ci95": [
+                  11.09,
+                  12.132
+                ],
+                "rmse": 16.771,
+                "bias": -7.716
+              },
+              "icon_seamless": {
+                "n": 2047,
+                "mae": 7.132,
+                "mae_ci95": [
+                  6.859,
+                  7.397
+                ],
+                "rmse": 9.464,
+                "bias": 2.031
+              },
+              "ecmwf_ifs": {
+                "n": 2046,
+                "mae": 10.487,
+                "mae_ci95": [
+                  10.058,
+                  10.897
+                ],
+                "rmse": 14.188,
+                "bias": -3.296
+              },
+              "persistence": {
+                "n": 2043,
+                "mae": 10.782,
+                "mae_ci95": [
+                  10.379,
+                  11.151
+                ],
+                "rmse": 14.416,
+                "bias": -0.009
+              },
+              "climatology_causal": {
+                "n": 2017,
+                "mae": 12.825,
+                "mae_ci95": [
+                  12.368,
+                  13.25
+                ],
+                "rmse": 16.192,
+                "bias": -6.502
+              },
+              "static_imd_normal": {
+                "n": 2057,
+                "mae": 12.601,
+                "mae_ci95": [
+                  12.229,
+                  12.976
+                ],
+                "rmse": 15.298,
+                "bias": 1.603
+              }
+            }
+          },
+          "+60m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 2047,
+                "mae": 1.69,
+                "mae_ci95": [
+                  1.643,
+                  1.741
+                ],
+                "rmse": 2.047,
+                "bias": -0.996
+              },
+              "gfs_seamless": {
+                "n": 2048,
+                "mae": 1.684,
+                "mae_ci95": [
+                  1.63,
+                  1.728
+                ],
+                "rmse": 2.029,
+                "bias": -0.638
+              },
+              "icon_seamless": {
+                "n": 2048,
+                "mae": 1.239,
+                "mae_ci95": [
+                  1.199,
+                  1.281
+                ],
+                "rmse": 1.554,
+                "bias": -0.784
+              },
+              "ecmwf_ifs": {
+                "n": 2047,
+                "mae": 1.675,
+                "mae_ci95": [
+                  1.616,
+                  1.73
+                ],
+                "rmse": 2.126,
+                "bias": -0.262
+              },
+              "persistence": {
+                "n": 2045,
+                "mae": 2.623,
+                "mae_ci95": [
+                  2.523,
+                  2.72
+                ],
+                "rmse": 3.46,
+                "bias": 0.011
+              },
+              "climatology_causal": {
+                "n": 2018,
+                "mae": 2.78,
+                "mae_ci95": [
+                  2.678,
+                  2.889
+                ],
+                "rmse": 3.621,
+                "bias": 1.771
+              },
+              "static_imd_normal": {
+                "n": 2058,
+                "mae": 2.168,
+                "mae_ci95": [
+                  2.103,
+                  2.232
+                ],
+                "rmse": 2.703,
+                "bias": -0.472
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 2046,
+                "mae": 8.83,
+                "mae_ci95": [
+                  8.497,
+                  9.157
+                ],
+                "rmse": 11.476,
+                "bias": 0.071
+              },
+              "gfs_seamless": {
+                "n": 2047,
+                "mae": 11.608,
+                "mae_ci95": [
+                  11.09,
+                  12.132
+                ],
+                "rmse": 16.771,
+                "bias": -7.716
+              },
+              "icon_seamless": {
+                "n": 2047,
+                "mae": 7.132,
+                "mae_ci95": [
+                  6.859,
+                  7.397
+                ],
+                "rmse": 9.464,
+                "bias": 2.031
+              },
+              "ecmwf_ifs": {
+                "n": 2046,
+                "mae": 10.487,
+                "mae_ci95": [
+                  10.058,
+                  10.897
+                ],
+                "rmse": 14.188,
+                "bias": -3.296
+              },
+              "persistence": {
+                "n": 2043,
+                "mae": 10.782,
+                "mae_ci95": [
+                  10.379,
+                  11.151
+                ],
+                "rmse": 14.416,
+                "bias": -0.009
+              },
+              "climatology_causal": {
+                "n": 2017,
+                "mae": 12.825,
+                "mae_ci95": [
+                  12.368,
+                  13.25
+                ],
+                "rmse": 16.192,
+                "bias": -6.502
+              },
+              "static_imd_normal": {
+                "n": 2057,
+                "mae": 12.601,
+                "mae_ci95": [
+                  12.229,
+                  12.976
+                ],
+                "rmse": 15.298,
+                "bias": 1.603
+              }
+            }
+          },
+          "+120m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 2047,
+                "mae": 1.69,
+                "mae_ci95": [
+                  1.643,
+                  1.741
+                ],
+                "rmse": 2.047,
+                "bias": -0.996
+              },
+              "gfs_seamless": {
+                "n": 2047,
+                "mae": 1.71,
+                "mae_ci95": [
+                  1.659,
+                  1.762
+                ],
+                "rmse": 2.056,
+                "bias": -0.647
+              },
+              "icon_seamless": {
+                "n": 2048,
+                "mae": 1.239,
+                "mae_ci95": [
+                  1.199,
+                  1.281
+                ],
+                "rmse": 1.554,
+                "bias": -0.784
+              },
+              "ecmwf_ifs": {
+                "n": 2047,
+                "mae": 1.675,
+                "mae_ci95": [
+                  1.616,
+                  1.73
+                ],
+                "rmse": 2.126,
+                "bias": -0.262
+              },
+              "persistence": {
+                "n": 2045,
+                "mae": 2.623,
+                "mae_ci95": [
+                  2.523,
+                  2.72
+                ],
+                "rmse": 3.46,
+                "bias": 0.011
+              },
+              "climatology_causal": {
+                "n": 2018,
+                "mae": 2.78,
+                "mae_ci95": [
+                  2.678,
+                  2.889
+                ],
+                "rmse": 3.621,
+                "bias": 1.771
+              },
+              "static_imd_normal": {
+                "n": 2058,
+                "mae": 2.168,
+                "mae_ci95": [
+                  2.103,
+                  2.232
+                ],
+                "rmse": 2.703,
+                "bias": -0.472
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 2046,
+                "mae": 8.83,
+                "mae_ci95": [
+                  8.497,
+                  9.157
+                ],
+                "rmse": 11.476,
+                "bias": 0.071
+              },
+              "gfs_seamless": {
+                "n": 2046,
+                "mae": 11.69,
+                "mae_ci95": [
+                  11.167,
+                  12.181
+                ],
+                "rmse": 16.837,
+                "bias": -7.785
+              },
+              "icon_seamless": {
+                "n": 2047,
+                "mae": 7.132,
+                "mae_ci95": [
+                  6.859,
+                  7.397
+                ],
+                "rmse": 9.464,
+                "bias": 2.031
+              },
+              "ecmwf_ifs": {
+                "n": 2046,
+                "mae": 10.487,
+                "mae_ci95": [
+                  10.058,
+                  10.897
+                ],
+                "rmse": 14.188,
+                "bias": -3.296
+              },
+              "persistence": {
+                "n": 2043,
+                "mae": 10.782,
+                "mae_ci95": [
+                  10.379,
+                  11.151
+                ],
+                "rmse": 14.416,
+                "bias": -0.009
+              },
+              "climatology_causal": {
+                "n": 2017,
+                "mae": 12.825,
+                "mae_ci95": [
+                  12.368,
+                  13.25
+                ],
+                "rmse": 16.192,
+                "bias": -6.502
+              },
+              "static_imd_normal": {
+                "n": 2057,
+                "mae": 12.601,
+                "mae_ci95": [
+                  12.229,
+                  12.976
+                ],
+                "rmse": 15.298,
+                "bias": 1.603
+              }
+            }
+          },
+          "+180m": {
+            "air_c": {
+              "ecmwf_ifs025": {
+                "n": 2046,
+                "mae": 1.681,
+                "mae_ci95": [
+                  1.632,
+                  1.726
+                ],
+                "rmse": 2.035,
+                "bias": -0.992
+              },
+              "gfs_seamless": {
+                "n": 2047,
+                "mae": 1.71,
+                "mae_ci95": [
+                  1.659,
+                  1.762
+                ],
+                "rmse": 2.056,
+                "bias": -0.647
+              },
+              "icon_seamless": {
+                "n": 2047,
+                "mae": 1.254,
+                "mae_ci95": [
+                  1.214,
+                  1.293
+                ],
+                "rmse": 1.57,
+                "bias": -0.81
+              },
+              "ecmwf_ifs": {
+                "n": 2046,
+                "mae": 1.651,
+                "mae_ci95": [
+                  1.588,
+                  1.707
+                ],
+                "rmse": 2.099,
+                "bias": -0.259
+              },
+              "persistence": {
+                "n": 2055,
+                "mae": 2.65,
+                "mae_ci95": [
+                  2.557,
+                  2.754
+                ],
+                "rmse": 3.515,
+                "bias": 0.008
+              },
+              "climatology_causal": {
+                "n": 2018,
+                "mae": 2.78,
+                "mae_ci95": [
+                  2.678,
+                  2.889
+                ],
+                "rmse": 3.621,
+                "bias": 1.771
+              },
+              "static_imd_normal": {
+                "n": 2058,
+                "mae": 2.168,
+                "mae_ci95": [
+                  2.103,
+                  2.232
+                ],
+                "rmse": 2.703,
+                "bias": -0.472
+              }
+            },
+            "rh": {
+              "ecmwf_ifs025": {
+                "n": 2045,
+                "mae": 8.822,
+                "mae_ci95": [
+                  8.536,
+                  9.141
+                ],
+                "rmse": 11.449,
+                "bias": 0.02
+              },
+              "gfs_seamless": {
+                "n": 2046,
+                "mae": 11.69,
+                "mae_ci95": [
+                  11.167,
+                  12.181
+                ],
+                "rmse": 16.837,
+                "bias": -7.785
+              },
+              "icon_seamless": {
+                "n": 2046,
+                "mae": 7.084,
+                "mae_ci95": [
+                  6.86,
+                  7.342
+                ],
+                "rmse": 9.386,
+                "bias": 1.989
+              },
+              "ecmwf_ifs": {
+                "n": 2045,
+                "mae": 10.505,
+                "mae_ci95": [
+                  10.058,
+                  10.881
+                ],
+                "rmse": 14.165,
+                "bias": -3.357
+              },
+              "persistence": {
+                "n": 2053,
+                "mae": 10.887,
+                "mae_ci95": [
+                  10.484,
+                  11.292
+                ],
+                "rmse": 14.613,
+                "bias": -0.007
+              },
+              "climatology_causal": {
+                "n": 2017,
+                "mae": 12.825,
+                "mae_ci95": [
+                  12.368,
+                  13.25
+                ],
+                "rmse": 16.192,
+                "bias": -6.502
+              },
+              "static_imd_normal": {
+                "n": 2057,
+                "mae": 12.601,
+                "mae_ci95": [
+                  12.229,
+                  12.976
+                ],
+                "rmse": 15.298,
+                "bias": 1.603
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

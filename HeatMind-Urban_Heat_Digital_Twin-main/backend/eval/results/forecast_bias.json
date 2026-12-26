@@ -1,0 +1,131 @@
+{
+  "check": "station_bias_correction_v3_dedup_delayed",
+  "model": "icon_seamless",
+  "station_id": "43063",
+  "synop_receipt_delay_min": 45,
+  "v2_bug_audit": "1) v2 stacked 3 horizons (+60/+120/+180m) per observation -> n_test=1,843 (~3x 619) AND pushed each observation into `pending` 3 times, triple-updating ema_by_hour. 2) v2 used a global 70/30 split (test_30 = late Oct-Dec only) instead of forecast_skill.py's per-season chronological 70/30 split, shifting starting MAE from ~1.16 C to 1.280 C. 3) v2 assumed 0-min SYNOP receipt delay; v3 enforces SYNOP_RECEIPT_DELAY_MIN = 45 min.",
+  "note": "WMO 43063 is 7.32 km outside Narhe-Swargate; corrects regional NWP bias, not street-level differences.",
+  "variables": {
+    "air_c": {
+      "n_total": 2047,
+      "n_train_70": 1428,
+      "n_test_30": 619,
+      "best_alpha_train_70": 0.3,
+      "heldout_mae_before": 1.187,
+      "heldout_mae_after": 0.807,
+      "heldout_mae_delta": -0.38,
+      "heldout_rmse_before": 1.481,
+      "heldout_rmse_after": 1.139,
+      "heldout_bias_before": -0.831,
+      "heldout_bias_after": -0.033,
+      "improved": true,
+      "test_30_by_season": {
+        "apr_may": {
+          "n": 145,
+          "mae_before": 1.376,
+          "mae_after": 0.804,
+          "mae_delta": -0.572,
+          "rmse_before": 1.653,
+          "rmse_after": 1.211,
+          "bias_before": -1.151,
+          "bias_after": -0.15,
+          "improved": true
+        },
+        "jun_sep": {
+          "n": 282,
+          "mae_before": 1.104,
+          "mae_after": 0.711,
+          "mae_delta": -0.393,
+          "rmse_before": 1.393,
+          "rmse_after": 1.035,
+          "bias_before": -0.9,
+          "bias_after": -0.025,
+          "improved": true
+        },
+        "oct_dec": {
+          "n": 192,
+          "mae_before": 1.167,
+          "mae_after": 0.951,
+          "mae_delta": -0.215,
+          "rmse_before": 1.468,
+          "rmse_after": 1.227,
+          "bias_before": -0.487,
+          "bias_after": 0.044,
+          "improved": true
+        },
+        "overall": {
+          "n": 619,
+          "mae_before": 1.187,
+          "mae_after": 0.807,
+          "mae_delta": -0.38,
+          "rmse_before": 1.481,
+          "rmse_after": 1.139,
+          "bias_before": -0.831,
+          "bias_after": -0.033,
+          "improved": true
+        }
+      }
+    },
+    "rh": {
+      "n_total": 2046,
+      "n_train_70": 1427,
+      "n_test_30": 619,
+      "best_alpha_train_70": 0.3,
+      "heldout_mae_before": 6.434,
+      "heldout_mae_after": 5.515,
+      "heldout_mae_delta": -0.919,
+      "heldout_rmse_before": 8.408,
+      "heldout_rmse_after": 7.613,
+      "heldout_bias_before": 2.496,
+      "heldout_bias_after": 0.397,
+      "improved": true,
+      "test_30_by_season": {
+        "apr_may": {
+          "n": 145,
+          "mae_before": 7.559,
+          "mae_after": 5.492,
+          "mae_delta": -2.066,
+          "rmse_before": 9.167,
+          "rmse_after": 7.582,
+          "bias_before": 6.03,
+          "bias_after": 1.429,
+          "improved": true
+        },
+        "jun_sep": {
+          "n": 282,
+          "mae_before": 5.606,
+          "mae_after": 4.802,
+          "mae_delta": -0.804,
+          "rmse_before": 7.445,
+          "rmse_after": 7.007,
+          "bias_before": 2.991,
+          "bias_after": 0.182,
+          "improved": true
+        },
+        "oct_dec": {
+          "n": 192,
+          "mae_before": 6.803,
+          "mae_after": 6.581,
+          "mae_delta": -0.221,
+          "rmse_before": 9.114,
+          "rmse_after": 8.446,
+          "bias_before": -0.901,
+          "bias_after": -0.065,
+          "improved": true
+        },
+        "overall": {
+          "n": 619,
+          "mae_before": 6.434,
+          "mae_after": 5.515,
+          "mae_delta": -0.919,
+          "rmse_before": 8.408,
+          "rmse_after": 7.613,
+          "bias_before": 2.496,
+          "bias_after": 0.397,
+          "improved": true
+        }
+      }
+    }
+  },
+  "enable_forecast_bias_correction_default": true
+}

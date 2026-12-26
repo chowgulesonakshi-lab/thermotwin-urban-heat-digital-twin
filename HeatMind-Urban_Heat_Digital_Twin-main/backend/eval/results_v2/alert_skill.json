@@ -1,0 +1,1160 @@
+{
+  "check": "heat_alert_exceedance_skill_v2",
+  "kind": "city_level_reference_not_street_truth",
+  "model": "icon_seamless",
+  "reference": "NOAA heat_index_c of raw IMD Poona (WMO 43063) T and Td-derived RH",
+  "thresholds": {
+    "HIGH_HEAT_C_32C": {
+      "threshold_c": 32.0,
+      "threshold_kind": "operational",
+      "seasons": {
+        "apr_may": {
+          "+30m": {
+            "nwp": {
+              "n": 471,
+              "events_observed": 190,
+              "base_rate": 0.4034,
+              "tp": 163,
+              "fp": 9,
+              "fn": 27,
+              "tn": 272,
+              "hit_rate_recall": 0.858,
+              "false_alarm_rate": 0.032,
+              "precision": 0.948,
+              "f1": 0.901
+            },
+            "persistence": {
+              "n": 471,
+              "events_observed": 190,
+              "base_rate": 0.4034,
+              "tp": 132,
+              "fp": 58,
+              "fn": 58,
+              "tn": 223,
+              "hit_rate_recall": 0.695,
+              "false_alarm_rate": 0.206,
+              "precision": 0.695,
+              "f1": 0.695
+            }
+          },
+          "+60m": {
+            "nwp": {
+              "n": 471,
+              "events_observed": 190,
+              "base_rate": 0.4034,
+              "tp": 163,
+              "fp": 9,
+              "fn": 27,
+              "tn": 272,
+              "hit_rate_recall": 0.858,
+              "false_alarm_rate": 0.032,
+              "precision": 0.948,
+              "f1": 0.901
+            },
+            "persistence": {
+              "n": 471,
+              "events_observed": 190,
+              "base_rate": 0.4034,
+              "tp": 132,
+              "fp": 58,
+              "fn": 58,
+              "tn": 223,
+              "hit_rate_recall": 0.695,
+              "false_alarm_rate": 0.206,
+              "precision": 0.695,
+              "f1": 0.695
+            }
+          },
+          "+120m": {
+            "nwp": {
+              "n": 471,
+              "events_observed": 190,
+              "base_rate": 0.4034,
+              "tp": 163,
+              "fp": 9,
+              "fn": 27,
+              "tn": 272,
+              "hit_rate_recall": 0.858,
+              "false_alarm_rate": 0.032,
+              "precision": 0.948,
+              "f1": 0.901
+            },
+            "persistence": {
+              "n": 471,
+              "events_observed": 190,
+              "base_rate": 0.4034,
+              "tp": 132,
+              "fp": 58,
+              "fn": 58,
+              "tn": 223,
+              "hit_rate_recall": 0.695,
+              "false_alarm_rate": 0.206,
+              "precision": 0.695,
+              "f1": 0.695
+            }
+          },
+          "+180m": {
+            "nwp": {
+              "n": 470,
+              "events_observed": 189,
+              "base_rate": 0.4021,
+              "tp": 161,
+              "fp": 9,
+              "fn": 28,
+              "tn": 272,
+              "hit_rate_recall": 0.852,
+              "false_alarm_rate": 0.032,
+              "precision": 0.947,
+              "f1": 0.897
+            },
+            "persistence": {
+              "n": 470,
+              "events_observed": 189,
+              "base_rate": 0.4021,
+              "tp": 132,
+              "fp": 58,
+              "fn": 57,
+              "tn": 223,
+              "hit_rate_recall": 0.698,
+              "false_alarm_rate": 0.206,
+              "precision": 0.695,
+              "f1": 0.697
+            }
+          }
+        },
+        "jun_sep": {
+          "+30m": {
+            "nwp": {
+              "n": 934,
+              "events_observed": 106,
+              "base_rate": 0.1135,
+              "tp": 56,
+              "fp": 4,
+              "fn": 50,
+              "tn": 824,
+              "hit_rate_recall": 0.528,
+              "false_alarm_rate": 0.005,
+              "precision": 0.933,
+              "f1": 0.675
+            },
+            "persistence": {
+              "n": 934,
+              "events_observed": 106,
+              "base_rate": 0.1135,
+              "tp": 56,
+              "fp": 51,
+              "fn": 50,
+              "tn": 777,
+              "hit_rate_recall": 0.528,
+              "false_alarm_rate": 0.062,
+              "precision": 0.523,
+              "f1": 0.526
+            }
+          },
+          "+60m": {
+            "nwp": {
+              "n": 934,
+              "events_observed": 106,
+              "base_rate": 0.1135,
+              "tp": 56,
+              "fp": 4,
+              "fn": 50,
+              "tn": 824,
+              "hit_rate_recall": 0.528,
+              "false_alarm_rate": 0.005,
+              "precision": 0.933,
+              "f1": 0.675
+            },
+            "persistence": {
+              "n": 934,
+              "events_observed": 106,
+              "base_rate": 0.1135,
+              "tp": 56,
+              "fp": 51,
+              "fn": 50,
+              "tn": 777,
+              "hit_rate_recall": 0.528,
+              "false_alarm_rate": 0.062,
+              "precision": 0.523,
+              "f1": 0.526
+            }
+          },
+          "+120m": {
+            "nwp": {
+              "n": 934,
+              "events_observed": 106,
+              "base_rate": 0.1135,
+              "tp": 56,
+              "fp": 4,
+              "fn": 50,
+              "tn": 824,
+              "hit_rate_recall": 0.528,
+              "false_alarm_rate": 0.005,
+              "precision": 0.933,
+              "f1": 0.675
+            },
+            "persistence": {
+              "n": 934,
+              "events_observed": 106,
+              "base_rate": 0.1135,
+              "tp": 56,
+              "fp": 51,
+              "fn": 50,
+              "tn": 777,
+              "hit_rate_recall": 0.528,
+              "false_alarm_rate": 0.062,
+              "precision": 0.523,
+              "f1": 0.526
+            }
+          },
+          "+180m": {
+            "nwp": {
+              "n": 936,
+              "events_observed": 107,
+              "base_rate": 0.1143,
+              "tp": 57,
+              "fp": 4,
+              "fn": 50,
+              "tn": 825,
+              "hit_rate_recall": 0.533,
+              "false_alarm_rate": 0.005,
+              "precision": 0.934,
+              "f1": 0.679
+            },
+            "persistence": {
+              "n": 936,
+              "events_observed": 107,
+              "base_rate": 0.1143,
+              "tp": 56,
+              "fp": 51,
+              "fn": 51,
+              "tn": 778,
+              "hit_rate_recall": 0.523,
+              "false_alarm_rate": 0.062,
+              "precision": 0.523,
+              "f1": 0.523
+            }
+          }
+        },
+        "oct_dec": {
+          "+30m": {
+            "nwp": {
+              "n": 629,
+              "events_observed": 70,
+              "base_rate": 0.1113,
+              "tp": 26,
+              "fp": 0,
+              "fn": 44,
+              "tn": 559,
+              "hit_rate_recall": 0.371,
+              "false_alarm_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.542
+            },
+            "persistence": {
+              "n": 629,
+              "events_observed": 70,
+              "base_rate": 0.1113,
+              "tp": 34,
+              "fp": 36,
+              "fn": 36,
+              "tn": 523,
+              "hit_rate_recall": 0.486,
+              "false_alarm_rate": 0.064,
+              "precision": 0.486,
+              "f1": 0.486
+            }
+          },
+          "+60m": {
+            "nwp": {
+              "n": 629,
+              "events_observed": 70,
+              "base_rate": 0.1113,
+              "tp": 26,
+              "fp": 0,
+              "fn": 44,
+              "tn": 559,
+              "hit_rate_recall": 0.371,
+              "false_alarm_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.542
+            },
+            "persistence": {
+              "n": 629,
+              "events_observed": 70,
+              "base_rate": 0.1113,
+              "tp": 34,
+              "fp": 36,
+              "fn": 36,
+              "tn": 523,
+              "hit_rate_recall": 0.486,
+              "false_alarm_rate": 0.064,
+              "precision": 0.486,
+              "f1": 0.486
+            }
+          },
+          "+120m": {
+            "nwp": {
+              "n": 629,
+              "events_observed": 70,
+              "base_rate": 0.1113,
+              "tp": 26,
+              "fp": 0,
+              "fn": 44,
+              "tn": 559,
+              "hit_rate_recall": 0.371,
+              "false_alarm_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.542
+            },
+            "persistence": {
+              "n": 629,
+              "events_observed": 70,
+              "base_rate": 0.1113,
+              "tp": 34,
+              "fp": 36,
+              "fn": 36,
+              "tn": 523,
+              "hit_rate_recall": 0.486,
+              "false_alarm_rate": 0.064,
+              "precision": 0.486,
+              "f1": 0.486
+            }
+          },
+          "+180m": {
+            "nwp": {
+              "n": 637,
+              "events_observed": 70,
+              "base_rate": 0.1099,
+              "tp": 25,
+              "fp": 0,
+              "fn": 45,
+              "tn": 567,
+              "hit_rate_recall": 0.357,
+              "false_alarm_rate": 0.0,
+              "precision": 1.0,
+              "f1": 0.526
+            },
+            "persistence": {
+              "n": 637,
+              "events_observed": 70,
+              "base_rate": 0.1099,
+              "tp": 34,
+              "fp": 36,
+              "fn": 36,
+              "tn": 531,
+              "hit_rate_recall": 0.486,
+              "false_alarm_rate": 0.063,
+              "precision": 0.486,
+              "f1": 0.486
+            }
+          }
+        },
+        "overall": {
+          "+30m": {
+            "nwp": {
+              "n": 2034,
+              "events_observed": 366,
+              "base_rate": 0.1799,
+              "tp": 245,
+              "fp": 13,
+              "fn": 121,
+              "tn": 1655,
+              "hit_rate_recall": 0.669,
+              "false_alarm_rate": 0.008,
+              "precision": 0.95,
+              "f1": 0.785
+            },
+            "persistence": {
+              "n": 2034,
+              "events_observed": 366,
+              "base_rate": 0.1799,
+              "tp": 222,
+              "fp": 145,
+              "fn": 144,
+              "tn": 1523,
+              "hit_rate_recall": 0.607,
+              "false_alarm_rate": 0.087,
+              "precision": 0.605,
+              "f1": 0.606
+            }
+          },
+          "+60m": {
+            "nwp": {
+              "n": 2034,
+              "events_observed": 366,
+              "base_rate": 0.1799,
+              "tp": 245,
+              "fp": 13,
+              "fn": 121,
+              "tn": 1655,
+              "hit_rate_recall": 0.669,
+              "false_alarm_rate": 0.008,
+              "precision": 0.95,
+              "f1": 0.785
+            },
+            "persistence": {
+              "n": 2034,
+              "events_observed": 366,
+              "base_rate": 0.1799,
+              "tp": 222,
+              "fp": 145,
+              "fn": 144,
+              "tn": 1523,
+              "hit_rate_recall": 0.607,
+              "false_alarm_rate": 0.087,
+              "precision": 0.605,
+              "f1": 0.606
+            }
+          },
+          "+120m": {
+            "nwp": {
+              "n": 2034,
+              "events_observed": 366,
+              "base_rate": 0.1799,
+              "tp": 245,
+              "fp": 13,
+              "fn": 121,
+              "tn": 1655,
+              "hit_rate_recall": 0.669,
+              "false_alarm_rate": 0.008,
+              "precision": 0.95,
+              "f1": 0.785
+            },
+            "persistence": {
+              "n": 2034,
+              "events_observed": 366,
+              "base_rate": 0.1799,
+              "tp": 222,
+              "fp": 145,
+              "fn": 144,
+              "tn": 1523,
+              "hit_rate_recall": 0.607,
+              "false_alarm_rate": 0.087,
+              "precision": 0.605,
+              "f1": 0.606
+            }
+          },
+          "+180m": {
+            "nwp": {
+              "n": 2043,
+              "events_observed": 366,
+              "base_rate": 0.1791,
+              "tp": 243,
+              "fp": 13,
+              "fn": 123,
+              "tn": 1664,
+              "hit_rate_recall": 0.664,
+              "false_alarm_rate": 0.008,
+              "precision": 0.949,
+              "f1": 0.781
+            },
+            "persistence": {
+              "n": 2043,
+              "events_observed": 366,
+              "base_rate": 0.1791,
+              "tp": 222,
+              "fp": 145,
+              "fn": 144,
+              "tn": 1532,
+              "hit_rate_recall": 0.607,
+              "false_alarm_rate": 0.086,
+              "precision": 0.605,
+              "f1": 0.606
+            }
+          }
+        }
+      },
+      "horizons": {
+        "+30m": {
+          "nwp": {
+            "n": 2034,
+            "events_observed": 366,
+            "base_rate": 0.1799,
+            "tp": 245,
+            "fp": 13,
+            "fn": 121,
+            "tn": 1655,
+            "hit_rate_recall": 0.669,
+            "false_alarm_rate": 0.008,
+            "precision": 0.95,
+            "f1": 0.785
+          },
+          "persistence": {
+            "n": 2034,
+            "events_observed": 366,
+            "base_rate": 0.1799,
+            "tp": 222,
+            "fp": 145,
+            "fn": 144,
+            "tn": 1523,
+            "hit_rate_recall": 0.607,
+            "false_alarm_rate": 0.087,
+            "precision": 0.605,
+            "f1": 0.606
+          }
+        },
+        "+60m": {
+          "nwp": {
+            "n": 2034,
+            "events_observed": 366,
+            "base_rate": 0.1799,
+            "tp": 245,
+            "fp": 13,
+            "fn": 121,
+            "tn": 1655,
+            "hit_rate_recall": 0.669,
+            "false_alarm_rate": 0.008,
+            "precision": 0.95,
+            "f1": 0.785
+          },
+          "persistence": {
+            "n": 2034,
+            "events_observed": 366,
+            "base_rate": 0.1799,
+            "tp": 222,
+            "fp": 145,
+            "fn": 144,
+            "tn": 1523,
+            "hit_rate_recall": 0.607,
+            "false_alarm_rate": 0.087,
+            "precision": 0.605,
+            "f1": 0.606
+          }
+        },
+        "+120m": {
+          "nwp": {
+            "n": 2034,
+            "events_observed": 366,
+            "base_rate": 0.1799,
+            "tp": 245,
+            "fp": 13,
+            "fn": 121,
+            "tn": 1655,
+            "hit_rate_recall": 0.669,
+            "false_alarm_rate": 0.008,
+            "precision": 0.95,
+            "f1": 0.785
+          },
+          "persistence": {
+            "n": 2034,
+            "events_observed": 366,
+            "base_rate": 0.1799,
+            "tp": 222,
+            "fp": 145,
+            "fn": 144,
+            "tn": 1523,
+            "hit_rate_recall": 0.607,
+            "false_alarm_rate": 0.087,
+            "precision": 0.605,
+            "f1": 0.606
+          }
+        },
+        "+180m": {
+          "nwp": {
+            "n": 2043,
+            "events_observed": 366,
+            "base_rate": 0.1791,
+            "tp": 243,
+            "fp": 13,
+            "fn": 123,
+            "tn": 1664,
+            "hit_rate_recall": 0.664,
+            "false_alarm_rate": 0.008,
+            "precision": 0.949,
+            "f1": 0.781
+          },
+          "persistence": {
+            "n": 2043,
+            "events_observed": 366,
+            "base_rate": 0.1791,
+            "tp": 222,
+            "fp": 145,
+            "fn": 144,
+            "tn": 1532,
+            "hit_rate_recall": 0.607,
+            "false_alarm_rate": 0.086,
+            "precision": 0.605,
+            "f1": 0.606
+          }
+        }
+      }
+    },
+    "senior_caution_29.5C": {
+      "threshold_c": 29.5,
+      "threshold_kind": "operational_persona_senior",
+      "seasons": {
+        "apr_may": {
+          "+30m": {
+            "nwp": {
+              "n": 471,
+              "events_observed": 269,
+              "base_rate": 0.5711,
+              "tp": 232,
+              "fp": 11,
+              "fn": 37,
+              "tn": 191,
+              "hit_rate_recall": 0.862,
+              "false_alarm_rate": 0.054,
+              "precision": 0.955,
+              "f1": 0.906
+            },
+            "persistence": {
+              "n": 471,
+              "events_observed": 269,
+              "base_rate": 0.5711,
+              "tp": 210,
+              "fp": 59,
+              "fn": 59,
+              "tn": 143,
+              "hit_rate_recall": 0.781,
+              "false_alarm_rate": 0.292,
+              "precision": 0.781,
+              "f1": 0.781
+            }
+          },
+          "+60m": {
+            "nwp": {
+              "n": 471,
+              "events_observed": 269,
+              "base_rate": 0.5711,
+              "tp": 232,
+              "fp": 11,
+              "fn": 37,
+              "tn": 191,
+              "hit_rate_recall": 0.862,
+              "false_alarm_rate": 0.054,
+              "precision": 0.955,
+              "f1": 0.906
+            },
+            "persistence": {
+              "n": 471,
+              "events_observed": 269,
+              "base_rate": 0.5711,
+              "tp": 210,
+              "fp": 59,
+              "fn": 59,
+              "tn": 143,
+              "hit_rate_recall": 0.781,
+              "false_alarm_rate": 0.292,
+              "precision": 0.781,
+              "f1": 0.781
+            }
+          },
+          "+120m": {
+            "nwp": {
+              "n": 471,
+              "events_observed": 269,
+              "base_rate": 0.5711,
+              "tp": 232,
+              "fp": 11,
+              "fn": 37,
+              "tn": 191,
+              "hit_rate_recall": 0.862,
+              "false_alarm_rate": 0.054,
+              "precision": 0.955,
+              "f1": 0.906
+            },
+            "persistence": {
+              "n": 471,
+              "events_observed": 269,
+              "base_rate": 0.5711,
+              "tp": 210,
+              "fp": 59,
+              "fn": 59,
+              "tn": 143,
+              "hit_rate_recall": 0.781,
+              "false_alarm_rate": 0.292,
+              "precision": 0.781,
+              "f1": 0.781
+            }
+          },
+          "+180m": {
+            "nwp": {
+              "n": 470,
+              "events_observed": 268,
+              "base_rate": 0.5702,
+              "tp": 228,
+              "fp": 11,
+              "fn": 40,
+              "tn": 191,
+              "hit_rate_recall": 0.851,
+              "false_alarm_rate": 0.054,
+              "precision": 0.954,
+              "f1": 0.899
+            },
+            "persistence": {
+              "n": 470,
+              "events_observed": 268,
+              "base_rate": 0.5702,
+              "tp": 210,
+              "fp": 59,
+              "fn": 58,
+              "tn": 143,
+              "hit_rate_recall": 0.784,
+              "false_alarm_rate": 0.292,
+              "precision": 0.781,
+              "f1": 0.782
+            }
+          }
+        },
+        "jun_sep": {
+          "+30m": {
+            "nwp": {
+              "n": 934,
+              "events_observed": 224,
+              "base_rate": 0.2398,
+              "tp": 114,
+              "fp": 3,
+              "fn": 110,
+              "tn": 707,
+              "hit_rate_recall": 0.509,
+              "false_alarm_rate": 0.004,
+              "precision": 0.974,
+              "f1": 0.669
+            },
+            "persistence": {
+              "n": 934,
+              "events_observed": 224,
+              "base_rate": 0.2398,
+              "tp": 142,
+              "fp": 83,
+              "fn": 82,
+              "tn": 627,
+              "hit_rate_recall": 0.634,
+              "false_alarm_rate": 0.117,
+              "precision": 0.631,
+              "f1": 0.633
+            }
+          },
+          "+60m": {
+            "nwp": {
+              "n": 934,
+              "events_observed": 224,
+              "base_rate": 0.2398,
+              "tp": 114,
+              "fp": 3,
+              "fn": 110,
+              "tn": 707,
+              "hit_rate_recall": 0.509,
+              "false_alarm_rate": 0.004,
+              "precision": 0.974,
+              "f1": 0.669
+            },
+            "persistence": {
+              "n": 934,
+              "events_observed": 224,
+              "base_rate": 0.2398,
+              "tp": 142,
+              "fp": 83,
+              "fn": 82,
+              "tn": 627,
+              "hit_rate_recall": 0.634,
+              "false_alarm_rate": 0.117,
+              "precision": 0.631,
+              "f1": 0.633
+            }
+          },
+          "+120m": {
+            "nwp": {
+              "n": 934,
+              "events_observed": 224,
+              "base_rate": 0.2398,
+              "tp": 114,
+              "fp": 3,
+              "fn": 110,
+              "tn": 707,
+              "hit_rate_recall": 0.509,
+              "false_alarm_rate": 0.004,
+              "precision": 0.974,
+              "f1": 0.669
+            },
+            "persistence": {
+              "n": 934,
+              "events_observed": 224,
+              "base_rate": 0.2398,
+              "tp": 142,
+              "fp": 83,
+              "fn": 82,
+              "tn": 627,
+              "hit_rate_recall": 0.634,
+              "false_alarm_rate": 0.117,
+              "precision": 0.631,
+              "f1": 0.633
+            }
+          },
+          "+180m": {
+            "nwp": {
+              "n": 936,
+              "events_observed": 225,
+              "base_rate": 0.2404,
+              "tp": 114,
+              "fp": 3,
+              "fn": 111,
+              "tn": 708,
+              "hit_rate_recall": 0.507,
+              "false_alarm_rate": 0.004,
+              "precision": 0.974,
+              "f1": 0.667
+            },
+            "persistence": {
+              "n": 936,
+              "events_observed": 225,
+              "base_rate": 0.2404,
+              "tp": 142,
+              "fp": 83,
+              "fn": 83,
+              "tn": 628,
+              "hit_rate_recall": 0.631,
+              "false_alarm_rate": 0.117,
+              "precision": 0.631,
+              "f1": 0.631
+            }
+          }
+        },
+        "oct_dec": {
+          "+30m": {
+            "nwp": {
+              "n": 629,
+              "events_observed": 157,
+              "base_rate": 0.2496,
+              "tp": 102,
+              "fp": 2,
+              "fn": 55,
+              "tn": 470,
+              "hit_rate_recall": 0.65,
+              "false_alarm_rate": 0.004,
+              "precision": 0.981,
+              "f1": 0.782
+            },
+            "persistence": {
+              "n": 629,
+              "events_observed": 157,
+              "base_rate": 0.2496,
+              "tp": 96,
+              "fp": 63,
+              "fn": 61,
+              "tn": 409,
+              "hit_rate_recall": 0.611,
+              "false_alarm_rate": 0.133,
+              "precision": 0.604,
+              "f1": 0.608
+            }
+          },
+          "+60m": {
+            "nwp": {
+              "n": 629,
+              "events_observed": 157,
+              "base_rate": 0.2496,
+              "tp": 102,
+              "fp": 2,
+              "fn": 55,
+              "tn": 470,
+              "hit_rate_recall": 0.65,
+              "false_alarm_rate": 0.004,
+              "precision": 0.981,
+              "f1": 0.782
+            },
+            "persistence": {
+              "n": 629,
+              "events_observed": 157,
+              "base_rate": 0.2496,
+              "tp": 96,
+              "fp": 63,
+              "fn": 61,
+              "tn": 409,
+              "hit_rate_recall": 0.611,
+              "false_alarm_rate": 0.133,
+              "precision": 0.604,
+              "f1": 0.608
+            }
+          },
+          "+120m": {
+            "nwp": {
+              "n": 629,
+              "events_observed": 157,
+              "base_rate": 0.2496,
+              "tp": 102,
+              "fp": 2,
+              "fn": 55,
+              "tn": 470,
+              "hit_rate_recall": 0.65,
+              "false_alarm_rate": 0.004,
+              "precision": 0.981,
+              "f1": 0.782
+            },
+            "persistence": {
+              "n": 629,
+              "events_observed": 157,
+              "base_rate": 0.2496,
+              "tp": 96,
+              "fp": 63,
+              "fn": 61,
+              "tn": 409,
+              "hit_rate_recall": 0.611,
+              "false_alarm_rate": 0.133,
+              "precision": 0.604,
+              "f1": 0.608
+            }
+          },
+          "+180m": {
+            "nwp": {
+              "n": 637,
+              "events_observed": 159,
+              "base_rate": 0.2496,
+              "tp": 102,
+              "fp": 1,
+              "fn": 57,
+              "tn": 477,
+              "hit_rate_recall": 0.642,
+              "false_alarm_rate": 0.002,
+              "precision": 0.99,
+              "f1": 0.779
+            },
+            "persistence": {
+              "n": 637,
+              "events_observed": 159,
+              "base_rate": 0.2496,
+              "tp": 96,
+              "fp": 64,
+              "fn": 63,
+              "tn": 414,
+              "hit_rate_recall": 0.604,
+              "false_alarm_rate": 0.134,
+              "precision": 0.6,
+              "f1": 0.602
+            }
+          }
+        },
+        "overall": {
+          "+30m": {
+            "nwp": {
+              "n": 2034,
+              "events_observed": 650,
+              "base_rate": 0.3196,
+              "tp": 448,
+              "fp": 16,
+              "fn": 202,
+              "tn": 1368,
+              "hit_rate_recall": 0.689,
+              "false_alarm_rate": 0.012,
+              "precision": 0.966,
+              "f1": 0.804
+            },
+            "persistence": {
+              "n": 2034,
+              "events_observed": 650,
+              "base_rate": 0.3196,
+              "tp": 448,
+              "fp": 205,
+              "fn": 202,
+              "tn": 1179,
+              "hit_rate_recall": 0.689,
+              "false_alarm_rate": 0.148,
+              "precision": 0.686,
+              "f1": 0.688
+            }
+          },
+          "+60m": {
+            "nwp": {
+              "n": 2034,
+              "events_observed": 650,
+              "base_rate": 0.3196,
+              "tp": 448,
+              "fp": 16,
+              "fn": 202,
+              "tn": 1368,
+              "hit_rate_recall": 0.689,
+              "false_alarm_rate": 0.012,
+              "precision": 0.966,
+              "f1": 0.804
+            },
+            "persistence": {
+              "n": 2034,
+              "events_observed": 650,
+              "base_rate": 0.3196,
+              "tp": 448,
+              "fp": 205,
+              "fn": 202,
+              "tn": 1179,
+              "hit_rate_recall": 0.689,
+              "false_alarm_rate": 0.148,
+              "precision": 0.686,
+              "f1": 0.688
+            }
+          },
+          "+120m": {
+            "nwp": {
+              "n": 2034,
+              "events_observed": 650,
+              "base_rate": 0.3196,
+              "tp": 448,
+              "fp": 16,
+              "fn": 202,
+              "tn": 1368,
+              "hit_rate_recall": 0.689,
+              "false_alarm_rate": 0.012,
+              "precision": 0.966,
+              "f1": 0.804
+            },
+            "persistence": {
+              "n": 2034,
+              "events_observed": 650,
+              "base_rate": 0.3196,
+              "tp": 448,
+              "fp": 205,
+              "fn": 202,
+              "tn": 1179,
+              "hit_rate_recall": 0.689,
+              "false_alarm_rate": 0.148,
+              "precision": 0.686,
+              "f1": 0.688
+            }
+          },
+          "+180m": {
+            "nwp": {
+              "n": 2043,
+              "events_observed": 652,
+              "base_rate": 0.3191,
+              "tp": 444,
+              "fp": 15,
+              "fn": 208,
+              "tn": 1376,
+              "hit_rate_recall": 0.681,
+              "false_alarm_rate": 0.011,
+              "precision": 0.967,
+              "f1": 0.799
+            },
+            "persistence": {
+              "n": 2043,
+              "events_observed": 652,
+              "base_rate": 0.3191,
+              "tp": 448,
+              "fp": 206,
+              "fn": 204,
+              "tn": 1185,
+              "hit_rate_recall": 0.687,
+              "false_alarm_rate": 0.148,
+              "precision": 0.685,
+              "f1": 0.686
+            }
+          }
+        }
+      },
+      "horizons": {
+        "+30m": {
+          "nwp": {
+            "n": 2034,
+            "events_observed": 650,
+            "base_rate": 0.3196,
+            "tp": 448,
+            "fp": 16,
+            "fn": 202,
+            "tn": 1368,
+            "hit_rate_recall": 0.689,
+            "false_alarm_rate": 0.012,
+            "precision": 0.966,
+            "f1": 0.804
+          },
+          "persistence": {
+            "n": 2034,
+            "events_observed": 650,
+            "base_rate": 0.3196,
+            "tp": 448,
+            "fp": 205,
+            "fn": 202,
+            "tn": 1179,
+            "hit_rate_recall": 0.689,
+            "false_alarm_rate": 0.148,
+            "precision": 0.686,
+            "f1": 0.688
+          }
+        },
+        "+60m": {
+          "nwp": {
+            "n": 2034,
+            "events_observed": 650,
+            "base_rate": 0.3196,
+            "tp": 448,
+            "fp": 16,
+            "fn": 202,
+            "tn": 1368,
+            "hit_rate_recall": 0.689,
+            "false_alarm_rate": 0.012,
+            "precision": 0.966,
+            "f1": 0.804
+          },
+          "persistence": {
+            "n": 2034,
+            "events_observed": 650,
+            "base_rate": 0.3196,
+            "tp": 448,
+            "fp": 205,
+            "fn": 202,
+            "tn": 1179,
+            "hit_rate_recall": 0.689,
+            "false_alarm_rate": 0.148,
+            "precision": 0.686,
+            "f1": 0.688
+          }
+        },
+        "+120m": {
+          "nwp": {
+            "n": 2034,
+            "events_observed": 650,
+            "base_rate": 0.3196,
+            "tp": 448,
+            "fp": 16,
+            "fn": 202,
+            "tn": 1368,
+            "hit_rate_recall": 0.689,
+            "false_alarm_rate": 0.012,
+            "precision": 0.966,
+            "f1": 0.804
+          },
+          "persistence": {
+            "n": 2034,
+            "events_observed": 650,
+            "base_rate": 0.3196,
+            "tp": 448,
+            "fp": 205,
+            "fn": 202,
+            "tn": 1179,
+            "hit_rate_recall": 0.689,
+            "false_alarm_rate": 0.148,
+            "precision": 0.686,
+            "f1": 0.688
+          }
+        },
+        "+180m": {
+          "nwp": {
+            "n": 2043,
+            "events_observed": 652,
+            "base_rate": 0.3191,
+            "tp": 444,
+            "fp": 15,
+            "fn": 208,
+            "tn": 1376,
+            "hit_rate_recall": 0.681,
+            "false_alarm_rate": 0.011,
+            "precision": 0.967,
+            "f1": 0.799
+          },
+          "persistence": {
+            "n": 2043,
+            "events_observed": 652,
+            "base_rate": 0.3191,
+            "tp": 448,
+            "fp": 206,
+            "fn": 204,
+            "tn": 1185,
+            "hit_rate_recall": 0.687,
+            "false_alarm_rate": 0.148,
+            "precision": 0.685,
+            "f1": 0.686
+          }
+        }
+      }
+    }
+  }
+}

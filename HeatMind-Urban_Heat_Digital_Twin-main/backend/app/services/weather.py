@@ -94,72 +94,184 @@ def base_time(scenario: str = "live") -> datetime:
     return now.replace(second=0, microsecond=0)
 
 
+# Station bias correction settings (matched to backend/eval/forecast_bias.py v3)
+BIAS_STATION_ID = "43063"
+BIAS_EMA_ALPHA = 0.3
+BIAS_STALE_HOURS = 6.0
+BIAS_MAX_AIR_C = 5.0
+BIAS_MAX_RH_PCT = 25.0
+BIAS_MAX_HOUR_DIST = 2
+
+
+def rh_from_t_td(t_c: float, td_c: float) -> float:
+    """Magnus-Tetens relative humidity (%) from dry-bulb T and dew point Td (°C)."""
+    es = math.exp((17.625 * t_c) / (243.04 + t_c))
+    e = math.exp((17.625 * td_c) / (243.04 + td_c))
+    return max(1.0, min(100.0, 100.0 * (e / es)))
+
+
+def parse_synop_obs(text: str) -> list[tuple[datetime, float, float | None]]:
+    """Parse Ogimet getsynop CSV lines into sorted UTC (ts_utc, air_c, rh) tuples.
+
+    Ogimet timestamps are UTC and must never be tagged with IST directly.
+    Stops section 1 before groups 333/444/555 and skips iRixhVV/Nddff headers.
+    """
+    by_ts: dict[datetime, tuple[datetime, float, float | None]] = {}
+    for line in text.splitlines():
+        if "NIL" in line or "AAXX" not in line:
+            continue
+        parts = line.strip().split(",", 6)
+        if len(parts) < 7:
+            continue
+        _, y, m, d, hh, mm, msg = parts
+        tokens = msg.replace("=", "").split()
+        try:
+            idx = tokens.index("AAXX")
+            body = tokens[idx + 3 :]
+            ts_utc = datetime(int(y), int(m), int(d), int(hh), int(mm), tzinfo=timezone.utc)
+        except (ValueError, IndexError):
+            continue
+
+        air_c: float | None = None
+        td_c: float | None = None
+        for tok in body[2:]:
+            if tok in ("333", "444", "555"):
+                break
+            if len(tok) == 5 and tok.isdigit():
+                if tok.startswith("1") and air_c is None and tok[1] in ("0", "1"):
+                    sign = -1.0 if tok[1] == "1" else 1.0
+                    air_c = round(sign * int(tok[2:5]) / 10.0, 2)
+                elif tok.startswith("2") and td_c is None and tok[1] in ("0", "1"):
+                    sign = -1.0 if tok[1] == "1" else 1.0
+                    td_c = round(sign * int(tok[2:5]) / 10.0, 2)
+
+        if air_c is None:
+            continue
+        rh = round(rh_from_t_td(air_c, td_c), 1) if td_c is not None else None
+        by_ts[ts_utc] = (ts_utc, air_c, rh)
+    return [by_ts[k] for k in sorted(by_ts)]
+
+
+def _interp_at(ts_list: list[datetime], values: list | None, target: datetime) -> float | None:
+    if not values:
+        return None
+    for i in range(len(ts_list) - 1):
+        if ts_list[i] <= target <= ts_list[i + 1]:
+            if i + 1 >= len(values) or values[i] is None or values[i + 1] is None:
+                return None
+            span = (ts_list[i + 1] - ts_list[i]).total_seconds()
+            if span <= 0:
+                return float(values[i])
+            f = (target - ts_list[i]).total_seconds() / span
+            return float(values[i]) + (float(values[i + 1]) - float(values[i])) * f
+    return None
+
+
+def _lookup_hour_bias(buckets: dict[int, float], hour_ist: int, max_dist: int = BIAS_MAX_HOUR_DIST) -> float:
+    if not buckets:
+        return 0.0
+    if hour_ist in buckets:
+        return buckets[hour_ist]
+    best_h = None
+    best_d = max_dist + 1
+    for h in buckets:
+        d = min((hour_ist - h) % 24, (h - hour_ist) % 24)
+        if d < best_d:
+            best_d = d
+            best_h = h
+    return buckets[best_h] if best_h is not None else 0.0
+
+
 class WeatherService:
     def __init__(self) -> None:
         self._cache: dict | None = None
         self._fetched = 0.0
         self._cache_fetched = 0.0
-        self._bias_c: float = 0.0
+        self._bias_air_by_hour: dict[int, float] = {}
+        self._bias_rh_by_hour: dict[int, float] = {}
+        self._bias_seen_obs: set[str] = set()
+        self._bias_active: bool = False
+        self._bias_latest_obs_utc: datetime | None = None
         self._bias_fetched = 0.0
         self._ens_cache: dict | None = None
         self._ens_fetched = 0.0
         self._lock = threading.Lock()
         self.last_error: str | None = None
 
-    def _refresh_station_bias(self, data: dict) -> float:
-        """E7: Estimate recent air_c bias (forecast - obs) from latest WMO 43063 SYNOP.
+    def _bias_for_hour(self, hour_ist: int) -> tuple[float, float]:
+        with self._lock:
+            if not self._bias_active:
+                return 0.0, 0.0
+            return (
+                _lookup_hour_bias(self._bias_air_by_hour, hour_ist),
+                _lookup_hour_bias(self._bias_rh_by_hour, hour_ist),
+            )
 
-        Skips correction (returns 0.0) if disabled, unreachable, or latest obs > 6h old.
-        Only air_c is corrected because held-out eval improved air_c (-0.032 C) but not RH.
+    def _refresh_station_bias(self, data: dict) -> bool:
+        """Update per-IST-hour decaying EMA bias (forecast - obs) from WMO 43063 SYNOP.
+
+        Matches backend/eval/forecast_bias.py v3:
+          - Parses Ogimet timestamps strictly in UTC, then converts to IST.
+          - Updates air_c and Td-derived RH hour-of-day EMAs (alpha = 0.3).
+          - Updates each unique obs_utc at most once (deduplicated).
+          - Skips correction if disabled, unreachable, missing, or latest obs > 6h old.
+        Note: Open-Meteo /v1/forecast past_days=1 returns the latest analysis/forecast
+        cycle rather than historical Single Runs at fixed lead times.
         """
         if not FORECAST_BIAS_CORRECTION:
-            return 0.0
-        if time.time() - self._bias_fetched < 3600:
-            return self._bias_c
+            return False
+        with self._lock:
+            if time.time() - self._bias_fetched < 3600:
+                return self._bias_active
         try:
-            now_utc = datetime.now(TZ).astimezone(timezone.utc) if hasattr(TZ, "utcoffset") else datetime.utcnow()
-            begin = (now_utc - timedelta(hours=12)).strftime("%Y%m%d%H%M")
+            now_utc = datetime.now(timezone.utc)
+            begin = (now_utc - timedelta(hours=24)).strftime("%Y%m%d%H%M")
             end = now_utc.strftime("%Y%m%d%H%M")
             r = httpx.get(
                 "https://www.ogimet.com/cgi-bin/getsynop",
-                params={"block": "43063", "begin": begin, "end": end},
+                params={"block": BIAS_STATION_ID, "begin": begin, "end": end},
                 timeout=4.0,
             )
             r.raise_for_status()
-            latest_ts = None
-            latest_air = None
-            for line in r.text.splitlines():
-                if "NIL" in line or "AAXX" not in line:
-                    continue
-                parts = line.strip().split(",", 6)
-                if len(parts) < 7:
-                    continue
-                _, y, m, d, hh, mm, msg = parts
-                for tok in msg.replace("=", "").split():
-                    if len(tok) == 5 and tok.isdigit() and tok.startswith("1") and tok[1] in ("0", "1"):
-                        sign = -1.0 if tok[1] == "1" else 1.0
-                        ts = datetime(int(y), int(m), int(d), int(hh), int(mm), tzinfo=TZ)
-                        latest_ts = ts
-                        latest_air = sign * int(tok[2:5]) / 10.0
-                        break
-            if latest_ts is None or latest_air is None:
-                self._bias_c = 0.0
-            elif abs((datetime.now(TZ) - latest_ts).total_seconds()) > 6 * 3600:
-                self._bias_c = 0.0  # stale observation: skip
-            else:
-                # Compare against Open-Meteo at latest_ts
-                ts_list = data.get("t", [])
-                pred_air = None
-                for i in range(len(ts_list) - 1):
-                    if ts_list[i] <= latest_ts <= ts_list[i + 1]:
-                        f = (latest_ts - ts_list[i]).total_seconds() / 3600
-                        pred_air = data["temp"][i] + (data["temp"][i + 1] - data["temp"][i]) * f
-                        break
-                self._bias_c = max(-3.0, min(3.0, (pred_air - latest_air) * 0.5)) if pred_air is not None else 0.0
+            parsed = [row for row in parse_synop_obs(r.text) if row[0] <= now_utc]
+            ts_list = data.get("t", [])
+            with self._lock:
+                if not parsed or (now_utc - parsed[-1][0]).total_seconds() > BIAS_STALE_HOURS * 3600:
+                    self._bias_active = False
+                    self._bias_latest_obs_utc = parsed[-1][0] if parsed else None
+                else:
+                    self._bias_latest_obs_utc = parsed[-1][0]
+                    for ts_utc, obs_air, obs_rh in parsed:
+                        obs_key = ts_utc.isoformat()
+                        if obs_key in self._bias_seen_obs:
+                            continue
+                        ts_ist = ts_utc.astimezone(TZ)
+                        pred_air = _interp_at(ts_list, data.get("temp"), ts_ist)
+                        pred_rh = _interp_at(ts_list, data.get("rh"), ts_ist)
+                        matched_any = False
+                        hr = ts_ist.hour
+                        if pred_air is not None:
+                            err_air = pred_air - obs_air
+                            prev_air = self._bias_air_by_hour.get(hr)
+                            updated_air = err_air if prev_air is None else (1.0 - BIAS_EMA_ALPHA) * prev_air + BIAS_EMA_ALPHA * err_air
+                            self._bias_air_by_hour[hr] = max(-BIAS_MAX_AIR_C, min(BIAS_MAX_AIR_C, updated_air))
+                            matched_any = True
+                        if obs_rh is not None and pred_rh is not None:
+                            err_rh = pred_rh - obs_rh
+                            prev_rh = self._bias_rh_by_hour.get(hr)
+                            updated_rh = err_rh if prev_rh is None else (1.0 - BIAS_EMA_ALPHA) * prev_rh + BIAS_EMA_ALPHA * err_rh
+                            self._bias_rh_by_hour[hr] = max(-BIAS_MAX_RH_PCT, min(BIAS_MAX_RH_PCT, updated_rh))
+                            matched_any = True
+                        if matched_any:
+                            self._bias_seen_obs.add(obs_key)
+                    self._bias_active = bool(self._bias_air_by_hour or self._bias_rh_by_hour)
+                self._bias_fetched = time.time()
+                return self._bias_active
         except Exception:
-            self._bias_c = 0.0
-        self._bias_fetched = time.time()
-        return self._bias_c
+            with self._lock:
+                self._bias_active = False
+                self._bias_fetched = time.time() - 3300  # retry in ~5 min
+            return False
 
     def _fetch(self) -> dict | None:
         with self._lock:
@@ -223,8 +335,14 @@ class WeatherService:
                                 return None
                             return series[i] + (series[i + 1] - series[i]) * f
 
-                        bias_c = self._refresh_station_bias(data) if FORECAST_BIAS_CORRECTION else 0.0
-                        w = Weather(lerp("temp") - bias_c, lerp("rh"), lerp("cloud"), lerp("wind"), "open_meteo",
+                        if FORECAST_BIAS_CORRECTION:
+                            self._refresh_station_bias(data)
+                            bias_air, bias_rh = self._bias_for_hour(when.hour)
+                        else:
+                            bias_air, bias_rh = 0.0, 0.0
+                        adj_air = lerp("temp") - bias_air
+                        adj_rh = max(1.0, min(100.0, lerp("rh") - bias_rh))
+                        w = Weather(adj_air, adj_rh, lerp("cloud"), lerp("wind"), "open_meteo",
                                     swr_wm2=opt("swr"), direct_wm2=opt("direct"),
                                     apparent_c=opt("apparent"), wind_dir_deg=opt("wind_dir"),
                                     precip_mm=opt("precip") or 0.0,

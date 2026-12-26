@@ -1,0 +1,658 @@
+{
+  "check": "city_level_feels_and_direction_skill_v2",
+  "kind": "city_level_reference_not_street_truth",
+  "model": "icon_seamless",
+  "reference": "NOAA heat_index_c of raw IMD Poona (WMO 43063) T and Td-derived RH (city-level reference, not street truth)",
+  "horizons": {
+    "+30m": {
+      "n": 2034,
+      "nwp": {
+        "mae": 1.426,
+        "mae_ci95": [
+          1.375,
+          1.479
+        ],
+        "rmse": 1.895,
+        "bias": -0.923
+      },
+      "persistence": {
+        "mae": 2.763,
+        "mae_ci95": [
+          2.652,
+          2.863
+        ],
+        "rmse": 3.626,
+        "bias": 0.013
+      },
+      "delta_skill": {
+        "n_delta": 2034,
+        "directional_accuracy": 0.897,
+        "directional_accuracy_ci95": [
+          0.884,
+          0.911
+        ],
+        "directional_accuracy_ge_0.3C": 0.933,
+        "n_ge_0.3C": 1853,
+        "delta_mae": 1.154
+      }
+    },
+    "+60m": {
+      "n": 2034,
+      "nwp": {
+        "mae": 1.426,
+        "mae_ci95": [
+          1.375,
+          1.479
+        ],
+        "rmse": 1.895,
+        "bias": -0.923
+      },
+      "persistence": {
+        "mae": 2.763,
+        "mae_ci95": [
+          2.652,
+          2.863
+        ],
+        "rmse": 3.626,
+        "bias": 0.013
+      },
+      "delta_skill": {
+        "n_delta": 2034,
+        "directional_accuracy": 0.897,
+        "directional_accuracy_ci95": [
+          0.884,
+          0.911
+        ],
+        "directional_accuracy_ge_0.3C": 0.933,
+        "n_ge_0.3C": 1853,
+        "delta_mae": 1.154
+      }
+    },
+    "+120m": {
+      "n": 2034,
+      "nwp": {
+        "mae": 1.426,
+        "mae_ci95": [
+          1.375,
+          1.479
+        ],
+        "rmse": 1.895,
+        "bias": -0.923
+      },
+      "persistence": {
+        "mae": 2.763,
+        "mae_ci95": [
+          2.652,
+          2.863
+        ],
+        "rmse": 3.626,
+        "bias": 0.013
+      },
+      "delta_skill": {
+        "n_delta": 2034,
+        "directional_accuracy": 0.897,
+        "directional_accuracy_ci95": [
+          0.884,
+          0.911
+        ],
+        "directional_accuracy_ge_0.3C": 0.933,
+        "n_ge_0.3C": 1853,
+        "delta_mae": 1.154
+      }
+    },
+    "+180m": {
+      "n": 2043,
+      "nwp": {
+        "mae": 1.45,
+        "mae_ci95": [
+          1.398,
+          1.5
+        ],
+        "rmse": 1.916,
+        "bias": -0.96
+      },
+      "persistence": {
+        "mae": 2.788,
+        "mae_ci95": [
+          2.683,
+          2.888
+        ],
+        "rmse": 3.673,
+        "bias": 0.012
+      },
+      "delta_skill": {
+        "n_delta": 2043,
+        "directional_accuracy": 0.897,
+        "directional_accuracy_ci95": [
+          0.884,
+          0.91
+        ],
+        "directional_accuracy_ge_0.3C": 0.932,
+        "n_ge_0.3C": 1862,
+        "delta_mae": 1.163
+      }
+    }
+  },
+  "seasons": {
+    "apr_may": {
+      "+30m": {
+        "n": 471,
+        "nwp": {
+          "mae": 1.445,
+          "mae_ci95": [
+            1.35,
+            1.554
+          ],
+          "rmse": 1.879,
+          "bias": -0.484
+        },
+        "persistence": {
+          "mae": 3.367,
+          "mae_ci95": [
+            3.191,
+            3.56
+          ],
+          "rmse": 3.919,
+          "bias": -0.011
+        },
+        "delta_skill": {
+          "n_delta": 471,
+          "directional_accuracy": 0.955,
+          "directional_accuracy_ci95": [
+            0.936,
+            0.975
+          ],
+          "directional_accuracy_ge_0.3C": 0.965,
+          "n_ge_0.3C": 457,
+          "delta_mae": 1.284
+        }
+      },
+      "+60m": {
+        "n": 471,
+        "nwp": {
+          "mae": 1.445,
+          "mae_ci95": [
+            1.35,
+            1.554
+          ],
+          "rmse": 1.879,
+          "bias": -0.484
+        },
+        "persistence": {
+          "mae": 3.367,
+          "mae_ci95": [
+            3.191,
+            3.56
+          ],
+          "rmse": 3.919,
+          "bias": -0.011
+        },
+        "delta_skill": {
+          "n_delta": 471,
+          "directional_accuracy": 0.955,
+          "directional_accuracy_ci95": [
+            0.936,
+            0.975
+          ],
+          "directional_accuracy_ge_0.3C": 0.965,
+          "n_ge_0.3C": 457,
+          "delta_mae": 1.284
+        }
+      },
+      "+120m": {
+        "n": 471,
+        "nwp": {
+          "mae": 1.445,
+          "mae_ci95": [
+            1.35,
+            1.554
+          ],
+          "rmse": 1.879,
+          "bias": -0.484
+        },
+        "persistence": {
+          "mae": 3.367,
+          "mae_ci95": [
+            3.191,
+            3.56
+          ],
+          "rmse": 3.919,
+          "bias": -0.011
+        },
+        "delta_skill": {
+          "n_delta": 471,
+          "directional_accuracy": 0.955,
+          "directional_accuracy_ci95": [
+            0.936,
+            0.975
+          ],
+          "directional_accuracy_ge_0.3C": 0.965,
+          "n_ge_0.3C": 457,
+          "delta_mae": 1.284
+        }
+      },
+      "+180m": {
+        "n": 470,
+        "nwp": {
+          "mae": 1.512,
+          "mae_ci95": [
+            1.399,
+            1.634
+          ],
+          "rmse": 1.956,
+          "bias": -0.54
+        },
+        "persistence": {
+          "mae": 3.355,
+          "mae_ci95": [
+            3.184,
+            3.532
+          ],
+          "rmse": 3.903,
+          "bias": 0.007
+        },
+        "delta_skill": {
+          "n_delta": 470,
+          "directional_accuracy": 0.953,
+          "directional_accuracy_ci95": [
+            0.934,
+            0.971
+          ],
+          "directional_accuracy_ge_0.3C": 0.963,
+          "n_ge_0.3C": 456,
+          "delta_mae": 1.296
+        }
+      }
+    },
+    "jun_sep": {
+      "+30m": {
+        "n": 934,
+        "nwp": {
+          "mae": 1.48,
+          "mae_ci95": [
+            1.395,
+            1.571
+          ],
+          "rmse": 1.982,
+          "bias": -1.285
+        },
+        "persistence": {
+          "mae": 1.983,
+          "mae_ci95": [
+            1.863,
+            2.118
+          ],
+          "rmse": 2.741,
+          "bias": 0.01
+        },
+        "delta_skill": {
+          "n_delta": 934,
+          "directional_accuracy": 0.845,
+          "directional_accuracy_ci95": [
+            0.819,
+            0.865
+          ],
+          "directional_accuracy_ge_0.3C": 0.904,
+          "n_ge_0.3C": 785,
+          "delta_mae": 1.071
+        }
+      },
+      "+60m": {
+        "n": 934,
+        "nwp": {
+          "mae": 1.48,
+          "mae_ci95": [
+            1.395,
+            1.571
+          ],
+          "rmse": 1.982,
+          "bias": -1.285
+        },
+        "persistence": {
+          "mae": 1.983,
+          "mae_ci95": [
+            1.863,
+            2.118
+          ],
+          "rmse": 2.741,
+          "bias": 0.01
+        },
+        "delta_skill": {
+          "n_delta": 934,
+          "directional_accuracy": 0.845,
+          "directional_accuracy_ci95": [
+            0.819,
+            0.865
+          ],
+          "directional_accuracy_ge_0.3C": 0.904,
+          "n_ge_0.3C": 785,
+          "delta_mae": 1.071
+        }
+      },
+      "+120m": {
+        "n": 934,
+        "nwp": {
+          "mae": 1.48,
+          "mae_ci95": [
+            1.395,
+            1.571
+          ],
+          "rmse": 1.982,
+          "bias": -1.285
+        },
+        "persistence": {
+          "mae": 1.983,
+          "mae_ci95": [
+            1.863,
+            2.118
+          ],
+          "rmse": 2.741,
+          "bias": 0.01
+        },
+        "delta_skill": {
+          "n_delta": 934,
+          "directional_accuracy": 0.845,
+          "directional_accuracy_ci95": [
+            0.819,
+            0.865
+          ],
+          "directional_accuracy_ge_0.3C": 0.904,
+          "n_ge_0.3C": 785,
+          "delta_mae": 1.071
+        }
+      },
+      "+180m": {
+        "n": 936,
+        "nwp": {
+          "mae": 1.492,
+          "mae_ci95": [
+            1.405,
+            1.584
+          ],
+          "rmse": 1.993,
+          "bias": -1.313
+        },
+        "persistence": {
+          "mae": 1.989,
+          "mae_ci95": [
+            1.881,
+            2.112
+          ],
+          "rmse": 2.753,
+          "bias": -0.0
+        },
+        "delta_skill": {
+          "n_delta": 936,
+          "directional_accuracy": 0.845,
+          "directional_accuracy_ci95": [
+            0.822,
+            0.868
+          ],
+          "directional_accuracy_ge_0.3C": 0.902,
+          "n_ge_0.3C": 787,
+          "delta_mae": 1.075
+        }
+      }
+    },
+    "oct_dec": {
+      "+30m": {
+        "n": 629,
+        "nwp": {
+          "mae": 1.331,
+          "mae_ci95": [
+            1.239,
+            1.415
+          ],
+          "rmse": 1.769,
+          "bias": -0.715
+        },
+        "persistence": {
+          "mae": 3.468,
+          "mae_ci95": [
+            3.262,
+            3.687
+          ],
+          "rmse": 4.455,
+          "bias": 0.035
+        },
+        "delta_skill": {
+          "n_delta": 629,
+          "directional_accuracy": 0.932,
+          "directional_accuracy_ci95": [
+            0.91,
+            0.951
+          ],
+          "directional_accuracy_ge_0.3C": 0.946,
+          "n_ge_0.3C": 611,
+          "delta_mae": 1.18
+        }
+      },
+      "+60m": {
+        "n": 629,
+        "nwp": {
+          "mae": 1.331,
+          "mae_ci95": [
+            1.239,
+            1.415
+          ],
+          "rmse": 1.769,
+          "bias": -0.715
+        },
+        "persistence": {
+          "mae": 3.468,
+          "mae_ci95": [
+            3.262,
+            3.687
+          ],
+          "rmse": 4.455,
+          "bias": 0.035
+        },
+        "delta_skill": {
+          "n_delta": 629,
+          "directional_accuracy": 0.932,
+          "directional_accuracy_ci95": [
+            0.91,
+            0.951
+          ],
+          "directional_accuracy_ge_0.3C": 0.946,
+          "n_ge_0.3C": 611,
+          "delta_mae": 1.18
+        }
+      },
+      "+120m": {
+        "n": 629,
+        "nwp": {
+          "mae": 1.331,
+          "mae_ci95": [
+            1.239,
+            1.415
+          ],
+          "rmse": 1.769,
+          "bias": -0.715
+        },
+        "persistence": {
+          "mae": 3.468,
+          "mae_ci95": [
+            3.262,
+            3.687
+          ],
+          "rmse": 4.455,
+          "bias": 0.035
+        },
+        "delta_skill": {
+          "n_delta": 629,
+          "directional_accuracy": 0.932,
+          "directional_accuracy_ci95": [
+            0.91,
+            0.951
+          ],
+          "directional_accuracy_ge_0.3C": 0.946,
+          "n_ge_0.3C": 611,
+          "delta_mae": 1.18
+        }
+      },
+      "+180m": {
+        "n": 637,
+        "nwp": {
+          "mae": 1.343,
+          "mae_ci95": [
+            1.253,
+            1.428
+          ],
+          "rmse": 1.767,
+          "bias": -0.753
+        },
+        "persistence": {
+          "mae": 3.541,
+          "mae_ci95": [
+            3.324,
+            3.787
+          ],
+          "rmse": 4.57,
+          "bias": 0.034
+        },
+        "delta_skill": {
+          "n_delta": 637,
+          "directional_accuracy": 0.932,
+          "directional_accuracy_ci95": [
+            0.911,
+            0.95
+          ],
+          "directional_accuracy_ge_0.3C": 0.947,
+          "n_ge_0.3C": 619,
+          "delta_mae": 1.193
+        }
+      }
+    },
+    "overall": {
+      "+30m": {
+        "n": 2034,
+        "nwp": {
+          "mae": 1.426,
+          "mae_ci95": [
+            1.375,
+            1.479
+          ],
+          "rmse": 1.895,
+          "bias": -0.923
+        },
+        "persistence": {
+          "mae": 2.763,
+          "mae_ci95": [
+            2.652,
+            2.863
+          ],
+          "rmse": 3.626,
+          "bias": 0.013
+        },
+        "delta_skill": {
+          "n_delta": 2034,
+          "directional_accuracy": 0.897,
+          "directional_accuracy_ci95": [
+            0.884,
+            0.911
+          ],
+          "directional_accuracy_ge_0.3C": 0.933,
+          "n_ge_0.3C": 1853,
+          "delta_mae": 1.154
+        }
+      },
+      "+60m": {
+        "n": 2034,
+        "nwp": {
+          "mae": 1.426,
+          "mae_ci95": [
+            1.375,
+            1.479
+          ],
+          "rmse": 1.895,
+          "bias": -0.923
+        },
+        "persistence": {
+          "mae": 2.763,
+          "mae_ci95": [
+            2.652,
+            2.863
+          ],
+          "rmse": 3.626,
+          "bias": 0.013
+        },
+        "delta_skill": {
+          "n_delta": 2034,
+          "directional_accuracy": 0.897,
+          "directional_accuracy_ci95": [
+            0.884,
+            0.911
+          ],
+          "directional_accuracy_ge_0.3C": 0.933,
+          "n_ge_0.3C": 1853,
+          "delta_mae": 1.154
+        }
+      },
+      "+120m": {
+        "n": 2034,
+        "nwp": {
+          "mae": 1.426,
+          "mae_ci95": [
+            1.375,
+            1.479
+          ],
+          "rmse": 1.895,
+          "bias": -0.923
+        },
+        "persistence": {
+          "mae": 2.763,
+          "mae_ci95": [
+            2.652,
+            2.863
+          ],
+          "rmse": 3.626,
+          "bias": 0.013
+        },
+        "delta_skill": {
+          "n_delta": 2034,
+          "directional_accuracy": 0.897,
+          "directional_accuracy_ci95": [
+            0.884,
+            0.911
+          ],
+          "directional_accuracy_ge_0.3C": 0.933,
+          "n_ge_0.3C": 1853,
+          "delta_mae": 1.154
+        }
+      },
+      "+180m": {
+        "n": 2043,
+        "nwp": {
+          "mae": 1.45,
+          "mae_ci95": [
+            1.398,
+            1.5
+          ],
+          "rmse": 1.916,
+          "bias": -0.96
+        },
+        "persistence": {
+          "mae": 2.788,
+          "mae_ci95": [
+            2.683,
+            2.888
+          ],
+          "rmse": 3.673,
+          "bias": 0.012
+        },
+        "delta_skill": {
+          "n_delta": 2043,
+          "directional_accuracy": 0.897,
+          "directional_accuracy_ci95": [
+            0.884,
+            0.91
+          ],
+          "directional_accuracy_ge_0.3C": 0.932,
+          "n_ge_0.3C": 1862,
+          "delta_mae": 1.163
+        }
+      }
+    }
+  }
+}

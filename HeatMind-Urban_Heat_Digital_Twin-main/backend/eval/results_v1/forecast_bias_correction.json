@@ -1,0 +1,27 @@
+{
+  "model": "icon_global",
+  "station_id": "43063",
+  "variables": {
+    "air_c": {
+      "n_total": 2457,
+      "n_train_70pct": 1719,
+      "n_heldout_30pct": 738,
+      "best_alpha": 0.1,
+      "heldout_mae_before": 1.2,
+      "heldout_mae_after": 1.168,
+      "mae_delta": -0.032,
+      "improved": true
+    },
+    "rh": {
+      "n_total": 2454,
+      "n_train_70pct": 1717,
+      "n_heldout_30pct": 737,
+      "best_alpha": 0.1,
+      "heldout_mae_before": 6.572,
+      "heldout_mae_after": 6.723,
+      "mae_delta": 0.15,
+      "improved": false
+    }
+  },
+  "enable_by_default": true
+}

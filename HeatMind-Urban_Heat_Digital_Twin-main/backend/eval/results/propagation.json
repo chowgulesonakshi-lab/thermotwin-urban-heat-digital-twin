@@ -1,112 +1,207 @@
 {
-  "check": "weather_to_street_error_propagation",
-  "kind": "end_to_end_propagation",
-  "model": "ecmwf_ifs025",
-  "date_range_ist": "2026-11-23 to 2026-12-20",
-  "sample_hours_ist": [
-    9,
-    12,
-    15,
-    18
-  ],
-  "n_frames": 112,
-  "reference": "open_meteo_analysis (model analysis, not independent station observation)",
-  "leads": {
-    "nwp_day0_0_23h": {
-      "city_level_feels_c": {
-        "n": 112,
-        "mae": 0.664,
-        "mae_ci95": [
-          0.554,
-          0.795
-        ],
-        "rmse": 0.919,
-        "bias_removed_rmse": 0.737,
-        "bias": -0.548
-      },
-      "street_mean_c": {
-        "n": 112,
-        "mae": 0.641,
-        "mae_ci95": [
-          0.54,
-          0.748
-        ],
-        "rmse": 0.864,
-        "bias_removed_rmse": 0.747,
-        "bias": -0.434
-      },
-      "street_max_c": {
-        "n": 112,
-        "mae": 0.635,
-        "mae_ci95": [
-          0.537,
-          0.74
-        ],
-        "rmse": 0.849,
-        "bias_removed_rmse": 0.734,
-        "bias": -0.426
-      },
-      "pct_above_high": {
-        "n": 112,
-        "mae": 2.261,
-        "mae_ci95": [
-          1.642,
-          2.917
-        ],
-        "rmse": 4.067,
-        "bias_removed_rmse": 3.778,
-        "bias": -1.505
-      },
-      "amplification_ratio_mean": 0.965,
-      "amplification_ratio_p99": 0.956
+  "check": "weather_to_street_propagation_v3_decomposed",
+  "model": "icon_seamless",
+  "n_frames": 170,
+  "n_observed_cloud": 51,
+  "n_missing_cloud_filled_identically": 119,
+  "inputs_compared": {
+    "air_c": "icon_seamless vs WMO 43063 dry-bulb",
+    "rh": "icon_seamless vs WMO 43063 Td-derived RH",
+    "wind_ms": "icon_seamless vs WMO 43063 Nddff wind",
+    "cloud_pct": "icon_seamless (0-100%) vs WMO 43063 oktas N*12.5%; when missing (None), filled identically with fc_cloud in fair run (v2 filled 20.0% on obs side only!)",
+    "shortwave_radiation": "None in BOTH runs (triggers clearness = 1 - 0.75 * (cloud/100)**3.4)"
+  },
+  "v2_root_cause": "119/170 sampled frames lacked obs cloud_pct (v1 SYNOP cache did not parse oktas N). v2 filled missing obs cloud with 20.0% on the reference side only, while keeping NWP cloud on the forecast side.",
+  "seasons": {
+    "apr_may": {
+      "n": 40,
+      "city_level_feels_mae": 1.022,
+      "components": {
+        "all_4_fair": {
+          "mae": 1.134,
+          "rmse": 1.443,
+          "bias": -0.35,
+          "amplification_vs_city": 1.11
+        },
+        "air_c_only": {
+          "mae": 1.204,
+          "rmse": 1.625,
+          "bias": -0.302,
+          "amplification_vs_city": 1.179
+        },
+        "rh_only": {
+          "mae": 1.067,
+          "rmse": 1.758,
+          "bias": 0.731,
+          "amplification_vs_city": 1.044
+        },
+        "wind_only": {
+          "mae": 0.556,
+          "rmse": 0.675,
+          "bias": -0.555,
+          "amplification_vs_city": 0.544
+        },
+        "cloud_only": {
+          "mae": 0.0,
+          "rmse": 0.0,
+          "bias": 0.0,
+          "amplification_vs_city": 0.0
+        },
+        "all_4_v2_unfair_20pct": {
+          "mae": 1.281,
+          "rmse": 1.626,
+          "bias": -0.634,
+          "amplification_vs_city": 1.254
+        }
+      }
     },
-    "nwp_prev_day1_24_47h": {
-      "city_level_feels_c": {
-        "n": 112,
-        "mae": 0.704,
-        "mae_ci95": [
-          0.599,
-          0.811
-        ],
-        "rmse": 0.923,
-        "bias_removed_rmse": 0.791,
-        "bias": -0.475
-      },
-      "street_mean_c": {
-        "n": 112,
-        "mae": 0.691,
-        "mae_ci95": [
-          0.601,
-          0.788
-        ],
-        "rmse": 0.87,
-        "bias_removed_rmse": 0.795,
-        "bias": -0.354
-      },
-      "street_max_c": {
-        "n": 112,
-        "mae": 0.685,
-        "mae_ci95": [
-          0.596,
-          0.777
-        ],
-        "rmse": 0.859,
-        "bias_removed_rmse": 0.783,
-        "bias": -0.353
-      },
-      "pct_above_high": {
-        "n": 112,
-        "mae": 2.526,
-        "mae_ci95": [
-          1.848,
-          3.304
-        ],
-        "rmse": 4.594,
-        "bias_removed_rmse": 4.446,
-        "bias": -1.16
-      },
-      "amplification_ratio_mean": 0.982,
-      "amplification_ratio_p99": 0.973
+    "jun_sep": {
+      "n": 79,
+      "city_level_feels_mae": 1.761,
+      "components": {
+        "all_4_fair": {
+          "mae": 2.498,
+          "rmse": 2.907,
+          "bias": -2.347,
+          "amplification_vs_city": 1.419
+        },
+        "air_c_only": {
+          "mae": 2.075,
+          "rmse": 2.582,
+          "bias": -1.516,
+          "amplification_vs_city": 1.178
+        },
+        "rh_only": {
+          "mae": 0.628,
+          "rmse": 1.012,
+          "bias": 0.464,
+          "amplification_vs_city": 0.356
+        },
+        "wind_only": {
+          "mae": 0.904,
+          "rmse": 1.022,
+          "bias": -0.904,
+          "amplification_vs_city": 0.513
+        },
+        "cloud_only": {
+          "mae": 0.213,
+          "rmse": 0.429,
+          "bias": -0.097,
+          "amplification_vs_city": 0.121
+        },
+        "all_4_v2_unfair_20pct": {
+          "mae": 2.847,
+          "rmse": 3.344,
+          "bias": -2.803,
+          "amplification_vs_city": 1.617
+        }
+      }
+    },
+    "oct_dec": {
+      "n": 51,
+      "city_level_feels_mae": 1.408,
+      "components": {
+        "all_4_fair": {
+          "mae": 1.595,
+          "rmse": 1.963,
+          "bias": -1.211,
+          "amplification_vs_city": 1.133
+        },
+        "air_c_only": {
+          "mae": 1.571,
+          "rmse": 1.94,
+          "bias": -1.067,
+          "amplification_vs_city": 1.116
+        },
+        "rh_only": {
+          "mae": 0.615,
+          "rmse": 0.914,
+          "bias": 0.246,
+          "amplification_vs_city": 0.437
+        },
+        "wind_only": {
+          "mae": 0.255,
+          "rmse": 0.377,
+          "bias": -0.25,
+          "amplification_vs_city": 0.181
+        },
+        "cloud_only": {
+          "mae": 0.0,
+          "rmse": 0.0,
+          "bias": 0.0,
+          "amplification_vs_city": 0.0
+        },
+        "all_4_v2_unfair_20pct": {
+          "mae": 1.763,
+          "rmse": 2.116,
+          "bias": -1.405,
+          "amplification_vs_city": 1.252
+        }
+      }
+    },
+    "overall": {
+      "n": 170,
+      "city_level_feels_mae": 1.481,
+      "components": {
+        "all_4_fair": {
+          "mae": 1.907,
+          "rmse": 2.36,
+          "bias": -1.537,
+          "amplification_vs_city": 1.287
+        },
+        "air_c_only": {
+          "mae": 1.719,
+          "rmse": 2.202,
+          "bias": -1.096,
+          "amplification_vs_city": 1.161
+        },
+        "rh_only": {
+          "mae": 0.727,
+          "rmse": 1.206,
+          "bias": 0.462,
+          "amplification_vs_city": 0.491
+        },
+        "wind_only": {
+          "mae": 0.627,
+          "rmse": 0.797,
+          "bias": -0.626,
+          "amplification_vs_city": 0.423
+        },
+        "cloud_only": {
+          "mae": 0.099,
+          "rmse": 0.293,
+          "bias": -0.045,
+          "amplification_vs_city": 0.067
+        },
+        "all_4_v2_unfair_20pct": {
+          "mae": 2.154,
+          "rmse": 2.676,
+          "bias": -1.873,
+          "amplification_vs_city": 1.454
+        }
+      }
+    }
+  },
+  "observed_cloud_subset": {
+    "apr_may": {
+      "n": 0
+    },
+    "jun_sep": {
+      "n": 51,
+      "city_mae": 1.709,
+      "street_mean_mae": 2.618,
+      "amp": 1.532,
+      "cloud_only_mae": 0.329
+    },
+    "oct_dec": {
+      "n": 0
+    },
+    "overall": {
+      "n": 51,
+      "city_mae": 1.709,
+      "street_mean_mae": 2.618,
+      "amp": 1.532,
+      "cloud_only_mae": 0.329
     }
   }
 }

@@ -1,2598 +1,1647 @@
 {
-  "check": "retrospective_forecast_skill",
-  "kind": "forecast_input_skill",
-  "date_range_ist": [
-    "2026-11-23",
-    "2026-12-20"
-  ],
-  "actual_source": "open_meteo_analysis (model analysis, not independent station observation)",
-  "note": "Open-Meteo previous-runs-api stores daily 00:00 UTC runs (day0 = 0-23h lead, prev_day1 = 24-47h lead). Persistence is computed from the exact issue_time = valid_time - horizon.",
-  "best_nwp_model_air_c_day0": "ecmwf_ifs025",
-  "model_mean_air_c_mae_day0": {
-    "ecmwf_ifs025": 1.236,
-    "gfs_seamless": 1.33,
-    "icon_seamless": 2.503
+  "check": "forecast_skill_v3_3hourly_honest",
+  "kind": "forecast_input_skill_station_verified",
+  "station_id": "43063",
+  "station_name": "IMD Poona / Shivajinagar (7.32 km from zone center)",
+  "horizon": "up_to_3h",
+  "horizon_label": "Up to 3 h ahead, verified at 3-hourly station times",
+  "cadence_note": "WMO 43063 SYNOP reports are 3-hourly, so +30/+60/+120 min are NOT separately tested. Every evaluation uses issue_utc = valid_utc - 3 h and persistence (~3 h old reading).",
+  "persistence_obs_age_hours": {
+    "n": 2055,
+    "mean": 3.09,
+    "median": 3.0,
+    "min": 3.0,
+    "max": 9.0
   },
-  "horizons": {
-    "+30m": {
-      "air_c": {
-        "persistence": {
-          "n": 666,
-          "mae": 0.518,
-          "mae_ci95": [
-            0.487,
-            0.548
-          ],
-          "rmse": 0.64,
-          "rmse_ci95": [
-            0.604,
-            0.673
-          ],
-          "bias": -0.003,
-          "bias_ci95": [
-            -0.05,
-            0.046
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 0.967,
-              "bias": -0.966
+  "forecast_lead_hours_by_model": {
+    "ecmwf_ifs025": {
+      "n": 2046,
+      "mean": 16.55,
+      "median": 16.5,
+      "min": 12.0,
+      "max": 45.0
+    },
+    "gfs_seamless": {
+      "n": 2047,
+      "mean": 13.74,
+      "median": 15.0,
+      "min": 9.0,
+      "max": 42.0
+    },
+    "icon_seamless": {
+      "n": 2047,
+      "mean": 13.64,
+      "median": 15.0,
+      "min": 9.0,
+      "max": 42.0
+    },
+    "ecmwf_ifs": {
+      "n": 2046,
+      "mean": 16.55,
+      "median": 16.5,
+      "min": 12.0,
+      "max": 45.0
+    }
+  },
+  "models": [
+    "ecmwf_ifs025",
+    "gfs_seamless",
+    "icon_seamless",
+    "ecmwf_ifs"
+  ],
+  "model_labels": {
+    "ecmwf_ifs025": "ecmwf_ifs025",
+    "gfs_seamless": "gfs_seamless",
+    "icon_seamless": "icon_seamless (== icon_global)",
+    "ecmwf_ifs": "ecmwf_ifs (== Open-Meteo best_match default)"
+  },
+  "publication_delay_h": {
+    "ecmwf_ifs025": 6.5,
+    "ecmwf_ifs": 6.5,
+    "gfs_seamless": 4.5,
+    "icon_seamless": 4.0
+  },
+  "n_rows_saved": 16368,
+  "seasons": {
+    "apr_may": {
+      "chosen_model_on_train_70": "icon_seamless",
+      "train_70_air_c_mae": {
+        "ecmwf_ifs025": 1.801,
+        "gfs_seamless": 1.332,
+        "icon_seamless": 1.301,
+        "ecmwf_ifs": 1.387
+      },
+      "test_30_air_c_mae": {
+        "ecmwf_ifs025": 1.843,
+        "gfs_seamless": 1.148,
+        "icon_seamless": 1.376,
+        "ecmwf_ifs": 1.6
+      },
+      "split_cutoff_utc": "2026-05-13T03:00:00+00:00",
+      "splits": {
+        "train_70": {
+          "air_c": {
+            "ecmwf_ifs025": {
+              "n": 324,
+              "mae": 1.801,
+              "mae_ci95": [
+                1.666,
+                1.928
+              ],
+              "rmse": 2.215,
+              "bias": -1.245
             },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 0.443,
-              "bias": -0.44
+            "gfs_seamless": {
+              "n": 325,
+              "mae": 1.332,
+              "mae_ci95": [
+                1.206,
+                1.453
+              ],
+              "rmse": 1.775,
+              "bias": 0.174
             },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 0.494,
-              "bias": 0.487
+            "icon_seamless": {
+              "n": 325,
+              "mae": 1.301,
+              "mae_ci95": [
+                1.189,
+                1.411
+              ],
+              "rmse": 1.626,
+              "bias": -0.452
             },
-            "evening_18_22": {
-              "n": 111,
-              "mae": 0.49,
-              "bias": 0.49
-            }
-          }
-        },
-        "climatology": {
-          "n": 666,
-          "mae": 3.813,
-          "mae_ci95": [
-            3.631,
-            3.993
-          ],
-          "rmse": 4.552,
-          "rmse_ci95": [
-            4.387,
-            4.723
-          ],
-          "bias": -3.479,
-          "bias_ci95": [
-            -3.696,
-            -3.264
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 6.519,
-              "bias": -6.519
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 3.801,
-              "bias": -3.785
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.512,
-              "bias": -0.889
-            },
-            "evening_18_22": {
-              "n": 111,
-              "mae": 1.06,
-              "bias": 0.268
-            }
-          }
-        },
-        "ecmwf_ifs025_day0": {
-          "n": 666,
-          "mae": 1.232,
-          "mae_ci95": [
-            1.163,
-            1.298
-          ],
-          "rmse": 1.52,
-          "rmse_ci95": [
-            1.451,
-            1.585
-          ],
-          "bias": -1.204,
-          "bias_ci95": [
-            -1.274,
-            -1.133
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 1.038,
-              "bias": -1.026
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 0.262,
-              "bias": -0.15
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 0.513,
-              "bias": -0.481
-            },
-            "evening_18_22": {
-              "n": 111,
+            "ecmwf_ifs": {
+              "n": 324,
               "mae": 1.387,
-              "bias": -1.353
+              "mae_ci95": [
+                1.254,
+                1.497
+              ],
+              "rmse": 1.775,
+              "bias": 0.018
+            },
+            "persistence_3h": {
+              "n": 335,
+              "mae": 3.657,
+              "mae_ci95": [
+                3.427,
+                3.875
+              ],
+              "rmse": 4.228,
+              "bias": -0.019
+            },
+            "climatology_causal": {
+              "n": 296,
+              "mae": 2.241,
+              "mae_ci95": [
+                2.06,
+                2.419
+              ],
+              "rmse": 2.682,
+              "bias": -1.989
+            }
+          },
+          "rh": {
+            "ecmwf_ifs025": {
+              "n": 324,
+              "mae": 9.319,
+              "mae_ci95": [
+                8.46,
+                10.146
+              ],
+              "rmse": 11.995,
+              "bias": -0.491
+            },
+            "gfs_seamless": {
+              "n": 325,
+              "mae": 14.085,
+              "mae_ci95": [
+                12.914,
+                15.218
+              ],
+              "rmse": 17.337,
+              "bias": -12.481
+            },
+            "icon_seamless": {
+              "n": 325,
+              "mae": 8.461,
+              "mae_ci95": [
+                7.694,
+                9.259
+              ],
+              "rmse": 11.027,
+              "bias": 4.562
+            },
+            "ecmwf_ifs": {
+              "n": 324,
+              "mae": 9.938,
+              "mae_ci95": [
+                9.038,
+                10.783
+              ],
+              "rmse": 12.802,
+              "bias": -5.904
+            },
+            "persistence_3h": {
+              "n": 335,
+              "mae": 13.029,
+              "mae_ci95": [
+                12.079,
+                14.057
+              ],
+              "rmse": 16.307,
+              "bias": 0.079
+            },
+            "climatology_causal": {
+              "n": 296,
+              "mae": 9.166,
+              "mae_ci95": [
+                8.405,
+                10.032
+              ],
+              "rmse": 11.645,
+              "bias": 6.663
             }
           }
         },
-        "ecmwf_ifs025_prev_day1": {
-          "n": 666,
-          "mae": 1.227,
-          "mae_ci95": [
-            1.154,
-            1.297
-          ],
-          "rmse": 1.544,
-          "rmse_ci95": [
-            1.471,
-            1.614
-          ],
-          "bias": -1.122,
-          "bias_ci95": [
-            -1.199,
-            -1.039
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 0.863,
-              "bias": -0.805
+        "test_30": {
+          "air_c": {
+            "ecmwf_ifs025": {
+              "n": 145,
+              "mae": 1.843,
+              "mae_ci95": [
+                1.669,
+                2.028
+              ],
+              "rmse": 2.173,
+              "bias": -1.549
             },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 0.299,
-              "bias": -0.02
+            "gfs_seamless": {
+              "n": 145,
+              "mae": 1.148,
+              "mae_ci95": [
+                0.991,
+                1.304
+              ],
+              "rmse": 1.459,
+              "bias": -0.757
             },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 0.585,
-              "bias": -0.343
+            "icon_seamless": {
+              "n": 145,
+              "mae": 1.376,
+              "mae_ci95": [
+                1.237,
+                1.526
+              ],
+              "rmse": 1.653,
+              "bias": -1.151
             },
-            "evening_18_22": {
-              "n": 111,
-              "mae": 1.518,
-              "bias": -1.419
+            "ecmwf_ifs": {
+              "n": 145,
+              "mae": 1.6,
+              "mae_ci95": [
+                1.445,
+                1.768
+              ],
+              "rmse": 1.891,
+              "bias": -1.21
+            },
+            "persistence_3h": {
+              "n": 145,
+              "mae": 2.821,
+              "mae_ci95": [
+                2.52,
+                3.13
+              ],
+              "rmse": 3.39,
+              "bias": 0.004
+            },
+            "climatology_causal": {
+              "n": 145,
+              "mae": 1.392,
+              "mae_ci95": [
+                1.177,
+                1.607
+              ],
+              "rmse": 1.908,
+              "bias": -0.356
+            }
+          },
+          "rh": {
+            "ecmwf_ifs025": {
+              "n": 145,
+              "mae": 8.367,
+              "mae_ci95": [
+                7.521,
+                9.288
+              ],
+              "rmse": 9.969,
+              "bias": 5.313
+            },
+            "gfs_seamless": {
+              "n": 145,
+              "mae": 7.251,
+              "mae_ci95": [
+                6.417,
+                8.155
+              ],
+              "rmse": 9.125,
+              "bias": -3.963
+            },
+            "icon_seamless": {
+              "n": 145,
+              "mae": 7.559,
+              "mae_ci95": [
+                6.68,
+                8.418
+              ],
+              "rmse": 9.167,
+              "bias": 6.03
+            },
+            "ecmwf_ifs": {
+              "n": 145,
+              "mae": 7.741,
+              "mae_ci95": [
+                6.891,
+                8.526
+              ],
+              "rmse": 9.179,
+              "bias": 4.141
+            },
+            "persistence_3h": {
+              "n": 145,
+              "mae": 11.028,
+              "mae_ci95": [
+                9.411,
+                12.424
+              ],
+              "rmse": 13.998,
+              "bias": -0.03
+            },
+            "climatology_causal": {
+              "n": 145,
+              "mae": 10.583,
+              "mae_ci95": [
+                9.308,
+                12.049
+              ],
+              "rmse": 13.347,
+              "bias": -9.19
             }
           }
         },
-        "gfs_seamless_day0": {
-          "n": 666,
-          "mae": 1.316,
-          "mae_ci95": [
-            1.251,
-            1.393
-          ],
-          "rmse": 1.614,
-          "rmse_ci95": [
-            1.54,
-            1.694
-          ],
-          "bias": -1.241,
-          "bias_ci95": [
-            -1.324,
-            -1.168
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 0.434,
-              "bias": -0.118
+        "all": {
+          "air_c": {
+            "ecmwf_ifs025": {
+              "n": 469,
+              "mae": 1.814,
+              "mae_ci95": [
+                1.706,
+                1.919
+              ],
+              "rmse": 2.202,
+              "bias": -1.339
             },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 0.972,
-              "bias": -0.966
+            "gfs_seamless": {
+              "n": 470,
+              "mae": 1.275,
+              "mae_ci95": [
+                1.177,
+                1.371
+              ],
+              "rmse": 1.684,
+              "bias": -0.113
             },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.339,
-              "bias": -1.329
+            "icon_seamless": {
+              "n": 470,
+              "mae": 1.324,
+              "mae_ci95": [
+                1.237,
+                1.408
+              ],
+              "rmse": 1.635,
+              "bias": -0.668
             },
-            "evening_18_22": {
-              "n": 111,
-              "mae": 2.448,
-              "bias": -2.445
+            "ecmwf_ifs": {
+              "n": 469,
+              "mae": 1.453,
+              "mae_ci95": [
+                1.358,
+                1.558
+              ],
+              "rmse": 1.812,
+              "bias": -0.361
+            },
+            "persistence_3h": {
+              "n": 480,
+              "mae": 3.405,
+              "mae_ci95": [
+                3.201,
+                3.607
+              ],
+              "rmse": 3.993,
+              "bias": -0.012
+            },
+            "climatology_causal": {
+              "n": 441,
+              "mae": 1.962,
+              "mae_ci95": [
+                1.823,
+                2.093
+              ],
+              "rmse": 2.454,
+              "bias": -1.452
             }
-          }
-        },
-        "gfs_seamless_prev_day1": {
-          "n": 666,
-          "mae": 1.116,
-          "mae_ci95": [
-            1.056,
-            1.177
-          ],
-          "rmse": 1.389,
-          "rmse_ci95": [
-            1.323,
-            1.452
-          ],
-          "bias": -0.885,
-          "bias_ci95": [
-            -0.968,
-            -0.81
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 0.548,
-              "bias": 0.231
+          },
+          "rh": {
+            "ecmwf_ifs025": {
+              "n": 469,
+              "mae": 9.025,
+              "mae_ci95": [
+                8.408,
+                9.696
+              ],
+              "rmse": 11.407,
+              "bias": 1.304
             },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 0.667,
-              "bias": -0.618
+            "gfs_seamless": {
+              "n": 470,
+              "mae": 11.976,
+              "mae_ci95": [
+                11.116,
+                12.795
+              ],
+              "rmse": 15.281,
+              "bias": -9.853
             },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.057,
-              "bias": -0.96
+            "icon_seamless": {
+              "n": 470,
+              "mae": 8.183,
+              "mae_ci95": [
+                7.629,
+                8.855
+              ],
+              "rmse": 10.489,
+              "bias": 5.015
             },
-            "evening_18_22": {
-              "n": 111,
-              "mae": 2.161,
-              "bias": -2.112
-            }
-          }
-        },
-        "icon_seamless_day0": {
-          "n": 666,
-          "mae": 2.496,
-          "mae_ci95": [
-            2.385,
-            2.602
-          ],
-          "rmse": 2.873,
-          "rmse_ci95": [
-            2.752,
-            2.98
-          ],
-          "bias": -2.494,
-          "bias_ci95": [
-            -2.6,
-            -2.383
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 2.0,
-              "bias": -2.0
+            "ecmwf_ifs": {
+              "n": 469,
+              "mae": 9.258,
+              "mae_ci95": [
+                8.622,
+                9.918
+              ],
+              "rmse": 11.801,
+              "bias": -2.799
             },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 1.09,
-              "bias": -1.088
+            "persistence_3h": {
+              "n": 480,
+              "mae": 12.424,
+              "mae_ci95": [
+                11.507,
+                13.287
+              ],
+              "rmse": 15.646,
+              "bias": 0.046
             },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.449,
-              "bias": -1.441
-            },
-            "evening_18_22": {
-              "n": 111,
-              "mae": 3.16,
-              "bias": -3.16
-            }
-          }
-        },
-        "icon_seamless_prev_day1": {
-          "n": 666,
-          "mae": 2.466,
-          "mae_ci95": [
-            2.345,
-            2.578
-          ],
-          "rmse": 2.886,
-          "rmse_ci95": [
-            2.761,
-            3.002
-          ],
-          "bias": -2.462,
-          "bias_ci95": [
-            -2.575,
-            -2.339
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 2.031,
-              "bias": -2.031
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 1.043,
-              "bias": -1.033
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.272,
-              "bias": -1.26
-            },
-            "evening_18_22": {
-              "n": 111,
-              "mae": 3.156,
-              "bias": -3.156
+            "climatology_causal": {
+              "n": 441,
+              "mae": 9.632,
+              "mae_ci95": [
+                8.986,
+                10.261
+              ],
+              "rmse": 12.231,
+              "bias": 1.45
             }
           }
         }
+      }
+    },
+    "jun_sep": {
+      "chosen_model_on_train_70": "icon_seamless",
+      "train_70_air_c_mae": {
+        "ecmwf_ifs025": 1.653,
+        "gfs_seamless": 1.767,
+        "icon_seamless": 1.252,
+        "ecmwf_ifs": 1.402
       },
-      "rh": {
-        "persistence": {
-          "n": 666,
-          "mae": 1.885,
-          "mae_ci95": [
-            1.776,
-            2.0
-          ],
-          "rmse": 2.408,
-          "rmse_ci95": [
-            2.278,
-            2.544
-          ],
-          "bias": 0.002,
-          "bias_ci95": [
-            -0.19,
-            0.181
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 3.25,
-              "bias": 3.179
+      "test_30_air_c_mae": {
+        "ecmwf_ifs025": 1.637,
+        "gfs_seamless": 1.799,
+        "icon_seamless": 1.104,
+        "ecmwf_ifs": 1.353
+      },
+      "split_cutoff_utc": "2026-08-25T21:00:00+00:00",
+      "splits": {
+        "train_70": {
+          "air_c": {
+            "ecmwf_ifs025": {
+              "n": 657,
+              "mae": 1.653,
+              "mae_ci95": [
+                1.577,
+                1.734
+              ],
+              "rmse": 1.993,
+              "bias": -1.551
             },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 1.714,
-              "bias": 1.714
+            "gfs_seamless": {
+              "n": 657,
+              "mae": 1.767,
+              "mae_ci95": [
+                1.696,
+                1.844
+              ],
+              "rmse": 2.054,
+              "bias": -1.637
             },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.299,
-              "bias": -0.987
+            "icon_seamless": {
+              "n": 657,
+              "mae": 1.252,
+              "mae_ci95": [
+                1.184,
+                1.32
+              ],
+              "rmse": 1.542,
+              "bias": -1.091
             },
-            "evening_18_22": {
-              "n": 111,
-              "mae": 2.059,
-              "bias": -2.032
+            "ecmwf_ifs": {
+              "n": 657,
+              "mae": 1.402,
+              "mae_ci95": [
+                1.331,
+                1.486
+              ],
+              "rmse": 1.736,
+              "bias": -1.219
+            },
+            "persistence_3h": {
+              "n": 656,
+              "mae": 1.52,
+              "mae_ci95": [
+                1.41,
+                1.631
+              ],
+              "rmse": 2.054,
+              "bias": 0.001
+            },
+            "climatology_causal": {
+              "n": 657,
+              "mae": 3.06,
+              "mae_ci95": [
+                2.868,
+                3.248
+              ],
+              "rmse": 3.939,
+              "bias": 2.824
+            }
+          },
+          "rh": {
+            "ecmwf_ifs025": {
+              "n": 656,
+              "mae": 6.991,
+              "mae_ci95": [
+                6.549,
+                7.433
+              ],
+              "rmse": 9.077,
+              "bias": 5.052
+            },
+            "gfs_seamless": {
+              "n": 656,
+              "mae": 5.126,
+              "mae_ci95": [
+                4.794,
+                5.49
+              ],
+              "rmse": 6.975,
+              "bias": 0.911
+            },
+            "icon_seamless": {
+              "n": 656,
+              "mae": 5.95,
+              "mae_ci95": [
+                5.578,
+                6.311
+              ],
+              "rmse": 7.723,
+              "bias": 3.572
+            },
+            "ecmwf_ifs": {
+              "n": 656,
+              "mae": 6.922,
+              "mae_ci95": [
+                6.496,
+                7.365
+              ],
+              "rmse": 8.936,
+              "bias": 4.337
+            },
+            "persistence_3h": {
+              "n": 654,
+              "mae": 6.844,
+              "mae_ci95": [
+                6.361,
+                7.299
+              ],
+              "rmse": 9.157,
+              "bias": 0.03
+            },
+            "climatology_causal": {
+              "n": 656,
+              "mae": 18.752,
+              "mae_ci95": [
+                17.85,
+                19.646
+              ],
+              "rmse": 22.161,
+              "bias": -18.71
             }
           }
         },
-        "climatology": {
-          "n": 666,
-          "mae": 9.191,
-          "mae_ci95": [
-            8.725,
-            9.689
-          ],
-          "rmse": 11.106,
-          "rmse_ci95": [
-            10.619,
-            11.601
-          ],
-          "bias": 7.089,
-          "bias_ci95": [
-            6.461,
-            7.707
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 10.286,
-              "bias": 8.657
+        "test_30": {
+          "air_c": {
+            "ecmwf_ifs025": {
+              "n": 282,
+              "mae": 1.637,
+              "mae_ci95": [
+                1.514,
+                1.765
+              ],
+              "rmse": 1.967,
+              "bias": -1.534
             },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 13.889,
-              "bias": 13.889
+            "gfs_seamless": {
+              "n": 282,
+              "mae": 1.799,
+              "mae_ci95": [
+                1.694,
+                1.912
+              ],
+              "rmse": 2.02,
+              "bias": -1.64
             },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 12.196,
-              "bias": 12.17
+            "icon_seamless": {
+              "n": 282,
+              "mae": 1.104,
+              "mae_ci95": [
+                1.013,
+                1.204
+              ],
+              "rmse": 1.393,
+              "bias": -0.9
             },
-            "evening_18_22": {
-              "n": 111,
-              "mae": 6.483,
-              "bias": 3.428
+            "ecmwf_ifs": {
+              "n": 282,
+              "mae": 1.353,
+              "mae_ci95": [
+                1.235,
+                1.472
+              ],
+              "rmse": 1.694,
+              "bias": -1.183
+            },
+            "persistence_3h": {
+              "n": 282,
+              "mae": 1.774,
+              "mae_ci95": [
+                1.608,
+                1.926
+              ],
+              "rmse": 2.307,
+              "bias": 0.003
+            },
+            "climatology_causal": {
+              "n": 282,
+              "mae": 2.199,
+              "mae_ci95": [
+                2.021,
+                2.357
+              ],
+              "rmse": 2.646,
+              "bias": 2.166
+            }
+          },
+          "rh": {
+            "ecmwf_ifs025": {
+              "n": 282,
+              "mae": 7.096,
+              "mae_ci95": [
+                6.49,
+                7.73
+              ],
+              "rmse": 9.046,
+              "bias": 5.388
+            },
+            "gfs_seamless": {
+              "n": 282,
+              "mae": 6.492,
+              "mae_ci95": [
+                5.855,
+                7.094
+              ],
+              "rmse": 8.166,
+              "bias": 1.675
+            },
+            "icon_seamless": {
+              "n": 282,
+              "mae": 5.606,
+              "mae_ci95": [
+                5.059,
+                6.164
+              ],
+              "rmse": 7.445,
+              "bias": 2.991
+            },
+            "ecmwf_ifs": {
+              "n": 282,
+              "mae": 6.632,
+              "mae_ci95": [
+                6.027,
+                7.239
+              ],
+              "rmse": 8.505,
+              "bias": 4.569
+            },
+            "persistence_3h": {
+              "n": 282,
+              "mae": 8.638,
+              "mae_ci95": [
+                7.818,
+                9.576
+              ],
+              "rmse": 11.672,
+              "bias": -0.015
+            },
+            "climatology_causal": {
+              "n": 282,
+              "mae": 11.608,
+              "mae_ci95": [
+                10.832,
+                12.41
+              ],
+              "rmse": 13.517,
+              "bias": -11.369
             }
           }
         },
-        "ecmwf_ifs025_day0": {
-          "n": 666,
-          "mae": 6.511,
-          "mae_ci95": [
-            6.049,
-            6.959
-          ],
-          "rmse": 8.749,
-          "rmse_ci95": [
-            8.241,
-            9.237
-          ],
-          "bias": 5.947,
-          "bias_ci95": [
-            5.458,
-            6.421
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 5.225,
-              "bias": 4.489
+        "all": {
+          "air_c": {
+            "ecmwf_ifs025": {
+              "n": 939,
+              "mae": 1.648,
+              "mae_ci95": [
+                1.586,
+                1.71
+              ],
+              "rmse": 1.985,
+              "bias": -1.546
             },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 1.173,
-              "bias": -0.399
+            "gfs_seamless": {
+              "n": 939,
+              "mae": 1.777,
+              "mae_ci95": [
+                1.72,
+                1.84
+              ],
+              "rmse": 2.044,
+              "bias": -1.638
             },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 2.688,
-              "bias": 2.259
+            "icon_seamless": {
+              "n": 939,
+              "mae": 1.208,
+              "mae_ci95": [
+                1.157,
+                1.261
+              ],
+              "rmse": 1.498,
+              "bias": -1.034
             },
-            "evening_18_22": {
-              "n": 111,
-              "mae": 7.446,
-              "bias": 6.914
-            }
-          }
-        },
-        "ecmwf_ifs025_prev_day1": {
-          "n": 666,
-          "mae": 6.604,
-          "mae_ci95": [
-            6.17,
-            7.033
-          ],
-          "rmse": 8.74,
-          "rmse_ci95": [
-            8.235,
-            9.203
-          ],
-          "bias": 4.807,
-          "bias_ci95": [
-            4.227,
-            5.37
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 4.554,
-              "bias": 2.504
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 2.089,
+            "ecmwf_ifs": {
+              "n": 939,
+              "mae": 1.387,
+              "mae_ci95": [
+                1.326,
+                1.448
+              ],
+              "rmse": 1.724,
               "bias": -1.208
             },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 3.25,
-              "bias": 1.384
+            "persistence_3h": {
+              "n": 938,
+              "mae": 1.596,
+              "mae_ci95": [
+                1.51,
+                1.685
+              ],
+              "rmse": 2.133,
+              "bias": 0.001
             },
-            "evening_18_22": {
-              "n": 111,
-              "mae": 8.824,
-              "bias": 6.914
+            "climatology_causal": {
+              "n": 939,
+              "mae": 2.802,
+              "mae_ci95": [
+                2.66,
+                2.955
+              ],
+              "rmse": 3.6,
+              "bias": 2.626
             }
-          }
-        },
-        "gfs_seamless_day0": {
-          "n": 666,
-          "mae": 7.216,
-          "mae_ci95": [
-            6.765,
-            7.706
-          ],
-          "rmse": 9.451,
-          "rmse_ci95": [
-            8.887,
-            10.072
-          ],
-          "bias": -5.817,
-          "bias_ci95": [
-            -6.385,
-            -5.265
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 9.936,
-              "bias": -9.864
+          },
+          "rh": {
+            "ecmwf_ifs025": {
+              "n": 938,
+              "mae": 7.023,
+              "mae_ci95": [
+                6.68,
+                7.368
+              ],
+              "rmse": 9.068,
+              "bias": 5.153
             },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 3.655,
-              "bias": -2.619
+            "gfs_seamless": {
+              "n": 938,
+              "mae": 5.537,
+              "mae_ci95": [
+                5.265,
+                5.821
+              ],
+              "rmse": 7.353,
+              "bias": 1.14
             },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 3.353,
-              "bias": 0.371
+            "icon_seamless": {
+              "n": 938,
+              "mae": 5.847,
+              "mae_ci95": [
+                5.546,
+                6.156
+              ],
+              "rmse": 7.64,
+              "bias": 3.397
             },
-            "evening_18_22": {
-              "n": 111,
-              "mae": 5.122,
-              "bias": -1.761
-            }
-          }
-        },
-        "gfs_seamless_prev_day1": {
-          "n": 666,
-          "mae": 9.359,
-          "mae_ci95": [
-            8.85,
-            9.921
-          ],
-          "rmse": 11.647,
-          "rmse_ci95": [
-            11.07,
-            12.233
-          ],
-          "bias": -8.32,
-          "bias_ci95": [
-            -8.944,
-            -7.747
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 13.246,
-              "bias": -13.196
+            "ecmwf_ifs": {
+              "n": 938,
+              "mae": 6.835,
+              "mae_ci95": [
+                6.483,
+                7.189
+              ],
+              "rmse": 8.809,
+              "bias": 4.407
             },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 4.583,
-              "bias": -3.321
+            "persistence_3h": {
+              "n": 936,
+              "mae": 7.384,
+              "mae_ci95": [
+                6.967,
+                7.82
+              ],
+              "rmse": 9.982,
+              "bias": 0.017
             },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 3.754,
-              "bias": -0.594
-            },
-            "evening_18_22": {
-              "n": 111,
-              "mae": 5.761,
-              "bias": -3.824
-            }
-          }
-        },
-        "icon_seamless_day0": {
-          "n": 666,
-          "mae": 16.52,
-          "mae_ci95": [
-            15.93,
-            17.052
-          ],
-          "rmse": 18.126,
-          "rmse_ci95": [
-            17.548,
-            18.659
-          ],
-          "bias": 16.514,
-          "bias_ci95": [
-            15.923,
-            17.047
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 14.621,
-              "bias": 14.6
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 9.94,
-              "bias": 9.94
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 13.013,
-              "bias": 13.013
-            },
-            "evening_18_22": {
-              "n": 111,
-              "mae": 21.874,
-              "bias": 21.874
-            }
-          }
-        },
-        "icon_seamless_prev_day1": {
-          "n": 666,
-          "mae": 15.784,
-          "mae_ci95": [
-            15.152,
-            16.384
-          ],
-          "rmse": 17.675,
-          "rmse_ci95": [
-            17.01,
-            18.307
-          ],
-          "bias": 15.683,
-          "bias_ci95": [
-            15.038,
-            16.295
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 14.132,
-              "bias": 13.939
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 9.655,
-              "bias": 9.655
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 12.112,
-              "bias": 12.112
-            },
-            "evening_18_22": {
-              "n": 111,
-              "mae": 20.716,
-              "bias": 20.716
+            "climatology_causal": {
+              "n": 938,
+              "mae": 16.604,
+              "mae_ci95": [
+                15.941,
+                17.339
+              ],
+              "rmse": 19.96,
+              "bias": -16.503
             }
           }
         }
       }
     },
-    "+60m": {
-      "air_c": {
-        "persistence": {
-          "n": 666,
-          "mae": 1.036,
-          "mae_ci95": [
-            0.974,
-            1.095
-          ],
-          "rmse": 1.28,
-          "rmse_ci95": [
-            1.208,
-            1.347
-          ],
-          "bias": -0.005,
-          "bias_ci95": [
-            -0.1,
-            0.092
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
+    "oct_dec": {
+      "chosen_model_on_train_70": "icon_seamless",
+      "train_70_air_c_mae": {
+        "ecmwf_ifs025": 1.69,
+        "gfs_seamless": 1.883,
+        "icon_seamless": 1.316,
+        "ecmwf_ifs": 2.029
+      },
+      "test_30_air_c_mae": {
+        "ecmwf_ifs025": 1.496,
+        "gfs_seamless": 2.052,
+        "icon_seamless": 1.167,
+        "ecmwf_ifs": 2.547
+      },
+      "split_cutoff_utc": "2026-11-26T06:00:00+00:00",
+      "splits": {
+        "train_70": {
+          "air_c": {
+            "ecmwf_ifs025": {
+              "n": 446,
+              "mae": 1.69,
+              "mae_ci95": [
+                1.582,
+                1.8
+              ],
+              "rmse": 2.055,
+              "bias": -0.369
+            },
+            "gfs_seamless": {
+              "n": 446,
+              "mae": 1.883,
+              "mae_ci95": [
+                1.781,
+                1.996
+              ],
+              "rmse": 2.252,
+              "bias": 0.076
+            },
+            "icon_seamless": {
+              "n": 446,
+              "mae": 1.316,
+              "mae_ci95": [
+                1.22,
+                1.415
+              ],
+              "rmse": 1.688,
+              "bias": -0.626
+            },
+            "ecmwf_ifs": {
+              "n": 446,
+              "mae": 2.029,
+              "mae_ci95": [
+                1.881,
+                2.182
+              ],
+              "rmse": 2.562,
+              "bias": 0.707
+            },
+            "persistence_3h": {
+              "n": 446,
+              "mae": 3.392,
+              "mae_ci95": [
+                3.155,
+                3.637
+              ],
+              "rmse": 4.216,
+              "bias": 0.004
+            },
+            "climatology_causal": {
+              "n": 446,
+              "mae": 2.886,
+              "mae_ci95": [
+                2.639,
+                3.13
+              ],
+              "rmse": 3.841,
+              "bias": 2.117
+            }
+          },
+          "rh": {
+            "ecmwf_ifs025": {
+              "n": 446,
+              "mae": 9.815,
+              "mae_ci95": [
+                9.011,
+                10.531
+              ],
+              "rmse": 12.804,
+              "bias": -5.848
+            },
+            "gfs_seamless": {
+              "n": 446,
+              "mae": 17.875,
+              "mae_ci95": [
+                16.539,
+                19.24
+              ],
+              "rmse": 23.011,
+              "bias": -16.292
+            },
+            "icon_seamless": {
+              "n": 446,
+              "mae": 8.651,
+              "mae_ci95": [
+                7.934,
+                9.384
+              ],
+              "rmse": 11.388,
+              "bias": -2.918
+            },
+            "ecmwf_ifs": {
+              "n": 446,
+              "mae": 15.2,
+              "mae_ci95": [
+                14.065,
+                16.275
+              ],
+              "rmse": 19.255,
+              "bias": -12.86
+            },
+            "persistence_3h": {
+              "n": 446,
+              "mae": 14.297,
+              "mae_ci95": [
+                13.223,
+                15.295
+              ],
+              "rmse": 17.897,
+              "bias": 0.012
+            },
+            "climatology_causal": {
+              "n": 446,
+              "mae": 9.891,
+              "mae_ci95": [
+                9.183,
+                10.552
+              ],
+              "rmse": 12.322,
+              "bias": 3.245
+            }
+          }
+        },
+        "test_30": {
+          "air_c": {
+            "ecmwf_ifs025": {
+              "n": 192,
+              "mae": 1.496,
+              "mae_ci95": [
+                1.36,
+                1.634
+              ],
+              "rmse": 1.788,
+              "bias": 1.122
+            },
+            "gfs_seamless": {
+              "n": 192,
+              "mae": 2.052,
+              "mae_ci95": [
+                1.881,
+                2.245
+              ],
+              "rmse": 2.429,
+              "bias": 1.214
+            },
+            "icon_seamless": {
+              "n": 192,
+              "mae": 1.167,
+              "mae_ci95": [
+                1.056,
+                1.293
+              ],
+              "rmse": 1.468,
+              "bias": -0.487
+            },
+            "ecmwf_ifs": {
+              "n": 192,
+              "mae": 2.547,
+              "mae_ci95": [
+                2.323,
+                2.773
+              ],
+              "rmse": 3.026,
+              "bias": 2.388
+            },
+            "persistence_3h": {
+              "n": 191,
+              "mae": 4.2,
+              "mae_ci95": [
+                3.749,
+                4.686
+              ],
+              "rmse": 5.383,
+              "bias": 0.106
+            },
+            "climatology_causal": {
+              "n": 192,
+              "mae": 4.309,
+              "mae_ci95": [
+                3.931,
+                4.691
+              ],
+              "rmse": 5.128,
+              "bias": 4.189
+            }
+          },
+          "rh": {
+            "ecmwf_ifs025": {
+              "n": 192,
+              "mae": 14.809,
+              "mae_ci95": [
+                13.611,
+                16.032
+              ],
+              "rmse": 17.195,
+              "bias": -14.562
+            },
+            "gfs_seamless": {
+              "n": 192,
+              "mae": 26.679,
+              "mae_ci95": [
+                24.58,
+                28.844
+              ],
+              "rmse": 30.903,
+              "bias": -26.562
+            },
+            "icon_seamless": {
+              "n": 192,
+              "mae": 6.803,
+              "mae_ci95": [
+                6.034,
+                7.748
+              ],
+              "rmse": 9.114,
+              "bias": -0.901
+            },
+            "ecmwf_ifs": {
+              "n": 192,
+              "mae": 20.573,
+              "mae_ci95": [
+                19.002,
+                22.177
+              ],
+              "rmse": 23.593,
+              "bias": -20.572
+            },
+            "persistence_3h": {
+              "n": 191,
+              "mae": 16.225,
+              "mae_ci95": [
+                14.459,
+                18.215
+              ],
+              "rmse": 21.068,
+              "bias": -0.307
+            },
+            "climatology_causal": {
+              "n": 192,
+              "mae": 8.509,
+              "mae_ci95": [
+                7.713,
+                9.456
+              ],
+              "rmse": 10.566,
+              "bias": 1.45
+            }
+          }
+        },
+        "all": {
+          "air_c": {
+            "ecmwf_ifs025": {
+              "n": 638,
+              "mae": 1.632,
+              "mae_ci95": [
+                1.549,
+                1.716
+              ],
+              "rmse": 1.978,
+              "bias": 0.08
+            },
+            "gfs_seamless": {
+              "n": 638,
+              "mae": 1.934,
+              "mae_ci95": [
+                1.841,
+                2.036
+              ],
+              "rmse": 2.307,
+              "bias": 0.418
+            },
+            "icon_seamless": {
+              "n": 638,
+              "mae": 1.271,
+              "mae_ci95": [
+                1.194,
+                1.357
+              ],
+              "rmse": 1.625,
+              "bias": -0.584
+            },
+            "ecmwf_ifs": {
+              "n": 638,
+              "mae": 2.185,
+              "mae_ci95": [
+                2.077,
+                2.311
+              ],
+              "rmse": 2.71,
+              "bias": 1.213
+            },
+            "persistence_3h": {
+              "n": 637,
+              "mae": 3.634,
+              "mae_ci95": [
+                3.421,
+                3.868
+              ],
+              "rmse": 4.597,
+              "bias": 0.034
+            },
+            "climatology_causal": {
+              "n": 638,
+              "mae": 3.314,
+              "mae_ci95": [
+                3.104,
+                3.516
+              ],
+              "rmse": 4.269,
+              "bias": 2.74
+            }
+          },
+          "rh": {
+            "ecmwf_ifs025": {
+              "n": 638,
+              "mae": 11.318,
+              "mae_ci95": [
+                10.598,
+                12.046
+              ],
+              "rmse": 14.268,
+              "bias": -8.471
+            },
+            "gfs_seamless": {
+              "n": 638,
+              "mae": 20.525,
+              "mae_ci95": [
+                19.318,
+                21.901
+              ],
+              "rmse": 25.643,
+              "bias": -19.383
+            },
+            "icon_seamless": {
+              "n": 638,
+              "mae": 8.095,
+              "mae_ci95": [
+                7.522,
+                8.66
+              ],
+              "rmse": 10.754,
+              "bias": -2.311
+            },
+            "ecmwf_ifs": {
+              "n": 638,
+              "mae": 16.817,
+              "mae_ci95": [
+                15.874,
+                17.78
+              ],
+              "rmse": 20.657,
+              "bias": -15.181
+            },
+            "persistence_3h": {
+              "n": 637,
+              "mae": 14.875,
+              "mae_ci95": [
+                14.02,
+                15.835
+              ],
+              "rmse": 18.904,
+              "bias": -0.083
+            },
+            "climatology_causal": {
+              "n": 638,
+              "mae": 9.475,
+              "mae_ci95": [
+                8.914,
+                10.074
+              ],
+              "rmse": 11.821,
+              "bias": 2.705
+            }
+          }
+        }
+      }
+    },
+    "overall": {
+      "chosen_model_on_train_70": "icon_seamless",
+      "train_70_air_c_mae": {
+        "ecmwf_ifs025": 1.698,
+        "gfs_seamless": 1.704,
+        "icon_seamless": 1.283,
+        "ecmwf_ifs": 1.594
+      },
+      "test_30_air_c_mae": {
+        "ecmwf_ifs025": 1.641,
+        "gfs_seamless": 1.725,
+        "icon_seamless": 1.187,
+        "ecmwf_ifs": 1.781
+      },
+      "split_cutoff_utc": null,
+      "splits": {
+        "train_70": {
+          "air_c": {
+            "ecmwf_ifs025": {
+              "n": 1427,
+              "mae": 1.698,
+              "mae_ci95": [
+                1.637,
+                1.751
+              ],
+              "rmse": 2.064,
+              "bias": -1.112
+            },
+            "gfs_seamless": {
+              "n": 1428,
+              "mae": 1.704,
+              "mae_ci95": [
+                1.643,
+                1.761
+              ],
+              "rmse": 2.059,
+              "bias": -0.69
+            },
+            "icon_seamless": {
+              "n": 1428,
+              "mae": 1.283,
+              "mae_ci95": [
+                1.238,
+                1.33
+              ],
+              "rmse": 1.608,
+              "bias": -0.8
+            },
+            "ecmwf_ifs": {
+              "n": 1427,
+              "mae": 1.594,
+              "mae_ci95": [
+                1.533,
+                1.656
+              ],
+              "rmse": 2.038,
+              "bias": -0.336
+            },
+            "persistence_3h": {
+              "n": 1437,
+              "mae": 2.599,
+              "mae_ci95": [
+                2.492,
+                2.699
+              ],
+              "rmse": 3.408,
+              "bias": -0.003
+            },
+            "climatology_causal": {
+              "n": 1399,
+              "mae": 2.832,
+              "mae_ci95": [
+                2.723,
+                2.962
+              ],
+              "rmse": 3.676,
+              "bias": 1.58
+            }
+          },
+          "rh": {
+            "ecmwf_ifs025": {
+              "n": 1426,
+              "mae": 8.403,
+              "mae_ci95": [
+                8.043,
+                8.749
+              ],
+              "rmse": 11.039,
+              "bias": 0.384
+            },
+            "gfs_seamless": {
+              "n": 1427,
+              "mae": 11.151,
+              "mae_ci95": [
+                10.534,
+                11.725
+              ],
+              "rmse": 16.01,
+              "bias": -7.516
+            },
+            "icon_seamless": {
+              "n": 1427,
+              "mae": 7.366,
+              "mae_ci95": [
+                7.053,
+                7.699
+              ],
+              "rmse": 9.78,
+              "bias": 1.769
+            },
+            "ecmwf_ifs": {
+              "n": 1426,
+              "mae": 10.196,
+              "mae_ci95": [
+                9.713,
+                10.661
+              ],
+              "rmse": 13.782,
+              "bias": -3.368
+            },
+            "persistence_3h": {
+              "n": 1435,
+              "mae": 10.604,
+              "mae_ci95": [
+                10.14,
+                11.027
+              ],
+              "rmse": 14.137,
+              "bias": 0.036
+            },
+            "climatology_causal": {
+              "n": 1398,
+              "mae": 13.896,
+              "mae_ci95": [
+                13.378,
+                14.449
+              ],
+              "rmse": 17.539,
+              "bias": -6.334
+            }
+          }
+        },
+        "test_30": {
+          "air_c": {
+            "ecmwf_ifs025": {
+              "n": 619,
+              "mae": 1.641,
+              "mae_ci95": [
+                1.549,
+                1.731
+              ],
+              "rmse": 1.965,
+              "bias": -0.714
+            },
+            "gfs_seamless": {
+              "n": 619,
+              "mae": 1.725,
+              "mae_ci95": [
+                1.638,
+                1.816
+              ],
+              "rmse": 2.046,
+              "bias": -0.548
+            },
+            "icon_seamless": {
+              "n": 619,
+              "mae": 1.187,
+              "mae_ci95": [
+                1.127,
+                1.259
+              ],
+              "rmse": 1.481,
+              "bias": -0.831
+            },
+            "ecmwf_ifs": {
+              "n": 619,
+              "mae": 1.781,
+              "mae_ci95": [
+                1.68,
+                1.895
+              ],
+              "rmse": 2.233,
+              "bias": -0.082
+            },
+            "persistence_3h": {
+              "n": 618,
+              "mae": 2.77,
+              "mae_ci95": [
+                2.569,
+                2.985
+              ],
+              "rmse": 3.752,
+              "bias": 0.035
+            },
+            "climatology_causal": {
+              "n": 619,
+              "mae": 2.664,
+              "mae_ci95": [
+                2.481,
+                2.831
+              ],
+              "rmse": 3.492,
+              "bias": 2.203
+            }
+          },
+          "rh": {
+            "ecmwf_ifs025": {
+              "n": 619,
+              "mae": 9.786,
+              "mae_ci95": [
+                9.23,
+                10.407
+              ],
+              "rmse": 12.34,
+              "bias": -0.818
+            },
+            "gfs_seamless": {
+              "n": 619,
+              "mae": 12.931,
+              "mae_ci95": [
+                11.873,
+                13.947
+              ],
+              "rmse": 18.604,
+              "bias": -8.404
+            },
+            "icon_seamless": {
+              "n": 619,
+              "mae": 6.434,
+              "mae_ci95": [
+                6.051,
+                6.871
+              ],
+              "rmse": 8.408,
+              "bias": 2.496
+            },
+            "ecmwf_ifs": {
+              "n": 619,
+              "mae": 11.216,
+              "mae_ci95": [
+                10.459,
+                12.025
+              ],
+              "rmse": 15.012,
+              "bias": -3.33
+            },
+            "persistence_3h": {
+              "n": 618,
+              "mae": 11.543,
+              "mae_ci95": [
+                10.739,
+                12.411
+              ],
+              "rmse": 15.663,
+              "bias": -0.109
+            },
+            "climatology_causal": {
+              "n": 619,
+              "mae": 10.407,
+              "mae_ci95": [
+                9.818,
+                10.964
+              ],
+              "rmse": 12.633,
+              "bias": -6.883
+            }
+          }
+        },
+        "all": {
+          "air_c": {
+            "ecmwf_ifs025": {
+              "n": 2046,
+              "mae": 1.681,
+              "mae_ci95": [
+                1.632,
+                1.726
+              ],
+              "rmse": 2.035,
+              "bias": -0.992
+            },
+            "gfs_seamless": {
+              "n": 2047,
+              "mae": 1.71,
+              "mae_ci95": [
+                1.659,
+                1.762
+              ],
+              "rmse": 2.056,
+              "bias": -0.647
+            },
+            "icon_seamless": {
+              "n": 2047,
+              "mae": 1.254,
+              "mae_ci95": [
+                1.214,
+                1.293
+              ],
+              "rmse": 1.57,
+              "bias": -0.81
+            },
+            "ecmwf_ifs": {
+              "n": 2046,
               "mae": 1.651,
-              "bias": -1.479
+              "mae_ci95": [
+                1.588,
+                1.707
+              ],
+              "rmse": 2.099,
+              "bias": -0.259
             },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 1.368,
-              "bias": -1.368
+            "persistence_3h": {
+              "n": 2055,
+              "mae": 2.65,
+              "mae_ci95": [
+                2.557,
+                2.754
+              ],
+              "rmse": 3.515,
+              "bias": 0.008
             },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 0.589,
-              "bias": 0.379
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 1.297,
-              "bias": 1.297
+            "climatology_causal": {
+              "n": 2018,
+              "mae": 2.78,
+              "mae_ci95": [
+                2.678,
+                2.889
+              ],
+              "rmse": 3.621,
+              "bias": 1.771
             }
-          }
-        },
-        "climatology": {
-          "n": 666,
-          "mae": 3.817,
-          "mae_ci95": [
-            3.635,
-            4.003
-          ],
-          "rmse": 4.55,
-          "rmse_ci95": [
-            4.385,
-            4.719
-          ],
-          "bias": -3.479,
-          "bias_ci95": [
-            -3.697,
-            -3.257
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 6.446,
-              "bias": -6.446
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 4.471,
-              "bias": -4.471
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.718,
-              "bias": -1.304
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 1.059,
-              "bias": 0.473
-            }
-          }
-        },
-        "ecmwf_ifs025_day0": {
-          "n": 666,
-          "mae": 1.24,
-          "mae_ci95": [
-            1.172,
-            1.307
-          ],
-          "rmse": 1.54,
-          "rmse_ci95": [
-            1.472,
-            1.608
-          ],
-          "bias": -1.203,
-          "bias_ci95": [
-            -1.274,
-            -1.13
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 1.136,
-              "bias": -1.112
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 0.27,
-              "bias": -0.154
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 0.497,
-              "bias": -0.469
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 1.234,
-              "bias": -1.155
-            }
-          }
-        },
-        "ecmwf_ifs025_prev_day1": {
-          "n": 666,
-          "mae": 1.241,
-          "mae_ci95": [
-            1.169,
-            1.312
-          ],
-          "rmse": 1.564,
-          "rmse_ci95": [
-            1.49,
-            1.636
-          ],
-          "bias": -1.12,
-          "bias_ci95": [
-            -1.202,
-            -1.033
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 0.944,
-              "bias": -0.876
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 0.326,
-              "bias": -0.04
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 0.54,
-              "bias": -0.312
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 1.402,
-              "bias": -1.209
-            }
-          }
-        },
-        "gfs_seamless_day0": {
-          "n": 666,
-          "mae": 1.331,
-          "mae_ci95": [
-            1.265,
-            1.408
-          ],
-          "rmse": 1.639,
-          "rmse_ci95": [
-            1.566,
-            1.717
-          ],
-          "bias": -1.242,
-          "bias_ci95": [
-            -1.328,
-            -1.17
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 0.459,
-              "bias": -0.089
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 0.925,
-              "bias": -0.915
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.133,
-              "bias": -1.11
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 2.54,
-              "bias": -2.537
-            }
-          }
-        },
-        "gfs_seamless_prev_day1": {
-          "n": 666,
-          "mae": 1.136,
-          "mae_ci95": [
-            1.076,
-            1.202
-          ],
-          "rmse": 1.417,
-          "rmse_ci95": [
-            1.349,
-            1.482
-          ],
-          "bias": -0.885,
-          "bias_ci95": [
-            -0.976,
-            -0.807
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 0.596,
-              "bias": 0.254
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 0.644,
-              "bias": -0.556
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 0.872,
-              "bias": -0.74
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 2.228,
-              "bias": -2.196
-            }
-          }
-        },
-        "icon_seamless_day0": {
-          "n": 666,
-          "mae": 2.499,
-          "mae_ci95": [
-            2.378,
-            2.608
-          ],
-          "rmse": 2.896,
-          "rmse_ci95": [
-            2.77,
-            3.011
-          ],
-          "bias": -2.496,
-          "bias_ci95": [
-            -2.606,
-            -2.375
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 2.139,
-              "bias": -2.136
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 1.108,
-              "bias": -1.108
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.282,
-              "bias": -1.271
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 2.979,
-              "bias": -2.979
-            }
-          }
-        },
-        "icon_seamless_prev_day1": {
-          "n": 666,
-          "mae": 2.467,
-          "mae_ci95": [
-            2.344,
-            2.584
-          ],
-          "rmse": 2.908,
-          "rmse_ci95": [
-            2.78,
-            3.03
-          ],
-          "bias": -2.462,
-          "bias_ci95": [
-            -2.58,
-            -2.339
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 2.174,
-              "bias": -2.173
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 1.076,
-              "bias": -1.069
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.108,
-              "bias": -1.092
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 2.935,
-              "bias": -2.935
-            }
-          }
-        }
-      },
-      "rh": {
-        "persistence": {
-          "n": 666,
-          "mae": 3.77,
-          "mae_ci95": [
-            3.551,
-            4.0
-          ],
-          "rmse": 4.817,
-          "rmse_ci95": [
-            4.555,
-            5.088
-          ],
-          "bias": 0.005,
-          "bias_ci95": [
-            -0.38,
-            0.362
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 5.621,
-              "bias": 4.95
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 4.679,
-              "bias": 4.679
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.688,
-              "bias": 0.062
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 4.786,
-              "bias": -4.768
-            }
-          }
-        },
-        "climatology": {
-          "n": 666,
-          "mae": 9.304,
-          "mae_ci95": [
-            8.83,
-            9.801
-          ],
-          "rmse": 11.232,
-          "rmse_ci95": [
-            10.712,
-            11.732
-          ],
-          "bias": 7.072,
-          "bias_ci95": [
-            6.41,
-            7.688
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 9.614,
-              "bias": 7.11
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 14.23,
-              "bias": 14.23
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 13.025,
-              "bias": 13.025
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 6.827,
-              "bias": 4.137
-            }
-          }
-        },
-        "ecmwf_ifs025_day0": {
-          "n": 666,
-          "mae": 6.574,
-          "mae_ci95": [
-            6.117,
-            7.005
-          ],
-          "rmse": 8.85,
-          "rmse_ci95": [
-            8.35,
-            9.345
-          ],
-          "bias": 5.931,
-          "bias_ci95": [
-            5.414,
-            6.425
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 6.007,
-              "bias": 5.164
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 1.286,
-              "bias": -0.381
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 2.429,
-              "bias": 1.857
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 6.705,
-              "bias": 6.062
-            }
-          }
-        },
-        "ecmwf_ifs025_prev_day1": {
-          "n": 666,
-          "mae": 6.694,
-          "mae_ci95": [
-            6.261,
-            7.156
-          ],
-          "rmse": 8.85,
-          "rmse_ci95": [
-            8.334,
-            9.324
-          ],
-          "bias": 4.781,
-          "bias_ci95": [
-            4.208,
-            5.338
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 5.114,
-              "bias": 3.057
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 2.25,
-              "bias": -1.321
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 2.946,
-              "bias": 1.0
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 8.161,
-              "bias": 6.018
-            }
-          }
-        },
-        "gfs_seamless_day0": {
-          "n": 666,
-          "mae": 7.329,
-          "mae_ci95": [
-            6.886,
-            7.806
-          ],
-          "rmse": 9.565,
-          "rmse_ci95": [
-            9.001,
-            10.168
-          ],
-          "bias": -5.818,
-          "bias_ci95": [
-            -6.401,
-            -5.277
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 10.921,
-              "bias": -10.864
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 3.905,
-              "bias": -3.048
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 3.571,
-              "bias": 0.018
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 5.018,
-              "bias": -1.018
-            }
-          }
-        },
-        "gfs_seamless_prev_day1": {
-          "n": 666,
-          "mae": 9.459,
-          "mae_ci95": [
-            8.952,
-            9.983
-          ],
-          "rmse": 11.762,
-          "rmse_ci95": [
-            11.21,
-            12.353
-          ],
-          "bias": -8.333,
-          "bias_ci95": [
-            -8.945,
-            -7.737
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 14.536,
-              "bias": -14.536
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 4.964,
-              "bias": -3.845
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 3.929,
-              "bias": -0.839
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 5.545,
-              "bias": -3.062
-            }
-          }
-        },
-        "icon_seamless_day0": {
-          "n": 666,
-          "mae": 16.545,
-          "mae_ci95": [
-            15.962,
-            17.116
-          ],
-          "rmse": 18.283,
-          "rmse_ci95": [
-            17.654,
-            18.837
-          ],
-          "bias": 16.527,
-          "bias_ci95": [
-            15.944,
-            17.099
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 14.943,
-              "bias": 14.871
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 10.119,
-              "bias": 10.119
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 11.696,
-              "bias": 11.696
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 21.429,
-              "bias": 21.429
-            }
-          }
-        },
-        "icon_seamless_prev_day1": {
-          "n": 666,
-          "mae": 15.802,
-          "mae_ci95": [
-            15.17,
-            16.431
-          ],
-          "rmse": 17.828,
-          "rmse_ci95": [
-            17.162,
-            18.482
-          ],
-          "bias": 15.688,
-          "bias_ci95": [
-            15.034,
-            16.341
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 14.507,
-              "bias": 14.179
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 9.857,
-              "bias": 9.857
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 10.964,
-              "bias": 10.964
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 20.0,
-              "bias": 20.0
-            }
-          }
-        }
-      }
-    },
-    "+120m": {
-      "air_c": {
-        "persistence": {
-          "n": 666,
-          "mae": 2.032,
-          "mae_ci95": [
-            1.913,
-            2.139
-          ],
-          "rmse": 2.469,
-          "rmse_ci95": [
-            2.338,
-            2.587
-          ],
-          "bias": -0.01,
-          "bias_ci95": [
-            -0.182,
-            0.184
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 2.868,
-              "bias": -2.362
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 3.205,
-              "bias": -3.205
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.027,
-              "bias": 0.237
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 2.699,
-              "bias": 2.699
-            }
-          }
-        },
-        "climatology": {
-          "n": 666,
-          "mae": 3.813,
-          "mae_ci95": [
-            3.618,
-            4.005
-          ],
-          "rmse": 4.548,
-          "rmse_ci95": [
-            4.363,
-            4.723
-          ],
-          "bias": -3.475,
-          "bias_ci95": [
-            -3.701,
-            -3.251
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 6.446,
-              "bias": -6.446
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 4.471,
-              "bias": -4.471
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.718,
-              "bias": -1.304
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 1.059,
-              "bias": 0.473
-            }
-          }
-        },
-        "ecmwf_ifs025_day0": {
-          "n": 666,
-          "mae": 1.238,
-          "mae_ci95": [
-            1.168,
-            1.308
-          ],
-          "rmse": 1.538,
-          "rmse_ci95": [
-            1.471,
-            1.606
-          ],
-          "bias": -1.201,
-          "bias_ci95": [
-            -1.275,
-            -1.129
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 1.136,
-              "bias": -1.112
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 0.27,
-              "bias": -0.154
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 0.497,
-              "bias": -0.469
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 1.234,
-              "bias": -1.155
-            }
-          }
-        },
-        "ecmwf_ifs025_prev_day1": {
-          "n": 666,
-          "mae": 1.237,
-          "mae_ci95": [
-            1.165,
-            1.311
-          ],
-          "rmse": 1.558,
-          "rmse_ci95": [
-            1.488,
-            1.629
-          ],
-          "bias": -1.116,
-          "bias_ci95": [
-            -1.196,
-            -1.031
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 0.944,
-              "bias": -0.876
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 0.326,
-              "bias": -0.04
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 0.54,
-              "bias": -0.312
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 1.402,
-              "bias": -1.209
-            }
-          }
-        },
-        "gfs_seamless_day0": {
-          "n": 666,
-          "mae": 1.335,
-          "mae_ci95": [
-            1.269,
-            1.411
-          ],
-          "rmse": 1.644,
-          "rmse_ci95": [
-            1.57,
-            1.724
-          ],
-          "bias": -1.246,
-          "bias_ci95": [
-            -1.331,
-            -1.17
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 0.459,
-              "bias": -0.089
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 0.925,
-              "bias": -0.915
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.133,
-              "bias": -1.11
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 2.54,
-              "bias": -2.537
-            }
-          }
-        },
-        "gfs_seamless_prev_day1": {
-          "n": 666,
-          "mae": 1.137,
-          "mae_ci95": [
-            1.076,
-            1.198
-          ],
-          "rmse": 1.418,
-          "rmse_ci95": [
-            1.353,
-            1.485
-          ],
-          "bias": -0.886,
-          "bias_ci95": [
-            -0.974,
-            -0.808
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 0.596,
-              "bias": 0.254
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 0.644,
-              "bias": -0.556
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 0.872,
-              "bias": -0.74
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 2.228,
-              "bias": -2.196
-            }
-          }
-        },
-        "icon_seamless_day0": {
-          "n": 666,
-          "mae": 2.506,
-          "mae_ci95": [
-            2.389,
-            2.622
-          ],
-          "rmse": 2.904,
-          "rmse_ci95": [
-            2.78,
-            3.024
-          ],
-          "bias": -2.503,
-          "bias_ci95": [
-            -2.621,
-            -2.386
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 2.139,
-              "bias": -2.136
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 1.108,
-              "bias": -1.108
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.282,
-              "bias": -1.271
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 2.979,
-              "bias": -2.979
-            }
-          }
-        },
-        "icon_seamless_prev_day1": {
-          "n": 666,
-          "mae": 2.471,
-          "mae_ci95": [
-            2.351,
-            2.592
-          ],
-          "rmse": 2.914,
-          "rmse_ci95": [
-            2.789,
-            3.039
-          ],
-          "bias": -2.466,
-          "bias_ci95": [
-            -2.589,
-            -2.346
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 2.174,
-              "bias": -2.173
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 1.076,
-              "bias": -1.069
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.108,
-              "bias": -1.092
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 2.935,
-              "bias": -2.935
-            }
-          }
-        }
-      },
-      "rh": {
-        "persistence": {
-          "n": 666,
-          "mae": 7.356,
-          "mae_ci95": [
-            6.97,
-            7.725
-          ],
-          "rmse": 9.012,
-          "rmse_ci95": [
-            8.58,
-            9.425
-          ],
-          "bias": 0.014,
-          "bias_ci95": [
-            -0.703,
-            0.661
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 10.35,
-              "bias": 7.836
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 10.369,
-              "bias": 10.345
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 3.339,
-              "bias": 1.625
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 9.277,
-              "bias": -9.277
-            }
-          }
-        },
-        "climatology": {
-          "n": 666,
-          "mae": 9.282,
-          "mae_ci95": [
-            8.81,
-            9.746
-          ],
-          "rmse": 11.214,
-          "rmse_ci95": [
-            10.694,
-            11.72
-          ],
-          "bias": 7.05,
-          "bias_ci95": [
-            6.39,
-            7.676
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 9.614,
-              "bias": 7.11
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 14.23,
-              "bias": 14.23
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 13.025,
-              "bias": 13.025
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 6.827,
-              "bias": 4.137
-            }
-          }
-        },
-        "ecmwf_ifs025_day0": {
-          "n": 666,
-          "mae": 6.547,
-          "mae_ci95": [
-            6.126,
-            7.017
-          ],
-          "rmse": 8.814,
-          "rmse_ci95": [
-            8.29,
-            9.326
-          ],
-          "bias": 5.904,
-          "bias_ci95": [
-            5.42,
-            6.397
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 6.007,
-              "bias": 5.164
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 1.286,
-              "bias": -0.381
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 2.429,
-              "bias": 1.857
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 6.705,
-              "bias": 6.062
-            }
-          }
-        },
-        "ecmwf_ifs025_prev_day1": {
-          "n": 666,
-          "mae": 6.668,
-          "mae_ci95": [
-            6.219,
-            7.107
-          ],
-          "rmse": 8.809,
-          "rmse_ci95": [
-            8.298,
-            9.309
-          ],
-          "bias": 4.737,
-          "bias_ci95": [
-            4.181,
-            5.288
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 5.114,
-              "bias": 3.057
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 2.25,
-              "bias": -1.321
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 2.946,
-              "bias": 1.0
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 8.161,
-              "bias": 6.018
-            }
-          }
-        },
-        "gfs_seamless_day0": {
-          "n": 666,
-          "mae": 7.33,
-          "mae_ci95": [
-            6.901,
-            7.803
-          ],
-          "rmse": 9.566,
-          "rmse_ci95": [
-            9.002,
-            10.168
-          ],
-          "bias": -5.82,
-          "bias_ci95": [
-            -6.353,
-            -5.284
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 10.921,
-              "bias": -10.864
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 3.905,
-              "bias": -3.048
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 3.571,
-              "bias": 0.018
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 5.018,
-              "bias": -1.018
-            }
-          }
-        },
-        "gfs_seamless_prev_day1": {
-          "n": 666,
-          "mae": 9.485,
-          "mae_ci95": [
-            8.988,
-            9.997
-          ],
-          "rmse": 11.781,
-          "rmse_ci95": [
-            11.25,
-            12.379
-          ],
-          "bias": -8.359,
-          "bias_ci95": [
-            -8.949,
-            -7.775
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 14.536,
-              "bias": -14.536
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 4.964,
-              "bias": -3.845
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 3.929,
-              "bias": -0.839
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 5.545,
-              "bias": -3.062
-            }
-          }
-        },
-        "icon_seamless_day0": {
-          "n": 666,
-          "mae": 16.589,
-          "mae_ci95": [
-            15.98,
-            17.207
-          ],
-          "rmse": 18.337,
-          "rmse_ci95": [
-            17.694,
-            18.981
-          ],
-          "bias": 16.571,
-          "bias_ci95": [
-            15.962,
-            17.192
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 14.943,
-              "bias": 14.871
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 10.119,
-              "bias": 10.119
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 11.696,
-              "bias": 11.696
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 21.429,
-              "bias": 21.429
-            }
-          }
-        },
-        "icon_seamless_prev_day1": {
-          "n": 666,
-          "mae": 15.833,
-          "mae_ci95": [
-            15.18,
-            16.475
-          ],
-          "rmse": 17.868,
-          "rmse_ci95": [
-            17.174,
-            18.526
-          ],
-          "bias": 15.719,
-          "bias_ci95": [
-            15.034,
-            16.386
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 14.507,
-              "bias": 14.179
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 9.857,
-              "bias": 9.857
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 10.964,
-              "bias": 10.964
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 20.0,
-              "bias": 20.0
-            }
-          }
-        }
-      }
-    },
-    "+180m": {
-      "air_c": {
-        "persistence": {
-          "n": 666,
-          "mae": 2.983,
-          "mae_ci95": [
-            2.826,
-            3.132
-          ],
-          "rmse": 3.559,
-          "rmse_ci95": [
-            3.381,
-            3.719
-          ],
-          "bias": -0.014,
-          "bias_ci95": [
-            -0.271,
-            0.265
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 3.57,
-              "bias": -2.611
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 5.443,
-              "bias": -5.443
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.521,
-              "bias": -0.404
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 3.973,
-              "bias": 3.973
-            }
-          }
-        },
-        "climatology": {
-          "n": 666,
-          "mae": 3.81,
-          "mae_ci95": [
-            3.615,
-            3.999
-          ],
-          "rmse": 4.545,
-          "rmse_ci95": [
-            4.361,
-            4.724
-          ],
-          "bias": -3.472,
-          "bias_ci95": [
-            -3.694,
-            -3.249
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 6.446,
-              "bias": -6.446
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 4.471,
-              "bias": -4.471
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.718,
-              "bias": -1.304
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 1.059,
-              "bias": 0.473
-            }
-          }
-        },
-        "ecmwf_ifs025_day0": {
-          "n": 666,
-          "mae": 1.236,
-          "mae_ci95": [
-            1.171,
-            1.309
-          ],
-          "rmse": 1.534,
-          "rmse_ci95": [
-            1.467,
-            1.606
-          ],
-          "bias": -1.198,
-          "bias_ci95": [
-            -1.275,
-            -1.13
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 1.136,
-              "bias": -1.112
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 0.27,
-              "bias": -0.154
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 0.497,
-              "bias": -0.469
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 1.234,
-              "bias": -1.155
-            }
-          }
-        },
-        "ecmwf_ifs025_prev_day1": {
-          "n": 666,
-          "mae": 1.232,
-          "mae_ci95": [
-            1.162,
-            1.304
-          ],
-          "rmse": 1.549,
-          "rmse_ci95": [
-            1.478,
-            1.618
-          ],
-          "bias": -1.111,
-          "bias_ci95": [
-            -1.194,
-            -1.031
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 0.944,
-              "bias": -0.876
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 0.326,
-              "bias": -0.04
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 0.54,
-              "bias": -0.312
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 1.402,
-              "bias": -1.209
-            }
-          }
-        },
-        "gfs_seamless_day0": {
-          "n": 666,
-          "mae": 1.337,
-          "mae_ci95": [
-            1.269,
-            1.412
-          ],
-          "rmse": 1.648,
-          "rmse_ci95": [
-            1.573,
-            1.725
-          ],
-          "bias": -1.248,
-          "bias_ci95": [
-            -1.333,
-            -1.169
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 0.459,
-              "bias": -0.089
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 0.925,
-              "bias": -0.915
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.133,
-              "bias": -1.11
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 2.54,
-              "bias": -2.537
-            }
-          }
-        },
-        "gfs_seamless_prev_day1": {
-          "n": 666,
-          "mae": 1.138,
-          "mae_ci95": [
-            1.075,
-            1.197
-          ],
-          "rmse": 1.419,
-          "rmse_ci95": [
-            1.355,
-            1.487
-          ],
-          "bias": -0.887,
-          "bias_ci95": [
-            -0.972,
-            -0.808
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 0.596,
-              "bias": 0.254
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 0.644,
-              "bias": -0.556
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 0.872,
-              "bias": -0.74
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 2.228,
-              "bias": -2.196
-            }
-          }
-        },
-        "icon_seamless_day0": {
-          "n": 666,
-          "mae": 2.512,
-          "mae_ci95": [
-            2.397,
-            2.629
-          ],
-          "rmse": 2.911,
-          "rmse_ci95": [
-            2.791,
-            3.037
-          ],
-          "bias": -2.509,
-          "bias_ci95": [
-            -2.626,
-            -2.393
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 2.139,
-              "bias": -2.136
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 1.108,
-              "bias": -1.108
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.282,
-              "bias": -1.271
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 2.979,
-              "bias": -2.979
-            }
-          }
-        },
-        "icon_seamless_prev_day1": {
-          "n": 666,
-          "mae": 2.478,
-          "mae_ci95": [
-            2.357,
-            2.599
-          ],
-          "rmse": 2.924,
-          "rmse_ci95": [
-            2.804,
-            3.049
-          ],
-          "bias": -2.473,
-          "bias_ci95": [
-            -2.595,
-            -2.352
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 2.174,
-              "bias": -2.173
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 1.076,
-              "bias": -1.069
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 1.108,
-              "bias": -1.092
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 2.935,
-              "bias": -2.935
-            }
-          }
-        }
-      },
-      "rh": {
-        "persistence": {
-          "n": 666,
-          "mae": 10.715,
-          "mae_ci95": [
-            10.164,
-            11.267
-          ],
-          "rmse": 12.821,
-          "rmse_ci95": [
-            12.229,
-            13.386
-          ],
-          "bias": 0.024,
-          "bias_ci95": [
-            -0.987,
-            0.93
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 13.25,
-              "bias": 8.664
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 17.25,
-              "bias": 17.226
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 5.643,
-              "bias": 4.446
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 12.705,
-              "bias": -12.705
-            }
-          }
-        },
-        "climatology": {
-          "n": 666,
-          "mae": 9.266,
-          "mae_ci95": [
-            8.792,
-            9.774
-          ],
-          "rmse": 11.2,
-          "rmse_ci95": [
-            10.67,
-            11.714
-          ],
-          "bias": 7.034,
-          "bias_ci95": [
-            6.393,
-            7.67
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 9.614,
-              "bias": 7.11
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 14.23,
-              "bias": 14.23
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 13.025,
-              "bias": 13.025
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 6.827,
-              "bias": 4.137
-            }
-          }
-        },
-        "ecmwf_ifs025_day0": {
-          "n": 666,
-          "mae": 6.527,
-          "mae_ci95": [
-            6.082,
-            6.978
-          ],
-          "rmse": 8.788,
-          "rmse_ci95": [
-            8.286,
-            9.302
-          ],
-          "bias": 5.884,
-          "bias_ci95": [
-            5.42,
-            6.377
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 6.007,
-              "bias": 5.164
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 1.286,
-              "bias": -0.381
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 2.429,
-              "bias": 1.857
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 6.705,
-              "bias": 6.062
-            }
-          }
-        },
-        "ecmwf_ifs025_prev_day1": {
-          "n": 666,
-          "mae": 6.649,
-          "mae_ci95": [
-            6.221,
-            7.104
-          ],
-          "rmse": 8.783,
-          "rmse_ci95": [
-            8.278,
-            9.289
-          ],
-          "bias": 4.703,
-          "bias_ci95": [
-            4.168,
-            5.246
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 5.114,
-              "bias": 3.057
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 2.25,
-              "bias": -1.321
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 2.946,
-              "bias": 1.0
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 8.161,
-              "bias": 6.018
-            }
-          }
-        },
-        "gfs_seamless_day0": {
-          "n": 666,
-          "mae": 7.333,
-          "mae_ci95": [
-            6.887,
-            7.773
-          ],
-          "rmse": 9.567,
-          "rmse_ci95": [
-            8.979,
-            10.129
-          ],
-          "bias": -5.823,
-          "bias_ci95": [
-            -6.36,
-            -5.296
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 10.921,
-              "bias": -10.864
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 3.905,
-              "bias": -3.048
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 3.571,
-              "bias": 0.018
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 5.018,
-              "bias": -1.018
-            }
-          }
-        },
-        "gfs_seamless_prev_day1": {
-          "n": 666,
-          "mae": 9.494,
-          "mae_ci95": [
-            8.968,
-            10.015
-          ],
-          "rmse": 11.787,
-          "rmse_ci95": [
-            11.214,
-            12.387
-          ],
-          "bias": -8.368,
-          "bias_ci95": [
-            -8.964,
-            -7.784
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 14.536,
-              "bias": -14.536
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 4.964,
-              "bias": -3.845
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 3.929,
-              "bias": -0.839
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 5.545,
-              "bias": -3.062
-            }
-          }
-        },
-        "icon_seamless_day0": {
-          "n": 666,
-          "mae": 16.628,
-          "mae_ci95": [
-            16.049,
-            17.251
-          ],
-          "rmse": 18.384,
-          "rmse_ci95": [
-            17.808,
-            19.009
-          ],
-          "bias": 16.61,
-          "bias_ci95": [
-            16.021,
-            17.242
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 14.943,
-              "bias": 14.871
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 10.119,
-              "bias": 10.119
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 11.696,
-              "bias": 11.696
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 21.429,
-              "bias": 21.429
-            }
-          }
-        },
-        "icon_seamless_prev_day1": {
-          "n": 666,
-          "mae": 15.865,
-          "mae_ci95": [
-            15.222,
-            16.523
-          ],
-          "rmse": 17.895,
-          "rmse_ci95": [
-            17.239,
-            18.576
-          ],
-          "bias": 15.751,
-          "bias_ci95": [
-            15.122,
-            16.396
-          ],
-          "by_time_of_day": {
-            "morning_06_11": {
-              "n": 140,
-              "mae": 14.507,
-              "bias": 14.179
-            },
-            "midday_11_14": {
-              "n": 84,
-              "mae": 9.857,
-              "bias": 9.857
-            },
-            "afternoon_14_18": {
-              "n": 112,
-              "mae": 10.964,
-              "bias": 10.964
-            },
-            "evening_18_22": {
-              "n": 112,
-              "mae": 20.0,
-              "bias": 20.0
+          },
+          "rh": {
+            "ecmwf_ifs025": {
+              "n": 2045,
+              "mae": 8.822,
+              "mae_ci95": [
+                8.536,
+                9.141
+              ],
+              "rmse": 11.449,
+              "bias": 0.02
+            },
+            "gfs_seamless": {
+              "n": 2046,
+              "mae": 11.69,
+              "mae_ci95": [
+                11.167,
+                12.181
+              ],
+              "rmse": 16.837,
+              "bias": -7.785
+            },
+            "icon_seamless": {
+              "n": 2046,
+              "mae": 7.084,
+              "mae_ci95": [
+                6.86,
+                7.342
+              ],
+              "rmse": 9.386,
+              "bias": 1.989
+            },
+            "ecmwf_ifs": {
+              "n": 2045,
+              "mae": 10.505,
+              "mae_ci95": [
+                10.058,
+                10.881
+              ],
+              "rmse": 14.165,
+              "bias": -3.357
+            },
+            "persistence_3h": {
+              "n": 2053,
+              "mae": 10.887,
+              "mae_ci95": [
+                10.484,
+                11.292
+              ],
+              "rmse": 14.613,
+              "bias": -0.007
+            },
+            "climatology_causal": {
+              "n": 2017,
+              "mae": 12.825,
+              "mae_ci95": [
+                12.368,
+                13.25
+              ],
+              "rmse": 16.192,
+              "bias": -6.502
             }
           }
         }

@@ -224,6 +224,10 @@ class InjectedWeatherService:
         w.air_c += temp_delta
         return w
 
+    def uncertainty_at(self, when: datetime, scenario: str = "live", temp_delta: float = 0.0) -> dict | None:
+        """No ensemble forecast exists for injected historical weather."""
+        return None
+
 
 _eval_twin: HeatTwin | None = None
 

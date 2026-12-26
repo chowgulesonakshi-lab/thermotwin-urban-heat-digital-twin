@@ -1,10 +1,16 @@
 {
-  "status": "skipped_setup_blocked",
-  "label": "comparison with an established model",
+  "status": "not_available",
+  "label": "model comparison (not accuracy against measurements)",
   "patch_size_m": [
     300,
     300
   ],
-  "reason": "Optional dependency `umep-solweig` is not installed (No module named 'umep_solweig'). Installing `umep-solweig==2026.0.1` on Windows Python 3.14 requires compiling `gdal>=3.10.1` from source (no cp314 wheel on PyPI and no system GDAL/OSGeo4W SDK installed). Time-boxed per sprint rules.",
-  "proposed_next_step": "Run in a conda/OSGeo4W environment with `conda install -c conda-forge gdal rasterio` and `pip install umep-solweig`."
+  "errors_observed": {
+    "umep_solweig_import": "ModuleNotFoundError(\"No module named 'umep_solweig'\")",
+    "gdal_binary_wheel_check": "pip install --no-deps --only-binary=:all: gdal -> ERROR: Could not find a version that satisfies the requirement gdal (from versions: none) / ERROR: No matching distribution found for gdal (Windows cp314)",
+    "solweig_gpu_runtime_audit": "solweig-gpu==2.0.1 omits gdal from install_requires, but imports osgeo/gdal at runtime in solweig_gpu/{preprocessor,shadow,solweig,utci_process,walls_aspect}.py",
+    "system_tools_check": "where.exe conda qgis mamba -> not found; C:\\OSGeo4W -> False; C:\\Program Files\\QGIS* -> False"
+  },
+  "reason": "Both umep-solweig (2026.0.1) and solweig-gpu (2.0.1) require native GDAL/osgeo bindings, which have no cp314 Windows wheel and require OSGeo4W/conda/QGIS not present on this machine.",
+  "proposed_next_step": "Run in a conda/OSGeo4W environment with `conda install -c conda-forge gdal rasterio` and `pip install umep-solweig`, on a 300 m x 300 m patch for a hot clear April/May day."
 }

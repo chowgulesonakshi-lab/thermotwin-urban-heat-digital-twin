@@ -1,0 +1,9 @@
+lead,metric,n,mae,mae_ci_lo,mae_ci_hi,rmse,bias_removed_rmse,bias
+nwp_day0_0_23h,city_level_feels_c,112,0.664,0.554,0.795,0.919,0.737,-0.548
+nwp_day0_0_23h,street_mean_c,112,0.641,0.54,0.748,0.864,0.747,-0.434
+nwp_day0_0_23h,street_max_c,112,0.635,0.537,0.74,0.849,0.734,-0.426
+nwp_day0_0_23h,pct_above_high,112,2.261,1.642,2.917,4.067,3.778,-1.505
+nwp_prev_day1_24_47h,city_level_feels_c,112,0.704,0.599,0.811,0.923,0.791,-0.475
+nwp_prev_day1_24_47h,street_mean_c,112,0.691,0.601,0.788,0.87,0.795,-0.354
+nwp_prev_day1_24_47h,street_max_c,112,0.685,0.596,0.777,0.859,0.783,-0.353
+nwp_prev_day1_24_47h,pct_above_high,112,2.526,1.848,3.304,4.594,4.446,-1.16

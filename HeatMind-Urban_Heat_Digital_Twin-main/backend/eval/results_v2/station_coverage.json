@@ -1,0 +1,149 @@
+{
+  "station": {
+    "id": "43063",
+    "name": "IMD Poona / Shivajinagar",
+    "lat": 18.5333,
+    "lon": 73.85,
+    "elevation_m": 555,
+    "distance_from_zone_center_km": 7.32,
+    "source": "Ogimet SYNOP AAXX archive (raw station reports, no model-filled or interpolated values)",
+    "rh_method": "Derived from dry-bulb T (1snTTT) and dewpoint Td (2snTdTdTd) via Magnus-Tetens"
+  },
+  "vapo_audit": {
+    "icao": "VAPO",
+    "name": "Pune Airport / Lohogaon Aerodrome",
+    "lat": 18.5821,
+    "lon": 73.9197,
+    "elevation_m": 591.9,
+    "distance_from_zone_center_km": 15.16,
+    "iem_asos_2026_04_01_to_12_24_rows": 1,
+    "iem_asos_2025_04_01_to_04_10_rows": 0,
+    "ogimet_synop_43064_2026_04_01_to_04_05_rows": 0,
+    "noaa_ghcnh_2026_rows": 9,
+    "meteostat_model_false_2026_rows": 1,
+    "status": "unusable_sparse_public_archive"
+  },
+  "period_utc": [
+    "2026-04-01T00:00:00+00:00",
+    "2026-12-23T21:00:00+00:00"
+  ],
+  "total_expected_3h_slots": 2136,
+  "total_observed_air_c": 2058,
+  "total_missing_air_c": 78,
+  "overall_coverage_pct": 96.3,
+  "by_month": {
+    "2026-04": {
+      "expected": 239,
+      "observed_air_c": 238,
+      "observed_rh": 238,
+      "missing_air_c": 1,
+      "coverage_pct": 99.6
+    },
+    "2026-05": {
+      "expected": 248,
+      "observed_air_c": 243,
+      "observed_rh": 243,
+      "missing_air_c": 5,
+      "coverage_pct": 98.0
+    },
+    "2026-06": {
+      "expected": 240,
+      "observed_air_c": 236,
+      "observed_rh": 236,
+      "missing_air_c": 4,
+      "coverage_pct": 98.3
+    },
+    "2026-07": {
+      "expected": 248,
+      "observed_air_c": 228,
+      "observed_rh": 228,
+      "missing_air_c": 20,
+      "coverage_pct": 91.9
+    },
+    "2026-08": {
+      "expected": 248,
+      "observed_air_c": 240,
+      "observed_rh": 239,
+      "missing_air_c": 8,
+      "coverage_pct": 96.8
+    },
+    "2026-09": {
+      "expected": 240,
+      "observed_air_c": 235,
+      "observed_rh": 235,
+      "missing_air_c": 5,
+      "coverage_pct": 97.9
+    },
+    "2026-10": {
+      "expected": 248,
+      "observed_air_c": 244,
+      "observed_rh": 244,
+      "missing_air_c": 4,
+      "coverage_pct": 98.4
+    },
+    "2026-11": {
+      "expected": 240,
+      "observed_air_c": 237,
+      "observed_rh": 237,
+      "missing_air_c": 3,
+      "coverage_pct": 98.8
+    },
+    "2026-12": {
+      "expected": 185,
+      "observed_air_c": 157,
+      "observed_rh": 157,
+      "missing_air_c": 28,
+      "coverage_pct": 84.9
+    }
+  },
+  "by_hour_ist": {
+    "02:30 IST": {
+      "expected": 267,
+      "observed": 251,
+      "missing": 16,
+      "coverage_pct": 94.0
+    },
+    "05:30 IST": {
+      "expected": 267,
+      "observed": 255,
+      "missing": 12,
+      "coverage_pct": 95.5
+    },
+    "08:30 IST": {
+      "expected": 267,
+      "observed": 258,
+      "missing": 9,
+      "coverage_pct": 96.6
+    },
+    "11:30 IST": {
+      "expected": 267,
+      "observed": 258,
+      "missing": 9,
+      "coverage_pct": 96.6
+    },
+    "14:30 IST": {
+      "expected": 267,
+      "observed": 257,
+      "missing": 10,
+      "coverage_pct": 96.3
+    },
+    "17:30 IST": {
+      "expected": 267,
+      "observed": 260,
+      "missing": 7,
+      "coverage_pct": 97.4
+    },
+    "20:30 IST": {
+      "expected": 267,
+      "observed": 260,
+      "missing": 7,
+      "coverage_pct": 97.4
+    },
+    "23:30 IST": {
+      "expected": 267,
+      "observed": 259,
+      "missing": 8,
+      "coverage_pct": 97.0
+    }
+  }
+}

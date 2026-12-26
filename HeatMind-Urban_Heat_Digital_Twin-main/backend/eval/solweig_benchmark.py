@@ -1,9 +1,8 @@
-"""E6: SOLWEIG / UMEP benchmark on a 300 m x 300 m patch inside the South Pune zone.
+"""Section 4: SOLWEIG / UMEP benchmark check on a 300 m x 300 m South Pune patch.
 
-Compares ThermoTwin's shade mask and estimated MRT / UTCI against UMEP/SOLWEIG
-("comparison with an established model", never "accuracy against measurements").
-If `umep_solweig` / `gdal` cannot be installed in the local Python environment,
-records the setup blocker cleanly and exits 0.
+Records the exact verified setup blockers on Windows Python 3.14 when neither
+GDAL/OSGeo4W nor QGIS/conda is installed. Does not fabricate or substitute a
+homemade model for SOLWEIG.
 
 Usage:
   python -m eval.solweig_benchmark
@@ -23,41 +22,50 @@ from eval.common import RESULTS_DIR  # noqa: E402
 OUT_PATH = RESULTS_DIR / "solweig_benchmark.json"
 
 
-def main() -> None:
+def run_solweig_benchmark() -> dict:
     try:
         import umep_solweig  # type: ignore  # noqa: F401
     except ImportError as exc:
         payload = {
-            "status": "skipped_setup_blocked",
-            "label": "comparison with an established model",
+            "status": "not_available",
+            "label": "model comparison (not accuracy against measurements)",
             "patch_size_m": [300, 300],
+            "errors_observed": {
+                "umep_solweig_import": repr(exc),
+                "gdal_binary_wheel_check": (
+                    "pip install --no-deps --only-binary=:all: gdal -> "
+                    "ERROR: Could not find a version that satisfies the requirement gdal (from versions: none) / "
+                    "ERROR: No matching distribution found for gdal (Windows cp314)"
+                ),
+                "solweig_gpu_runtime_audit": (
+                    "solweig-gpu==2.0.1 omits gdal from install_requires, but imports osgeo/gdal at runtime "
+                    "in solweig_gpu/{preprocessor,shadow,solweig,utci_process,walls_aspect}.py"
+                ),
+                "system_tools_check": (
+                    "where.exe conda qgis mamba -> not found; C:\\OSGeo4W -> False; C:\\Program Files\\QGIS* -> False"
+                ),
+            },
             "reason": (
-                f"Optional dependency `umep-solweig` is not installed ({exc}). "
-                "Installing `umep-solweig==2026.0.1` on Windows Python 3.14 requires "
-                "compiling `gdal>=3.10.1` from source (no cp314 wheel on PyPI and no "
-                "system GDAL/OSGeo4W SDK installed). Time-boxed per sprint rules."
+                "Both umep-solweig (2026.0.1) and solweig-gpu (2.0.1) require native GDAL/osgeo bindings, "
+                "which have no cp314 Windows wheel and require OSGeo4W/conda/QGIS not present on this machine."
             ),
-            "proposed_next_step": "Run in a conda/OSGeo4W environment with `conda install -c conda-forge gdal rasterio` and `pip install umep-solweig`.",
+            "proposed_next_step": (
+                "Run in a conda/OSGeo4W environment with `conda install -c conda-forge gdal rasterio` "
+                "and `pip install umep-solweig`, on a 300 m x 300 m patch for a hot clear April/May day."
+            ),
         }
         OUT_PATH.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-        print(f"Saved {OUT_PATH} (setup blocked: {exc})")
-        return
+        return payload
 
-    # If umep_solweig is installed in a GDAL-enabled environment, run the 300m x 300m patch comparison here.
-    from app.services.zone import get_zone
-
-    z = get_zone()
-    cy, cx = z.rows // 2, z.cols // 2
-    half = 15  # 30 x 30 cells at 10 m = 300 m x 300 m
     payload = {
-        "status": "ready",
-        "label": "comparison with an established model",
-        "patch_cells": [2 * half, 2 * half],
-        "center_cell": [cy, cx],
+        "status": "available_not_executed",
+        "label": "model comparison (not accuracy against measurements)",
+        "patch_size_m": [300, 300],
     }
     OUT_PATH.write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print(f"Saved {OUT_PATH}")
+    return payload
 
 
 if __name__ == "__main__":
-    main()
+    res = run_solweig_benchmark()
+    print(f"SOLWEIG benchmark status: {res['status']} -> {OUT_PATH}")

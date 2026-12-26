@@ -1,0 +1,12 @@
+{
+  "generated_by": "python -m eval.run_all",
+  "results_md": "C:\\Devang\\VScode\\vscode\\Hackathon\\thermotwin-urban-heat-digital-twin\\RESULTS.md",
+  "sections_status": {
+    "1_station_obs": "PASS",
+    "2_forecasts_as_issued": "PASS",
+    "3_hot_season_full_period": "PASS",
+    "4a_bias_correction": "PASS",
+    "4b_solweig": "not_available",
+    "5_landsat_tidy": "PASS"
+  }
+}

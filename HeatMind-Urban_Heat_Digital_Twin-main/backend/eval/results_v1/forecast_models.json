@@ -1,0 +1,1256 @@
+{
+  "station": {
+    "id": "43063",
+    "name": "IMD Poona / Shivajinagar",
+    "lat": 18.5333,
+    "lon": 73.85,
+    "distance_from_zone_center_km": 7.3,
+    "source": "Ogimet SYNOP archive (real station reports, no model-filled values)",
+    "expected_3h_slots": 2128,
+    "observed_3h_slots": 1438,
+    "missing_3h_slots": 690
+  },
+  "period_utc": [
+    "2026-04-01",
+    "2026-12-22"
+  ],
+  "publication_delay_h": 5.0,
+  "heldout_split_utc": "2026-11-12T21:00:00+00:00",
+  "n_eval_records": 2469,
+  "n_hot_months_records": 58,
+  "n_heldout_records": 741,
+  "winner_heldout_air_c": "icon_global",
+  "mean_air_c_mae_overall": {
+    "ecmwf_ifs025": 1.523,
+    "gfs_seamless": 2.2,
+    "icon_global": 1.066,
+    "gem_global": 1.378,
+    "ukmo_seamless": 1.722
+  },
+  "mean_air_c_mae_hot_apr_may": {
+    "ecmwf_ifs025": 1.515,
+    "gfs_seamless": 0.703,
+    "icon_global": 1.073,
+    "gem_global": null,
+    "ukmo_seamless": 0.973
+  },
+  "mean_air_c_mae_heldout_30pct": {
+    "ecmwf_ifs025": 2.014,
+    "gfs_seamless": 3.775,
+    "icon_global": 1.206,
+    "gem_global": 1.479,
+    "ukmo_seamless": 2.57
+  },
+  "overall": {
+    "air_c": {
+      "+1h": {
+        "ecmwf_ifs025": {
+          "n": 843,
+          "mae": 1.512,
+          "rmse": 1.935,
+          "bias": 0.282
+        },
+        "gfs_seamless": {
+          "n": 793,
+          "mae": 2.194,
+          "rmse": 3.147,
+          "bias": 1.714
+        },
+        "icon_global": {
+          "n": 839,
+          "mae": 1.068,
+          "rmse": 1.432,
+          "bias": -0.07
+        },
+        "gem_global": {
+          "n": 822,
+          "mae": 1.373,
+          "rmse": 1.74,
+          "bias": -1.068
+        },
+        "ukmo_seamless": {
+          "n": 831,
+          "mae": 1.751,
+          "rmse": 2.356,
+          "bias": 0.887
+        },
+        "persistence": {
+          "n": 837,
+          "mae": 2.923,
+          "rmse": 3.876,
+          "bias": -0.081
+        },
+        "climatology": {
+          "n": 843,
+          "mae": 2.289,
+          "rmse": 2.807,
+          "bias": -0.8
+        }
+      },
+      "+2h": {
+        "ecmwf_ifs025": {
+          "n": 813,
+          "mae": 1.529,
+          "rmse": 1.951,
+          "bias": 0.274
+        },
+        "gfs_seamless": {
+          "n": 766,
+          "mae": 2.203,
+          "rmse": 3.161,
+          "bias": 1.71
+        },
+        "icon_global": {
+          "n": 809,
+          "mae": 1.065,
+          "rmse": 1.434,
+          "bias": -0.076
+        },
+        "gem_global": {
+          "n": 793,
+          "mae": 1.381,
+          "rmse": 1.757,
+          "bias": -1.083
+        },
+        "ukmo_seamless": {
+          "n": 801,
+          "mae": 1.708,
+          "rmse": 2.318,
+          "bias": 0.892
+        },
+        "persistence": {
+          "n": 807,
+          "mae": 2.888,
+          "rmse": 3.837,
+          "bias": -0.022
+        },
+        "climatology": {
+          "n": 813,
+          "mae": 2.308,
+          "rmse": 2.826,
+          "bias": -0.794
+        }
+      },
+      "+3h": {
+        "ecmwf_ifs025": {
+          "n": 813,
+          "mae": 1.529,
+          "rmse": 1.951,
+          "bias": 0.274
+        },
+        "gfs_seamless": {
+          "n": 766,
+          "mae": 2.203,
+          "rmse": 3.161,
+          "bias": 1.71
+        },
+        "icon_global": {
+          "n": 809,
+          "mae": 1.065,
+          "rmse": 1.434,
+          "bias": -0.076
+        },
+        "gem_global": {
+          "n": 793,
+          "mae": 1.381,
+          "rmse": 1.757,
+          "bias": -1.083
+        },
+        "ukmo_seamless": {
+          "n": 801,
+          "mae": 1.708,
+          "rmse": 2.318,
+          "bias": 0.892
+        },
+        "persistence": {
+          "n": 811,
+          "mae": 2.922,
+          "rmse": 3.893,
+          "bias": -0.025
+        },
+        "climatology": {
+          "n": 813,
+          "mae": 2.308,
+          "rmse": 2.826,
+          "bias": -0.794
+        }
+      }
+    },
+    "rh": {
+      "+1h": {
+        "ecmwf_ifs025": {
+          "n": 842,
+          "mae": 9.608,
+          "rmse": 12.588,
+          "bias": -3.497
+        },
+        "gfs_seamless": {
+          "n": 792,
+          "mae": 18.904,
+          "rmse": 25.11,
+          "bias": -18.253
+        },
+        "icon_global": {
+          "n": 838,
+          "mae": 6.844,
+          "rmse": 9.069,
+          "bias": 0.396
+        },
+        "gem_global": {
+          "n": 812,
+          "mae": 8.933,
+          "rmse": 11.238,
+          "bias": -0.45
+        },
+        "ukmo_seamless": {
+          "n": 830,
+          "mae": 11.117,
+          "rmse": 14.663,
+          "bias": -8.588
+        },
+        "persistence": {
+          "n": 835,
+          "mae": 12.344,
+          "rmse": 16.36,
+          "bias": 0.409
+        },
+        "climatology": {
+          "n": 842,
+          "mae": 12.317,
+          "rmse": 14.96,
+          "bias": -0.207
+        }
+      },
+      "+2h": {
+        "ecmwf_ifs025": {
+          "n": 812,
+          "mae": 9.768,
+          "rmse": 12.733,
+          "bias": -3.53
+        },
+        "gfs_seamless": {
+          "n": 765,
+          "mae": 18.958,
+          "rmse": 25.226,
+          "bias": -18.336
+        },
+        "icon_global": {
+          "n": 808,
+          "mae": 6.831,
+          "rmse": 9.021,
+          "bias": 0.356
+        },
+        "gem_global": {
+          "n": 783,
+          "mae": 8.997,
+          "rmse": 11.316,
+          "bias": -0.594
+        },
+        "ukmo_seamless": {
+          "n": 800,
+          "mae": 11.239,
+          "rmse": 14.832,
+          "bias": -8.803
+        },
+        "persistence": {
+          "n": 805,
+          "mae": 12.126,
+          "rmse": 16.108,
+          "bias": 0.173
+        },
+        "climatology": {
+          "n": 812,
+          "mae": 12.222,
+          "rmse": 14.867,
+          "bias": -0.265
+        }
+      },
+      "+3h": {
+        "ecmwf_ifs025": {
+          "n": 812,
+          "mae": 9.768,
+          "rmse": 12.733,
+          "bias": -3.53
+        },
+        "gfs_seamless": {
+          "n": 765,
+          "mae": 18.958,
+          "rmse": 25.226,
+          "bias": -18.336
+        },
+        "icon_global": {
+          "n": 808,
+          "mae": 6.831,
+          "rmse": 9.021,
+          "bias": 0.356
+        },
+        "gem_global": {
+          "n": 783,
+          "mae": 8.997,
+          "rmse": 11.316,
+          "bias": -0.594
+        },
+        "ukmo_seamless": {
+          "n": 800,
+          "mae": 11.239,
+          "rmse": 14.832,
+          "bias": -8.803
+        },
+        "persistence": {
+          "n": 809,
+          "mae": 12.251,
+          "rmse": 16.303,
+          "bias": 0.166
+        },
+        "climatology": {
+          "n": 812,
+          "mae": 12.222,
+          "rmse": 14.867,
+          "bias": -0.265
+        }
+      }
+    },
+    "wind_ms": {
+      "+1h": {
+        "ecmwf_ifs025": {
+          "n": 843,
+          "mae": 1.168,
+          "rmse": 1.524,
+          "bias": 1.121
+        },
+        "gfs_seamless": {
+          "n": 793,
+          "mae": 2.038,
+          "rmse": 2.352,
+          "bias": 2.019
+        },
+        "icon_global": {
+          "n": 839,
+          "mae": 1.195,
+          "rmse": 1.533,
+          "bias": 1.149
+        },
+        "gem_global": {
+          "n": 822,
+          "mae": 1.422,
+          "rmse": 1.784,
+          "bias": 1.392
+        },
+        "ukmo_seamless": {
+          "n": 831,
+          "mae": 1.621,
+          "rmse": 1.866,
+          "bias": 1.556
+        },
+        "persistence": {
+          "n": 837,
+          "mae": 0.591,
+          "rmse": 0.915,
+          "bias": -0.019
+        },
+        "climatology": {
+          "n": 843,
+          "mae": 1.831,
+          "rmse": 1.99,
+          "bias": 1.731
+        }
+      },
+      "+2h": {
+        "ecmwf_ifs025": {
+          "n": 813,
+          "mae": 1.17,
+          "rmse": 1.529,
+          "bias": 1.123
+        },
+        "gfs_seamless": {
+          "n": 766,
+          "mae": 2.055,
+          "rmse": 2.369,
+          "bias": 2.037
+        },
+        "icon_global": {
+          "n": 809,
+          "mae": 1.189,
+          "rmse": 1.525,
+          "bias": 1.143
+        },
+        "gem_global": {
+          "n": 793,
+          "mae": 1.419,
+          "rmse": 1.771,
+          "bias": 1.388
+        },
+        "ukmo_seamless": {
+          "n": 801,
+          "mae": 1.626,
+          "rmse": 1.869,
+          "bias": 1.563
+        },
+        "persistence": {
+          "n": 807,
+          "mae": 0.588,
+          "rmse": 0.912,
+          "bias": -0.004
+        },
+        "climatology": {
+          "n": 813,
+          "mae": 1.839,
+          "rmse": 1.994,
+          "bias": 1.736
+        }
+      },
+      "+3h": {
+        "ecmwf_ifs025": {
+          "n": 813,
+          "mae": 1.17,
+          "rmse": 1.529,
+          "bias": 1.123
+        },
+        "gfs_seamless": {
+          "n": 766,
+          "mae": 2.055,
+          "rmse": 2.369,
+          "bias": 2.037
+        },
+        "icon_global": {
+          "n": 809,
+          "mae": 1.189,
+          "rmse": 1.525,
+          "bias": 1.143
+        },
+        "gem_global": {
+          "n": 793,
+          "mae": 1.419,
+          "rmse": 1.771,
+          "bias": 1.388
+        },
+        "ukmo_seamless": {
+          "n": 801,
+          "mae": 1.626,
+          "rmse": 1.869,
+          "bias": 1.563
+        },
+        "persistence": {
+          "n": 811,
+          "mae": 0.59,
+          "rmse": 0.913,
+          "bias": -0.004
+        },
+        "climatology": {
+          "n": 813,
+          "mae": 1.839,
+          "rmse": 1.994,
+          "bias": 1.736
+        }
+      }
+    }
+  },
+  "hot_apr_may": {
+    "air_c": {
+      "+1h": {
+        "ecmwf_ifs025": {
+          "n": 20,
+          "mae": 1.43,
+          "rmse": 1.717,
+          "bias": -1.28
+        },
+        "gfs_seamless": {
+          "n": 20,
+          "mae": 0.825,
+          "rmse": 1.237,
+          "bias": -0.395
+        },
+        "icon_global": {
+          "n": 20,
+          "mae": 1.04,
+          "rmse": 1.274,
+          "bias": -0.92
+        },
+        "gem_global": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        },
+        "ukmo_seamless": {
+          "n": 20,
+          "mae": 0.93,
+          "rmse": 1.161,
+          "bias": -0.92
+        },
+        "persistence": {
+          "n": 20,
+          "mae": 2.59,
+          "rmse": 3.09,
+          "bias": 0.07
+        },
+        "climatology": {
+          "n": 20,
+          "mae": 2.119,
+          "rmse": 2.363,
+          "bias": 0.325
+        }
+      },
+      "+2h": {
+        "ecmwf_ifs025": {
+          "n": 19,
+          "mae": 1.558,
+          "rmse": 1.848,
+          "bias": -1.505
+        },
+        "gfs_seamless": {
+          "n": 19,
+          "mae": 0.642,
+          "rmse": 0.923,
+          "bias": -0.347
+        },
+        "icon_global": {
+          "n": 19,
+          "mae": 1.089,
+          "rmse": 1.311,
+          "bias": -1.026
+        },
+        "gem_global": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        },
+        "ukmo_seamless": {
+          "n": 19,
+          "mae": 0.995,
+          "rmse": 1.198,
+          "bias": -0.995
+        },
+        "persistence": {
+          "n": 19,
+          "mae": 2.516,
+          "rmse": 3.035,
+          "bias": 0.284
+        },
+        "climatology": {
+          "n": 19,
+          "mae": 2.209,
+          "rmse": 2.422,
+          "bias": 0.364
+        }
+      },
+      "+3h": {
+        "ecmwf_ifs025": {
+          "n": 19,
+          "mae": 1.558,
+          "rmse": 1.848,
+          "bias": -1.505
+        },
+        "gfs_seamless": {
+          "n": 19,
+          "mae": 0.642,
+          "rmse": 0.923,
+          "bias": -0.347
+        },
+        "icon_global": {
+          "n": 19,
+          "mae": 1.089,
+          "rmse": 1.311,
+          "bias": -1.026
+        },
+        "gem_global": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        },
+        "ukmo_seamless": {
+          "n": 19,
+          "mae": 0.995,
+          "rmse": 1.198,
+          "bias": -0.995
+        },
+        "persistence": {
+          "n": 19,
+          "mae": 2.516,
+          "rmse": 3.035,
+          "bias": 0.284
+        },
+        "climatology": {
+          "n": 19,
+          "mae": 2.209,
+          "rmse": 2.422,
+          "bias": 0.364
+        }
+      }
+    },
+    "rh": {
+      "+1h": {
+        "ecmwf_ifs025": {
+          "n": 20,
+          "mae": 9.62,
+          "rmse": 11.062,
+          "bias": 9.48
+        },
+        "gfs_seamless": {
+          "n": 20,
+          "mae": 5.3,
+          "rmse": 6.989,
+          "bias": -2.57
+        },
+        "icon_global": {
+          "n": 20,
+          "mae": 9.25,
+          "rmse": 10.315,
+          "bias": 9.03
+        },
+        "gem_global": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        },
+        "ukmo_seamless": {
+          "n": 20,
+          "mae": 5.95,
+          "rmse": 6.813,
+          "bias": 5.83
+        },
+        "persistence": {
+          "n": 20,
+          "mae": 10.175,
+          "rmse": 12.689,
+          "bias": -0.255
+        },
+        "climatology": {
+          "n": 20,
+          "mae": 8.505,
+          "rmse": 10.542,
+          "bias": -7.838
+        }
+      },
+      "+2h": {
+        "ecmwf_ifs025": {
+          "n": 19,
+          "mae": 10.442,
+          "rmse": 11.839,
+          "bias": 10.295
+        },
+        "gfs_seamless": {
+          "n": 19,
+          "mae": 4.021,
+          "rmse": 5.178,
+          "bias": -3.126
+        },
+        "icon_global": {
+          "n": 19,
+          "mae": 9.947,
+          "rmse": 11.024,
+          "bias": 9.716
+        },
+        "gem_global": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        },
+        "ukmo_seamless": {
+          "n": 19,
+          "mae": 6.263,
+          "rmse": 7.068,
+          "bias": 6.137
+        },
+        "persistence": {
+          "n": 19,
+          "mae": 9.716,
+          "rmse": 12.275,
+          "bias": -1.263
+        },
+        "climatology": {
+          "n": 19,
+          "mae": 8.946,
+          "rmse": 10.816,
+          "bias": -8.244
+        }
+      },
+      "+3h": {
+        "ecmwf_ifs025": {
+          "n": 19,
+          "mae": 10.442,
+          "rmse": 11.839,
+          "bias": 10.295
+        },
+        "gfs_seamless": {
+          "n": 19,
+          "mae": 4.021,
+          "rmse": 5.178,
+          "bias": -3.126
+        },
+        "icon_global": {
+          "n": 19,
+          "mae": 9.947,
+          "rmse": 11.024,
+          "bias": 9.716
+        },
+        "gem_global": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        },
+        "ukmo_seamless": {
+          "n": 19,
+          "mae": 6.263,
+          "rmse": 7.068,
+          "bias": 6.137
+        },
+        "persistence": {
+          "n": 19,
+          "mae": 9.716,
+          "rmse": 12.275,
+          "bias": -1.263
+        },
+        "climatology": {
+          "n": 19,
+          "mae": 8.946,
+          "rmse": 10.816,
+          "bias": -8.244
+        }
+      }
+    },
+    "wind_ms": {
+      "+1h": {
+        "ecmwf_ifs025": {
+          "n": 20,
+          "mae": 1.689,
+          "rmse": 1.969,
+          "bias": 1.689
+        },
+        "gfs_seamless": {
+          "n": 20,
+          "mae": 3.4,
+          "rmse": 3.495,
+          "bias": 3.4
+        },
+        "icon_global": {
+          "n": 20,
+          "mae": 1.788,
+          "rmse": 2.181,
+          "bias": 1.761
+        },
+        "gem_global": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        },
+        "ukmo_seamless": {
+          "n": 20,
+          "mae": 2.689,
+          "rmse": 2.788,
+          "bias": 2.689
+        },
+        "persistence": {
+          "n": 20,
+          "mae": 0.722,
+          "rmse": 0.978,
+          "bias": 0.052
+        },
+        "climatology": {
+          "n": 20,
+          "mae": 0.714,
+          "rmse": 0.845,
+          "bias": 0.339
+        }
+      },
+      "+2h": {
+        "ecmwf_ifs025": {
+          "n": 19,
+          "mae": 1.665,
+          "rmse": 1.969,
+          "bias": 1.644
+        },
+        "gfs_seamless": {
+          "n": 19,
+          "mae": 3.461,
+          "rmse": 3.548,
+          "bias": 3.461
+        },
+        "icon_global": {
+          "n": 19,
+          "mae": 1.778,
+          "rmse": 2.185,
+          "bias": 1.778
+        },
+        "gem_global": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        },
+        "ukmo_seamless": {
+          "n": 19,
+          "mae": 2.661,
+          "rmse": 2.762,
+          "bias": 2.661
+        },
+        "persistence": {
+          "n": 19,
+          "mae": 0.733,
+          "rmse": 0.997,
+          "bias": 0.082
+        },
+        "climatology": {
+          "n": 19,
+          "mae": 0.72,
+          "rmse": 0.856,
+          "bias": 0.387
+        }
+      },
+      "+3h": {
+        "ecmwf_ifs025": {
+          "n": 19,
+          "mae": 1.665,
+          "rmse": 1.969,
+          "bias": 1.644
+        },
+        "gfs_seamless": {
+          "n": 19,
+          "mae": 3.461,
+          "rmse": 3.548,
+          "bias": 3.461
+        },
+        "icon_global": {
+          "n": 19,
+          "mae": 1.778,
+          "rmse": 2.185,
+          "bias": 1.778
+        },
+        "gem_global": {
+          "n": 0,
+          "mae": null,
+          "rmse": null,
+          "bias": null
+        },
+        "ukmo_seamless": {
+          "n": 19,
+          "mae": 2.661,
+          "rmse": 2.762,
+          "bias": 2.661
+        },
+        "persistence": {
+          "n": 19,
+          "mae": 0.733,
+          "rmse": 0.997,
+          "bias": 0.082
+        },
+        "climatology": {
+          "n": 19,
+          "mae": 0.72,
+          "rmse": 0.856,
+          "bias": 0.387
+        }
+      }
+    }
+  },
+  "heldout_30pct": {
+    "air_c": {
+      "+1h": {
+        "ecmwf_ifs025": {
+          "n": 253,
+          "mae": 1.993,
+          "rmse": 2.374,
+          "bias": 1.711
+        },
+        "gfs_seamless": {
+          "n": 217,
+          "mae": 3.724,
+          "rmse": 4.521,
+          "bias": 3.476
+        },
+        "icon_global": {
+          "n": 249,
+          "mae": 1.207,
+          "rmse": 1.587,
+          "bias": -0.208
+        },
+        "gem_global": {
+          "n": 253,
+          "mae": 1.47,
+          "rmse": 1.901,
+          "bias": -1.287
+        },
+        "ukmo_seamless": {
+          "n": 253,
+          "mae": 2.617,
+          "rmse": 3.157,
+          "bias": 1.808
+        },
+        "persistence": {
+          "n": 248,
+          "mae": 4.043,
+          "rmse": 5.122,
+          "bias": -0.129
+        },
+        "climatology": {
+          "n": 253,
+          "mae": 2.414,
+          "rmse": 2.936,
+          "bias": -0.757
+        }
+      },
+      "+2h": {
+        "ecmwf_ifs025": {
+          "n": 244,
+          "mae": 2.025,
+          "rmse": 2.399,
+          "bias": 1.744
+        },
+        "gfs_seamless": {
+          "n": 210,
+          "mae": 3.8,
+          "rmse": 4.582,
+          "bias": 3.561
+        },
+        "icon_global": {
+          "n": 240,
+          "mae": 1.205,
+          "rmse": 1.589,
+          "bias": -0.203
+        },
+        "gem_global": {
+          "n": 244,
+          "mae": 1.484,
+          "rmse": 1.92,
+          "bias": -1.311
+        },
+        "ukmo_seamless": {
+          "n": 244,
+          "mae": 2.546,
+          "rmse": 3.105,
+          "bias": 1.851
+        },
+        "persistence": {
+          "n": 239,
+          "mae": 3.971,
+          "rmse": 5.035,
+          "bias": -0.023
+        },
+        "climatology": {
+          "n": 244,
+          "mae": 2.433,
+          "rmse": 2.955,
+          "bias": -0.748
+        }
+      },
+      "+3h": {
+        "ecmwf_ifs025": {
+          "n": 244,
+          "mae": 2.025,
+          "rmse": 2.399,
+          "bias": 1.744
+        },
+        "gfs_seamless": {
+          "n": 210,
+          "mae": 3.8,
+          "rmse": 4.582,
+          "bias": 3.561
+        },
+        "icon_global": {
+          "n": 240,
+          "mae": 1.205,
+          "rmse": 1.589,
+          "bias": -0.203
+        },
+        "gem_global": {
+          "n": 244,
+          "mae": 1.484,
+          "rmse": 1.92,
+          "bias": -1.311
+        },
+        "ukmo_seamless": {
+          "n": 244,
+          "mae": 2.546,
+          "rmse": 3.105,
+          "bias": 1.851
+        },
+        "persistence": {
+          "n": 243,
+          "mae": 4.066,
+          "rmse": 5.159,
+          "bias": -0.033
+        },
+        "climatology": {
+          "n": 244,
+          "mae": 2.433,
+          "rmse": 2.955,
+          "bias": -0.748
+        }
+      }
+    },
+    "rh": {
+      "+1h": {
+        "ecmwf_ifs025": {
+          "n": 253,
+          "mae": 13.705,
+          "rmse": 16.393,
+          "bias": -13.304
+        },
+        "gfs_seamless": {
+          "n": 217,
+          "mae": 31.279,
+          "rmse": 35.667,
+          "bias": -31.226
+        },
+        "icon_global": {
+          "n": 249,
+          "mae": 6.566,
+          "rmse": 8.188,
+          "bias": 0.529
+        },
+        "gem_global": {
+          "n": 244,
+          "mae": 7.04,
+          "rmse": 8.911,
+          "bias": -3.726
+        },
+        "ukmo_seamless": {
+          "n": 253,
+          "mae": 16.306,
+          "rmse": 19.147,
+          "bias": -15.47
+        },
+        "persistence": {
+          "n": 248,
+          "mae": 15.494,
+          "rmse": 20.075,
+          "bias": 0.565
+        },
+        "climatology": {
+          "n": 253,
+          "mae": 14.79,
+          "rmse": 16.873,
+          "bias": -8.996
+        }
+      },
+      "+2h": {
+        "ecmwf_ifs025": {
+          "n": 244,
+          "mae": 13.965,
+          "rmse": 16.594,
+          "bias": -13.578
+        },
+        "gfs_seamless": {
+          "n": 210,
+          "mae": 31.873,
+          "rmse": 36.113,
+          "bias": -31.819
+        },
+        "icon_global": {
+          "n": 240,
+          "mae": 6.574,
+          "rmse": 8.203,
+          "bias": 0.353
+        },
+        "gem_global": {
+          "n": 235,
+          "mae": 7.196,
+          "rmse": 9.035,
+          "bias": -4.218
+        },
+        "ukmo_seamless": {
+          "n": 244,
+          "mae": 16.708,
+          "rmse": 19.503,
+          "bias": -16.078
+        },
+        "persistence": {
+          "n": 239,
+          "mae": 15.03,
+          "rmse": 19.481,
+          "bias": 0.16
+        },
+        "climatology": {
+          "n": 244,
+          "mae": 14.649,
+          "rmse": 16.749,
+          "bias": -9.143
+        }
+      },
+      "+3h": {
+        "ecmwf_ifs025": {
+          "n": 244,
+          "mae": 13.965,
+          "rmse": 16.594,
+          "bias": -13.578
+        },
+        "gfs_seamless": {
+          "n": 210,
+          "mae": 31.873,
+          "rmse": 36.113,
+          "bias": -31.819
+        },
+        "icon_global": {
+          "n": 240,
+          "mae": 6.574,
+          "rmse": 8.203,
+          "bias": 0.353
+        },
+        "gem_global": {
+          "n": 235,
+          "mae": 7.196,
+          "rmse": 9.035,
+          "bias": -4.218
+        },
+        "ukmo_seamless": {
+          "n": 244,
+          "mae": 16.708,
+          "rmse": 19.503,
+          "bias": -16.078
+        },
+        "persistence": {
+          "n": 243,
+          "mae": 15.399,
+          "rmse": 19.966,
+          "bias": 0.137
+        },
+        "climatology": {
+          "n": 244,
+          "mae": 14.649,
+          "rmse": 16.749,
+          "bias": -9.143
+        }
+      }
+    },
+    "wind_ms": {
+      "+1h": {
+        "ecmwf_ifs025": {
+          "n": 253,
+          "mae": 0.728,
+          "rmse": 0.959,
+          "bias": 0.653
+        },
+        "gfs_seamless": {
+          "n": 217,
+          "mae": 1.468,
+          "rmse": 1.676,
+          "bias": 1.442
+        },
+        "icon_global": {
+          "n": 249,
+          "mae": 0.726,
+          "rmse": 0.845,
+          "bias": 0.67
+        },
+        "gem_global": {
+          "n": 253,
+          "mae": 0.916,
+          "rmse": 1.104,
+          "bias": 0.888
+        },
+        "ukmo_seamless": {
+          "n": 253,
+          "mae": 1.264,
+          "rmse": 1.445,
+          "bias": 1.128
+        },
+        "persistence": {
+          "n": 248,
+          "mae": 0.431,
+          "rmse": 0.746,
+          "bias": -0.029
+        },
+        "climatology": {
+          "n": 253,
+          "mae": 2.112,
+          "rmse": 2.195,
+          "bias": 2.094
+        }
+      },
+      "+2h": {
+        "ecmwf_ifs025": {
+          "n": 244,
+          "mae": 0.725,
+          "rmse": 0.962,
+          "bias": 0.65
+        },
+        "gfs_seamless": {
+          "n": 210,
+          "mae": 1.482,
+          "rmse": 1.689,
+          "bias": 1.455
+        },
+        "icon_global": {
+          "n": 240,
+          "mae": 0.725,
+          "rmse": 0.852,
+          "bias": 0.666
+        },
+        "gem_global": {
+          "n": 244,
+          "mae": 0.916,
+          "rmse": 1.105,
+          "bias": 0.889
+        },
+        "ukmo_seamless": {
+          "n": 244,
+          "mae": 1.277,
+          "rmse": 1.46,
+          "bias": 1.144
+        },
+        "persistence": {
+          "n": 239,
+          "mae": 0.421,
+          "rmse": 0.732,
+          "bias": -0.009
+        },
+        "climatology": {
+          "n": 244,
+          "mae": 2.121,
+          "rmse": 2.201,
+          "bias": 2.102
+        }
+      },
+      "+3h": {
+        "ecmwf_ifs025": {
+          "n": 244,
+          "mae": 0.725,
+          "rmse": 0.962,
+          "bias": 0.65
+        },
+        "gfs_seamless": {
+          "n": 210,
+          "mae": 1.482,
+          "rmse": 1.689,
+          "bias": 1.455
+        },
+        "icon_global": {
+          "n": 240,
+          "mae": 0.725,
+          "rmse": 0.852,
+          "bias": 0.666
+        },
+        "gem_global": {
+          "n": 244,
+          "mae": 0.916,
+          "rmse": 1.105,
+          "bias": 0.889
+        },
+        "ukmo_seamless": {
+          "n": 244,
+          "mae": 1.277,
+          "rmse": 1.46,
+          "bias": 1.144
+        },
+        "persistence": {
+          "n": 243,
+          "mae": 0.429,
+          "rmse": 0.74,
+          "bias": -0.006
+        },
+        "climatology": {
+          "n": 244,
+          "mae": 2.121,
+          "rmse": 2.201,
+          "bias": 2.102
+        }
+      }
+    }
+  }
+}

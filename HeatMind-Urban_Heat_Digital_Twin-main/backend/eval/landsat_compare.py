@@ -56,9 +56,13 @@ KELVIN_TO_C = 273.15
 QA_MASK_BITS = (1 << 1) | (1 << 3) | (1 << 4) | (1 << 5) | (1 << 7)
 
 SCENE_IDS = [
-    "LC09_L2SP_147047_20261210_02_T1",
-    "LC08_L2SP_147047_20261202_02_T1",
-    "LC09_L2SP_147047_20261108_02_T1",
+    "LC09_L2SP_147047_20260414_02_T1",  # hot season, 0.00% cloud
+    "LC09_L2SP_147047_20260430_02_T1",  # hot season, 0.07% cloud
+    "LC09_L2SP_147047_20260516_02_T1",  # hot season, 1.56% cloud
+    "LC09_L2SP_147047_20261007_02_T1",  # post-monsoon, 0.06% cloud
+    "LC09_L2SP_147047_20261108_02_T1",  # cool/dry, 0.00% cloud
+    "LC08_L2SP_147047_20261202_02_T1",  # cool/dry, 0.27% cloud
+    "LC09_L2SP_147047_20261210_02_T1",  # cool/dry, 0.01% cloud
 ]
 
 
@@ -301,11 +305,11 @@ def run_landsat_comparison() -> dict:
         w.writeheader()
         w.writerows(summary_rows)
 
-    # Plot 1: Scatter plot (pooled across scenes)
-    fig, ax = plt.subplots(figsize=(6.5, 5.5), dpi=150)
+    # Plot 1: Scatter plot (note pooled correlation mixes day-to-day + spatial variance)
+    fig, ax = plt.subplots(figsize=(7.0, 5.8), dpi=150)
     for (label, lst_g, tw_g) in map_panels:
         mk = np.isfinite(lst_g) & np.isfinite(tw_g)
-        ax.scatter(lst_g[mk], tw_g[mk], s=6, alpha=0.25, label=label)
+        ax.scatter(lst_g[mk], tw_g[mk], s=5, alpha=0.22, label=label)
     lo = float(min(pooled_lst.min(), pooled_twin.min())) - 1.0
     hi = float(max(pooled_lst.max(), pooled_twin.max())) + 1.0
     ax.plot([lo, hi], [lo, hi], "k--", lw=1.2, label="1:1 line")
@@ -314,11 +318,11 @@ def run_landsat_comparison() -> dict:
     ax.set_xlabel("Landsat 8/9 Collection 2 L2 LST (°C, 100 m, non-building)")
     ax.set_ylabel("ThermoTwin t_surface (°C, 100 m, non-building)")
     ax.set_title(
-        f"ThermoTwin Surface Temp vs Landsat LST (n_scenes={len(scene_results)}, n={pooled_metrics['n_pixels']})\n"
-        f"Spearman r={pooled_metrics['spearman_r']:.2f}, Bias={pooled_metrics['mean_bias_c']:+.2f}°C, "
-        f"Bias-removed RMSE={pooled_metrics['bias_removed_rmse_c']:.2f}°C"
+        f"ThermoTwin t_surface vs Landsat LST (n_scenes={len(scene_results)}, n={pooled_metrics['n_pixels']})\n"
+        f"Pooled Spearman r={pooled_metrics['spearman_r']:.2f} (mixes day-to-day + spatial variance); "
+        f"Bias={pooled_metrics['mean_bias_c']:+.2f}°C"
     )
-    ax.legend(fontsize=8, markerscale=2)
+    ax.legend(fontsize=7.5, markerscale=2)
     ax.grid(alpha=0.25)
     fig.tight_layout()
     fig.savefig(RESULTS_DIR / "landsat_scatter.png")
@@ -341,14 +345,33 @@ def run_landsat_comparison() -> dict:
     fig.savefig(RESULTS_DIR / "landsat_maps.png", bbox_inches="tight")
     plt.close(fig)
 
+    per_scene_obs = [sr["obs_weather_metrics"] for sr in scene_results]
+    per_scene_summary = {
+        "mean_pearson_r": round(float(np.mean([m["pearson_r"] for m in per_scene_obs])), 3),
+        "mean_spearman_r": round(float(np.mean([m["spearman_r"] for m in per_scene_obs])), 3),
+        "median_spearman_r": round(float(np.median([m["spearman_r"] for m in per_scene_obs])), 3),
+        "mean_bias_c": round(float(np.mean([m["mean_bias_c"] for m in per_scene_obs])), 3),
+        "mean_rmse_c": round(float(np.mean([m["rmse_c"] for m in per_scene_obs])), 3),
+        "mean_bias_removed_rmse_c": round(float(np.mean([m["bias_removed_rmse_c"] for m in per_scene_obs])), 3),
+    }
+
     summary = {
-        "check": "landsat_c2_l2_surface_temperature_comparison",
+        "check": "landsat_c2_l2_surface_temperature_comparison_v2",
         "kind": "real_world_validation",
         "note": (
             "Compares ThermoTwin t_surface (non-building, non-water cells aggregated to 100 m) "
-            "against Landsat 8/9 C2 L2 ST_B10. Does NOT validate pedestrian feels-like temperature."
+            "against Landsat 8/9 C2 L2 ST_B10. Does NOT validate pedestrian feels-like temperature. "
+            "Pooled correlation mixes day-to-day temperature differences with within-scene spatial correlation; "
+            "prefer per-scene statistics for spatial pattern assessment."
+        ),
+        "warm_bias_hypothesis": (
+            "Hypothesis (not proven): the warm bias may reflect uncalibrated hand-set surface gain coefficients "
+            "in HeatTwin._compute(), emissivity differences vs Landsat ST_B10, 100 m mixed-pixel aggregation, "
+            "or Open-Meteo ambient temperature offset."
         ),
         "n_scenes": len(scene_results),
+        "per_scene_summary": per_scene_summary,
+        "pooled_mixes_day_to_day_and_spatial": pooled_metrics,
         "pooled": pooled_metrics,
         "scenes": scene_results,
     }

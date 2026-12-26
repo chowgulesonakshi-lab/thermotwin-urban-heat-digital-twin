@@ -1,0 +1,39 @@
+{
+  "check": "solar_position_vs_pvlib",
+  "kind": "verification",
+  "n_timestamps": 1000,
+  "lat": 18.468,
+  "lon": 73.841,
+  "elevation_vs_apparent_mean_err_deg": 0.1507,
+  "elevation_vs_apparent_max_err_deg": 0.7983,
+  "elevation_vs_unrefracted_mean_err_deg": 0.1605,
+  "azimuth_daytime_n": 497,
+  "azimuth_daytime_mean_err_deg": 0.4289,
+  "azimuth_daytime_max_err_deg": 7.579,
+  "boundary_checks": [
+    {
+      "time_ist": "2026-01-01T00:05:00+05:30",
+      "time_utc": "2025-12-31T18:35:00+00:00",
+      "elev_err_deg": 0.091,
+      "az_err_deg": 0.9044
+    },
+    {
+      "time_ist": "2026-06-21T05:30:00+05:30",
+      "time_utc": "2026-06-21T00:00:00+00:00",
+      "elev_err_deg": 0.1093,
+      "az_err_deg": 0.036
+    },
+    {
+      "time_ist": "2026-12-21T00:15:00+05:30",
+      "time_utc": "2026-12-20T18:45:00+00:00",
+      "elev_err_deg": 0.0481,
+      "az_err_deg": 0.2095
+    },
+    {
+      "time_ist": "2026-12-21T12:30:00+05:30",
+      "time_utc": "2026-12-21T07:00:00+00:00",
+      "elev_err_deg": 0.021,
+      "az_err_deg": 0.0781
+    }
+  ]
+}

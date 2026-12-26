@@ -1,0 +1,97 @@
+{
+  "check": "station_bias_correction_v2",
+  "model": "icon_seamless",
+  "station_id": "43063",
+  "note": "WMO 43063 is 7.32 km outside the Narhe-Swargate corridor; this corrects regional NWP bias, not street-level differences.",
+  "variables": {
+    "air_c": {
+      "n_total": 6143,
+      "n_train_70": 4300,
+      "n_test_30": 1843,
+      "best_alpha": 0.1,
+      "heldout_mae_before": 1.28,
+      "heldout_mae_after": 0.996,
+      "heldout_mae_delta": -0.284,
+      "heldout_rmse_before": 1.634,
+      "heldout_rmse_after": 1.404,
+      "heldout_bias_before": -0.579,
+      "heldout_bias_after": 0.0,
+      "improved": true,
+      "by_season_all_best_alpha": {
+        "apr_may": {
+          "n": 1412,
+          "mae_before": 1.297,
+          "mae_after": 1.104,
+          "bias_before": -0.65,
+          "bias_after": -0.21
+        },
+        "jun_sep": {
+          "n": 2817,
+          "mae_before": 1.197,
+          "mae_after": 0.691,
+          "bias_before": -1.018,
+          "bias_after": 0.023
+        },
+        "oct_dec": {
+          "n": 1914,
+          "mae_before": 1.274,
+          "mae_after": 0.993,
+          "bias_before": -0.566,
+          "bias_after": 0.014
+        },
+        "overall": {
+          "n": 6143,
+          "mae_before": 1.244,
+          "mae_after": 0.88,
+          "bias_before": -0.792,
+          "bias_after": -0.033
+        }
+      }
+    },
+    "rh": {
+      "n_total": 6140,
+      "n_train_70": 4298,
+      "n_test_30": 1842,
+      "best_alpha": 0.1,
+      "heldout_mae_before": 8.118,
+      "heldout_mae_after": 6.544,
+      "heldout_mae_delta": -1.575,
+      "heldout_rmse_before": 10.88,
+      "heldout_rmse_after": 8.822,
+      "heldout_bias_before": -2.221,
+      "heldout_bias_after": -0.161,
+      "improved": true,
+      "by_season_all_best_alpha": {
+        "apr_may": {
+          "n": 1412,
+          "mae_before": 8.232,
+          "mae_after": 7.245,
+          "bias_before": 5.129,
+          "bias_after": 0.541
+        },
+        "jun_sep": {
+          "n": 2814,
+          "mae_before": 5.869,
+          "mae_after": 4.437,
+          "bias_before": 3.402,
+          "bias_after": -0.165
+        },
+        "oct_dec": {
+          "n": 1914,
+          "mae_before": 8.126,
+          "mae_after": 6.591,
+          "bias_before": -2.315,
+          "bias_after": -0.381
+        },
+        "overall": {
+          "n": 6140,
+          "mae_before": 7.116,
+          "mae_after": 5.754,
+          "bias_before": 2.017,
+          "bias_after": -0.07
+        }
+      }
+    }
+  },
+  "enable_forecast_bias_correction_default": true
+}

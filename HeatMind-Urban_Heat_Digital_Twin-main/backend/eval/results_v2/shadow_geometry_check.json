@@ -1,0 +1,100 @@
+{
+  "check": "shadow_geometry_analytic",
+  "kind": "verification",
+  "cell_m": 10.0,
+  "pedestrian_head_m": 1.6,
+  "n_cases": 8,
+  "max_raster_length_err_m": 11.17,
+  "mean_raster_length_err_m": 3.23,
+  "max_poly_length_err_m": 0.04,
+  "cases": [
+    {
+      "height_m": 20.0,
+      "elev_deg": 45.0,
+      "az_deg": 90.0,
+      "expected_raster_len_m": 18.4,
+      "measured_raster_len_m": 20.0,
+      "raster_length_err_m": 1.6,
+      "shadow_dir_err_deg": 0.0,
+      "expected_poly_len_m": 20.0,
+      "poly_length_err_m": 0.0
+    },
+    {
+      "height_m": 20.0,
+      "elev_deg": 30.0,
+      "az_deg": 180.0,
+      "expected_raster_len_m": 31.87,
+      "measured_raster_len_m": 30.0,
+      "raster_length_err_m": 1.87,
+      "shadow_dir_err_deg": 0.0,
+      "expected_poly_len_m": 34.64,
+      "poly_length_err_m": 0.04
+    },
+    {
+      "height_m": 30.0,
+      "elev_deg": 45.0,
+      "az_deg": 270.0,
+      "expected_raster_len_m": 28.4,
+      "measured_raster_len_m": 30.0,
+      "raster_length_err_m": 1.6,
+      "shadow_dir_err_deg": 0.0,
+      "expected_poly_len_m": 30.0,
+      "poly_length_err_m": 0.0
+    },
+    {
+      "height_m": 15.0,
+      "elev_deg": 60.0,
+      "az_deg": 0.0,
+      "expected_raster_len_m": 7.74,
+      "measured_raster_len_m": 10.0,
+      "raster_length_err_m": 2.26,
+      "shadow_dir_err_deg": 0.0,
+      "expected_poly_len_m": 8.66,
+      "poly_length_err_m": 0.04
+    },
+    {
+      "height_m": 25.0,
+      "elev_deg": 30.0,
+      "az_deg": 45.0,
+      "expected_raster_len_m": 40.53,
+      "measured_raster_len_m": 42.43,
+      "raster_length_err_m": 1.9,
+      "shadow_dir_err_deg": 0.0,
+      "expected_poly_len_m": 43.3,
+      "poly_length_err_m": 0.0
+    },
+    {
+      "height_m": 25.0,
+      "elev_deg": 35.0,
+      "az_deg": 135.0,
+      "expected_raster_len_m": 33.42,
+      "measured_raster_len_m": 28.28,
+      "raster_length_err_m": 5.13,
+      "shadow_dir_err_deg": 0.0,
+      "expected_poly_len_m": 35.7,
+      "poly_length_err_m": 0.0
+    },
+    {
+      "height_m": 20.0,
+      "elev_deg": 25.0,
+      "az_deg": 225.0,
+      "expected_raster_len_m": 39.46,
+      "measured_raster_len_m": 28.28,
+      "raster_length_err_m": 11.17,
+      "shadow_dir_err_deg": 0.0,
+      "expected_poly_len_m": 42.89,
+      "poly_length_err_m": 0.01
+    },
+    {
+      "height_m": 12.0,
+      "elev_deg": 20.0,
+      "az_deg": 315.0,
+      "expected_raster_len_m": 28.57,
+      "measured_raster_len_m": 28.28,
+      "raster_length_err_m": 0.29,
+      "shadow_dir_err_deg": 0.0,
+      "expected_poly_len_m": 32.97,
+      "poly_length_err_m": 0.03
+    }
+  ]
+}

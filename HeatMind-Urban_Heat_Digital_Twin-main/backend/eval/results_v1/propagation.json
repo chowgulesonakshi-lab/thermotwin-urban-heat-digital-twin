@@ -1,0 +1,112 @@
+{
+  "check": "weather_to_street_error_propagation",
+  "kind": "end_to_end_propagation",
+  "model": "ecmwf_ifs025",
+  "date_range_ist": "2026-11-23 to 2026-12-20",
+  "sample_hours_ist": [
+    9,
+    12,
+    15,
+    18
+  ],
+  "n_frames": 112,
+  "reference": "open_meteo_analysis (model analysis, not independent station observation)",
+  "leads": {
+    "nwp_day0_0_23h": {
+      "city_level_feels_c": {
+        "n": 112,
+        "mae": 0.664,
+        "mae_ci95": [
+          0.554,
+          0.795
+        ],
+        "rmse": 0.919,
+        "bias_removed_rmse": 0.737,
+        "bias": -0.548
+      },
+      "street_mean_c": {
+        "n": 112,
+        "mae": 0.641,
+        "mae_ci95": [
+          0.54,
+          0.748
+        ],
+        "rmse": 0.864,
+        "bias_removed_rmse": 0.747,
+        "bias": -0.434
+      },
+      "street_max_c": {
+        "n": 112,
+        "mae": 0.635,
+        "mae_ci95": [
+          0.537,
+          0.74
+        ],
+        "rmse": 0.849,
+        "bias_removed_rmse": 0.734,
+        "bias": -0.426
+      },
+      "pct_above_high": {
+        "n": 112,
+        "mae": 2.261,
+        "mae_ci95": [
+          1.642,
+          2.917
+        ],
+        "rmse": 4.067,
+        "bias_removed_rmse": 3.778,
+        "bias": -1.505
+      },
+      "amplification_ratio_mean": 0.965,
+      "amplification_ratio_p99": 0.956
+    },
+    "nwp_prev_day1_24_47h": {
+      "city_level_feels_c": {
+        "n": 112,
+        "mae": 0.704,
+        "mae_ci95": [
+          0.599,
+          0.811
+        ],
+        "rmse": 0.923,
+        "bias_removed_rmse": 0.791,
+        "bias": -0.475
+      },
+      "street_mean_c": {
+        "n": 112,
+        "mae": 0.691,
+        "mae_ci95": [
+          0.601,
+          0.788
+        ],
+        "rmse": 0.87,
+        "bias_removed_rmse": 0.795,
+        "bias": -0.354
+      },
+      "street_max_c": {
+        "n": 112,
+        "mae": 0.685,
+        "mae_ci95": [
+          0.596,
+          0.777
+        ],
+        "rmse": 0.859,
+        "bias_removed_rmse": 0.783,
+        "bias": -0.353
+      },
+      "pct_above_high": {
+        "n": 112,
+        "mae": 2.526,
+        "mae_ci95": [
+          1.848,
+          3.304
+        ],
+        "rmse": 4.594,
+        "bias_removed_rmse": 4.446,
+        "bias": -1.16
+      },
+      "amplification_ratio_mean": 0.982,
+      "amplification_ratio_p99": 0.973
+    }
+  }
+}

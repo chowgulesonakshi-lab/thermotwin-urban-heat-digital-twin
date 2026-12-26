@@ -1,0 +1,10 @@
+{
+  "check": "prospective_prediction_scoring",
+  "status": "awaiting_maturation",
+  "total_logged_rows": 4,
+  "n_matured": 0,
+  "issue_times_logged": 1,
+  "first_issue_ist": "2026-12-21T20:52:00+05:30",
+  "last_issue_ist": "2026-12-21T20:52:00+05:30",
+  "note": "Prospective logger has started; predictions have not yet reached their valid_time + fill_actuals() backfill. Re-run `python -m eval.fill_actuals` and `python -m eval.score_prospective` after 1-48 hours."
+}

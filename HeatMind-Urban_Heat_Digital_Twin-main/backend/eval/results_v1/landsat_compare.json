@@ -1,0 +1,258 @@
+{
+  "check": "landsat_c2_l2_surface_temperature_comparison",
+  "kind": "real_world_validation",
+  "note": "Compares ThermoTwin t_surface (non-building, non-water cells aggregated to 100 m) against Landsat 8/9 C2 L2 ST_B10. Does NOT validate pedestrian feels-like temperature.",
+  "n_scenes": 3,
+  "pooled": {
+    "n_pixels": 10281,
+    "pearson_r": 0.572,
+    "spearman_r": 0.56,
+    "rmse_c": 3.99,
+    "rmse_ci95": [
+      3.946,
+      4.033
+    ],
+    "bias_removed_rmse_c": 2.777,
+    "bias_removed_rmse_ci95": [
+      2.741,
+      2.81
+    ],
+    "mean_bias_c": 2.865,
+    "mean_bias_ci95": [
+      2.805,
+      2.92
+    ],
+    "landsat_mean_c": 32.14,
+    "twin_mean_c": 35.0
+  },
+  "scenes": [
+    {
+      "scene_id": "LC09_L2SP_147047_20261210_02_T1",
+      "platform": "landsat-9",
+      "cloud_cover_pct": 0.01,
+      "overpass_utc": "2026-12-10T05:28:02.270425+00:00",
+      "overpass_ist": "2026-12-10T10:58:02.270425+05:30",
+      "air_c_analysis": 29.83,
+      "obs_weather_metrics": {
+        "n_pixels": 3414,
+        "pearson_r": 0.348,
+        "spearman_r": 0.386,
+        "rmse_c": 4.879,
+        "rmse_ci95": [
+          4.803,
+          4.949
+        ],
+        "bias_removed_rmse_c": 2.56,
+        "bias_removed_rmse_ci95": [
+          2.497,
+          2.608
+        ],
+        "mean_bias_c": 4.153,
+        "mean_bias_ci95": [
+          4.066,
+          4.236
+        ],
+        "landsat_mean_c": 31.89,
+        "twin_mean_c": 36.05
+      },
+      "forecast_weather_metrics": {
+        "ecmwf_day0": {
+          "n_pixels": 3414,
+          "pearson_r": 0.348,
+          "spearman_r": 0.386,
+          "rmse_c": 4.315,
+          "rmse_ci95": [
+            4.241,
+            4.382
+          ],
+          "bias_removed_rmse_c": 2.546,
+          "bias_removed_rmse_ci95": [
+            2.484,
+            2.594
+          ],
+          "mean_bias_c": 3.484,
+          "mean_bias_ci95": [
+            3.397,
+            3.566
+          ],
+          "landsat_mean_c": 31.89,
+          "twin_mean_c": 35.38
+        },
+        "ecmwf_prev_day1": {
+          "n_pixels": 3414,
+          "pearson_r": 0.348,
+          "spearman_r": 0.386,
+          "rmse_c": 4.483,
+          "rmse_ci95": [
+            4.409,
+            4.552
+          ],
+          "bias_removed_rmse_c": 2.546,
+          "bias_removed_rmse_ci95": [
+            2.484,
+            2.594
+          ],
+          "mean_bias_c": 3.69,
+          "mean_bias_ci95": [
+            3.604,
+            3.772
+          ],
+          "landsat_mean_c": 31.89,
+          "twin_mean_c": 35.59
+        }
+      }
+    },
+    {
+      "scene_id": "LC08_L2SP_147047_20261202_02_T1",
+      "platform": "landsat-8",
+      "cloud_cover_pct": 0.27,
+      "overpass_utc": "2026-12-02T05:27:54.711756+00:00",
+      "overpass_ist": "2026-12-02T10:57:54.711756+05:30",
+      "air_c_analysis": 26.13,
+      "obs_weather_metrics": {
+        "n_pixels": 3429,
+        "pearson_r": 0.363,
+        "spearman_r": 0.398,
+        "rmse_c": 3.664,
+        "rmse_ci95": [
+          3.597,
+          3.73
+        ],
+        "bias_removed_rmse_c": 2.631,
+        "bias_removed_rmse_ci95": [
+          2.573,
+          2.692
+        ],
+        "mean_bias_c": 2.55,
+        "mean_bias_ci95": [
+          2.471,
+          2.632
+        ],
+        "landsat_mean_c": 29.99,
+        "twin_mean_c": 32.54
+      },
+      "forecast_weather_metrics": {
+        "ecmwf_day0": {
+          "n_pixels": 3429,
+          "pearson_r": 0.363,
+          "spearman_r": 0.398,
+          "rmse_c": 3.62,
+          "rmse_ci95": [
+            3.553,
+            3.686
+          ],
+          "bias_removed_rmse_c": 2.62,
+          "bias_removed_rmse_ci95": [
+            2.563,
+            2.681
+          ],
+          "mean_bias_c": 2.498,
+          "mean_bias_ci95": [
+            2.419,
+            2.579
+          ],
+          "landsat_mean_c": 29.99,
+          "twin_mean_c": 32.49
+        },
+        "ecmwf_prev_day1": {
+          "n_pixels": 3429,
+          "pearson_r": 0.363,
+          "spearman_r": 0.398,
+          "rmse_c": 3.422,
+          "rmse_ci95": [
+            3.356,
+            3.487
+          ],
+          "bias_removed_rmse_c": 2.62,
+          "bias_removed_rmse_ci95": [
+            2.563,
+            2.681
+          ],
+          "mean_bias_c": 2.201,
+          "mean_bias_ci95": [
+            2.123,
+            2.283
+          ],
+          "landsat_mean_c": 29.99,
+          "twin_mean_c": 32.19
+        }
+      }
+    },
+    {
+      "scene_id": "LC09_L2SP_147047_20261108_02_T1",
+      "platform": "landsat-9",
+      "cloud_cover_pct": 0.0,
+      "overpass_utc": "2026-11-08T05:27:57.523760+00:00",
+      "overpass_ist": "2026-11-08T10:57:57.523760+05:30",
+      "air_c_analysis": 29.35,
+      "obs_weather_metrics": {
+        "n_pixels": 3438,
+        "pearson_r": 0.499,
+        "spearman_r": 0.491,
+        "rmse_c": 3.252,
+        "rmse_ci95": [
+          3.185,
+          3.324
+        ],
+        "bias_removed_rmse_c": 2.64,
+        "bias_removed_rmse_ci95": [
+          2.581,
+          2.697
+        ],
+        "mean_bias_c": 1.9,
+        "mean_bias_ci95": [
+          1.815,
+          1.989
+        ],
+        "landsat_mean_c": 34.52,
+        "twin_mean_c": 36.42
+      },
+      "forecast_weather_metrics": {
+        "ecmwf_day0": {
+          "n_pixels": 3438,
+          "pearson_r": 0.499,
+          "spearman_r": 0.491,
+          "rmse_c": 2.874,
+          "rmse_ci95": [
+            2.811,
+            2.938
+          ],
+          "bias_removed_rmse_c": 2.631,
+          "bias_removed_rmse_ci95": [
+            2.572,
+            2.688
+          ],
+          "mean_bias_c": 1.157,
+          "mean_bias_ci95": [
+            1.073,
+            1.246
+          ],
+          "landsat_mean_c": 34.52,
+          "twin_mean_c": 35.68
+        },
+        "ecmwf_prev_day1": {
+          "n_pixels": 3438,
+          "pearson_r": 0.499,
+          "spearman_r": 0.491,
+          "rmse_c": 2.837,
+          "rmse_ci95": [
+            2.774,
+            2.9
+          ],
+          "bias_removed_rmse_c": 2.631,
+          "bias_removed_rmse_ci95": [
+            2.572,
+            2.688
+          ],
+          "mean_bias_c": 1.061,
+          "mean_bias_ci95": [
+            0.976,
+            1.15
+          ],
+          "landsat_mean_c": 34.52,
+          "twin_mean_c": 35.58
+        }
+      }
+    }
+  ]
+}
